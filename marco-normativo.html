@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; frame-src https://view.genially.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Marco Normativo, Transparencia y Accesibilidad | Caja de Herramientas IA</title>
+    <link rel="stylesheet" href="assets/css/tailwind.css">
+    <link rel="stylesheet" href="assets/css/accesibilidad.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased flex flex-col min-h-screen">
+    <!-- Top Bar Institucional -->
+    <div class="fixed top-0 left-0 right-0 h-12 md:h-14 bg-white border-b border-gray-200 z-[60] flex items-center justify-between px-4 md:px-6 shadow-sm" role="region" aria-label="Identidad institucional UCR y CIOdD">
+        <div class="flex items-center gap-4 md:gap-6 h-full py-2">
+            <img src="Logos/UCR.png" alt="UCR" class="h-6 md:h-8 object-contain">
+            <img src="Logos/VASUCR.png" alt="VAS" class="h-6 md:h-8 object-contain">
+            <img src="Logos/PuenteVAS.png" alt="Puentes" class="h-6 md:h-8 object-contain hidden sm:block">
+            <img src="Logos/CIOdD.jpg" alt="CIOdD" class="h-6 md:h-8 object-contain">
+        </div>
+        <div class="flex items-center h-full py-2">
+            <img src="Logos/ED3698.png" alt="ED3698" class="h-6 md:h-8 object-contain">
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="fixed top-12 md:top-14 left-0 right-0 h-16 md:h-20 bg-white/80 backdrop-blur-md border-b border-gray-200 z-20 flex items-center justify-between px-4 md:px-6 shadow-sm">
+        <div class="flex items-center gap-4">
+            <button class="lg:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-mep-blue" onclick="toggleSidebar()" aria-label="Abrir o cerrar el menú">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+            <form action="modulos.html" method="get" role="search" class="hidden md:flex items-center relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <svg class="h-5 w-5 text-gray-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <input type="search" name="q" aria-label="Buscar módulos" placeholder="Buscar módulos..." class="pl-10 pr-12 py-2 border border-gray-200 rounded-lg w-64 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-mep-blue focus:border-transparent transition-all">
+                <button type="submit" aria-label="Ejecutar búsqueda de módulos" class="absolute inset-y-0 right-0 px-2.5 text-gray-600 hover:text-mep-blue rounded-r-lg focus:outline-none focus:ring-2 focus:ring-mep-blue">
+                    <span class="sr-only">Buscar</span>
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                </button>
+            </form>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="notificaciones.html" class="flex items-center gap-2 px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors text-gray-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                </svg>
+                <span class="text-sm font-medium sr-only sm:not-sr-only sm:block">Notificaciones</span>
+            </a>
+            <a href="preguntas-respuestas.html" class="flex items-center gap-2 px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors text-gray-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="text-sm font-medium sr-only sm:not-sr-only sm:block">Preguntas y Respuestas</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Wrapper Principal -->
+    <div class="flex flex-1 pt-[112px] md:pt-[136px]">
+        <div id="sidebarOverlay" class="fixed inset-0 bg-gray-900/50 backdrop-blur-sm z-30 hidden transition-opacity duration-300 lg:hidden" onclick="toggleSidebar()"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-gray-200 transform -translate-x-full transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0 flex flex-col shadow-2xl lg:shadow-none pt-[112px] md:pt-[136px] lg:pt-0">
+            <div class="flex items-center gap-3 px-6 py-5 border-b border-gray-100">
+                <div class="w-10 h-10 bg-gradient-to-br from-mep-blue to-blue-800 rounded-xl flex items-center justify-center text-white text-xl shadow-inner" aria-hidden="true">🎓</div>
+                <div class="text-lg font-bold text-gray-900 tracking-tight">Caja Tools</div>
+            </div>
+
+            <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto" aria-label="Menú principal">
+                <a href="index.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">📊</span>
+                    <span>Inicio</span>
+                </a>
+                <a href="modulos.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">📚</span>
+                    <span>Ruta de aprendizaje</span>
+                </a>
+                <a href="herramientas-ia.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">🚦</span>
+                    <span>Marco de decisión</span>
+                </a>
+                <a href="caja-practica.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">🛠️</span>
+                    <span>Caja práctica</span>
+                </a>
+                <a href="biblioteca.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">📖</span>
+                    <span>Biblioteca</span>
+                </a>
+                <a href="comunidad.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">👥</span>
+                    <span>Comunidad y soporte</span>
+                </a>
+                <a href="ayuda.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">🧭</span>
+                    <span>Tutorial paso a paso</span>
+                </a>
+                <a href="configuracion.html" aria-current="page" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all bg-blue-50 text-mep-blue">
+                    <span class="text-xl group-hover:scale-110 transition-transform " aria-hidden="true">ℹ️</span>
+                    <span>Acerca del proyecto</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main id="contenido-principal" tabindex="-1" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 overflow-y-auto">
+            <!-- Encabezado de página -->
+            <div class="mb-8">
+                <div class="flex items-center gap-3 mb-2">
+                    <a href="configuracion.html" class="text-gray-500 hover:text-mep-blue transition-colors" aria-label="Volver a Acerca del proyecto">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                    </a>
+                    <h1 class="text-3xl font-extrabold text-gray-900">⚖️ Marco Normativo, Transparencia y Accesibilidad</h1>
+                </div>
+                <p class="text-gray-600 ml-9">Capa de cumplimiento normativo costarricense del Proyecto ED-3698 (CIOdD-UCR): Leyes N.° 10554, N.° 7600, N.° 8968 y N.° 8292.</p>
+            </div>
+
+            <!-- Nota de alcance -->
+            <section class="bg-blue-50 border border-blue-200 rounded-2xl p-6 mb-8" aria-labelledby="t-alcance-normativo">
+                <h2 id="t-alcance-normativo" class="text-lg font-bold text-blue-900 mb-2">Alcance institucional y transparencia</h2>
+                <p class="text-sm text-gray-800 leading-relaxed">
+                    Esta plataforma educativa abierta es desarrollada por el <strong>Centro de Investigación Observatorio del Desarrollo (CIOdD)</strong> de la <strong>Universidad de Costa Rica (Proyecto ED-3698)</strong> para apoyar la autoformación del personal docente de secundaria del MEP. Este marco documenta las medidas técnicas, editoriales y de transparencia implementadas en el sitio para alinearse con cuatro disposiciones fundamentales del ordenamiento jurídico costarricense. Esta guía informativa <strong>no sustituye los criterios jurídicos oficiales</strong> de la Oficina Jurídica de la UCR ni las directrices del MEP.
+                </p>
+                <div class="flex flex-wrap gap-2 mt-4">
+                    <a href="#ley10554" class="px-3 py-1.5 bg-white border border-blue-200 rounded-lg text-xs font-bold text-mep-blue hover:bg-blue-100 transition-colors">1. Ley N.° 10554 (Información Pública)</a>
+                    <a href="#ley7600" class="px-3 py-1.5 bg-white border border-blue-200 rounded-lg text-xs font-bold text-mep-blue hover:bg-blue-100 transition-colors">2. Ley N.° 7600 (Accesibilidad)</a>
+                    <a href="#ley8968" class="px-3 py-1.5 bg-white border border-blue-200 rounded-lg text-xs font-bold text-mep-blue hover:bg-blue-100 transition-colors">3. Ley N.° 8968 (Datos Personales)</a>
+                    <a href="#ley8292" class="px-3 py-1.5 bg-white border border-blue-200 rounded-lg text-xs font-bold text-mep-blue hover:bg-blue-100 transition-colors">4. Ley N.° 8292 (Control Interno)</a>
+                    <a href="#matriz-cumplimiento" class="px-3 py-1.5 bg-mep-blue text-white rounded-lg text-xs font-bold hover:bg-blue-700 transition-colors">Matriz de Revisión</a>
+                </div>
+            </section>
+
+            <!-- 1. Ley N.° 10554 -->
+            <section id="ley10554" class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 lg:p-8 mb-8 scroll-mt-[128px] md:scroll-mt-[152px]" aria-labelledby="t-10554">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 id="t-10554" class="text-2xl font-bold text-gray-900">1. Ley N.° 10554 — Acceso a la Información Pública</h2>
+                    <span class="px-3 py-1 bg-blue-100 text-blue-900 text-xs font-bold rounded-full">Transparencia Activa</span>
+                </div>
+                <p class="text-sm text-gray-700 leading-relaxed mb-4">
+                    La <strong>Ley Marco de Acceso a la Información Pública (Ley N.° 10554)</strong> garantiza el derecho de cualquier persona a acceder de forma gratuita, oportuna y sin necesidad de justificar motivo a la información pública en poder de instituciones estatales (principios de máxima publicidad, transparencia activa, facilitación y formatos abiertos reutilizables).
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
+                        <h3 class="text-sm font-bold text-gray-900 mb-2">Transparencia activa del Proyecto ED-3698</h3>
+                        <ul class="list-disc pl-5 text-xs text-gray-700 space-y-2">
+                            <li><strong>Unidad responsable y autoría:</strong> Proyecto ED-3698 (CIOdD-UCR), diseñado por el <strong>MSI. Agustín Gómez Meléndez</strong> con recursos de <strong>Proyectos Puentes para la Educación (VAS-UCR)</strong> y el aporte docente del <strong>CTP Fernando Volio</strong> y el <strong>CTP Palmar Norte</strong>.</li>
+                            <li><strong>Acceso abierto, licencia y transparencia de IA:</strong> contenido original y repositorio bajo licencia <a href="configuracion.html#licencia" class="text-mep-blue underline font-semibold">Creative Commons CC BY 4.0</a> (uso, descarga y compartición con citación obligatoria) y <a href="configuracion.html#declaracion-ia" class="text-mep-blue underline font-semibold">Declaración de Uso de IA</a> (Claude y Antigravity).</li>
+                            <li><strong>Formatos abiertos y reutilizables:</strong> la plataforma publica contenido en HTML estándar, plantillas descargables en Markdown (<a href="assets/templates/bitacora-trazabilidad-ia.md" download class="text-mep-blue underline">bitácora .md</a>), licencia abierta (<a href="LICENCIA.md" download class="text-mep-blue underline">LICENCIA.md</a>) y enlaces a fuentes primarias.</li>
+                            <li><strong>Versión y fecha visibles:</strong> versión 1.3.0 (cohorte enero 2027), con fecha explícita de verificación en la tabla de herramientas (<a href="herramientas-ia.html" class="text-mep-blue underline">Marco de decisión</a>).</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
+                        <h3 class="text-sm font-bold text-gray-900 mb-2">Canal de solicitudes de información pública</h3>
+                        <p class="text-xs text-gray-700 leading-relaxed mb-2">
+                            Cualquier persona puede solicitar información relacionada con este proyecto de acción social sin necesidad de justificar su interés:
+                        </p>
+                        <ul class="text-xs text-gray-700 space-y-2">
+                            <li><strong>Correo institucional:</strong> <a href="mailto:ciodd@ucr.ac.cr?subject=Solicitud%20de%20informaci%C3%B3n%20ED-3698%20(Ley%2010554)" class="text-mep-blue underline">ciodd@ucr.ac.cr</a></li>
+                            <li><strong>Teléfono:</strong> <a href="tel:+50625111488" class="text-mep-blue underline">(506) 2511-1488</a></li>
+                            <li><strong>Plazo legal de referencia:</strong> atención expedita conforme a los plazos establecidos en la Ley N.° 10554 (marco general de 10 días hábiles, salvo prórroga fundamentada).</li>
+                            <li><strong>Sitio institucional:</strong> <a href="https://ciodd.ucr.ac.cr/" target="_blank" rel="noopener noreferrer" class="text-mep-blue underline">ciodd.ucr.ac.cr ↗</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Ley N.° 7600 -->
+            <section id="ley7600" class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 lg:p-8 mb-8 scroll-mt-[128px] md:scroll-mt-[152px]" aria-labelledby="t-7600">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 id="t-7600" class="text-2xl font-bold text-gray-900">2. Ley N.° 7600 — Igualdad de Oportunidades y Declaración de Accesibilidad</h2>
+                    <span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-bold rounded-full">WCAG 2.2 AA</span>
+                </div>
+                <p class="text-sm text-gray-700 leading-relaxed mb-4">
+                    En cumplimiento del <strong>artículo 50 de la Ley N.° 7600</strong> (<em>«Las instituciones públicas y privadas deberán garantizar que la información dirigida al público sea accesible a todas las personas, según sus necesidades particulares»</em>) y la <strong>Ley N.° 8661</strong> (Convención sobre los Derechos de las Personas con Discapacidad), este sitio aplica criterios técnicos de las pautas <strong>WCAG 2.2 Nivel AA</strong> e integra herramientas directas de accesibilidad universal.
+                </p>
+
+                <div class="bg-green-50 border border-green-200 rounded-xl p-5 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-sm font-bold text-green-900 mb-1">Panel de Accesibilidad Universal disponible en todas las páginas</h3>
+                        <p class="text-xs text-green-900">
+                            Incluye enlace <em>Saltar al contenido principal</em>, ajuste de tamaño de texto (85 %–145 %), alto contraste, escala de grises, tipografía de lectura facilitada, espaciado amplio, subrayado de enlaces, guía visual de lectura, reducción de animaciones y lector de voz en español. Atajo de teclado: <strong>Alt + A</strong>.
+                        </p>
+                    </div>
+                    <button type="button" onclick="if(window.abrirPanelAccesibilidad) window.abrirPanelAccesibilidad();" class="px-4 py-2.5 bg-mep-green hover:bg-green-800 text-white rounded-xl text-xs font-bold shrink-0 shadow-sm transition-colors">
+                        Abrir panel de accesibilidad
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
+                        <h3 class="text-sm font-bold text-gray-900 mb-2">Medidas técnicas implementadas</h3>
+                        <ul class="list-disc pl-5 text-xs text-gray-700 space-y-2">
+                            <li>Paleta institucional ajustada a contraste WCAG AA (azul <code>#0066cc</code>, verde <code>#00803a</code>, naranja <code>#c2410c</code>).</li>
+                            <li>Navegación por teclado en menús (<code>inert</code> y cierre con <code>Escape</code>), grafo de módulos, tooltips del glosario y formularios.</li>
+                            <li>Estructura semántica con landmarks (<code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>, <code>role="region"</code>) y encabezados jerárquicos.</li>
+                            <li>Diseño adaptable probado sin desbordamiento horizontal entre 320 px y 1024 px.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+                        <h3 class="text-sm font-bold text-amber-900 mb-2">Limitaciones conocidas y reporte de barreras</h3>
+                        <ul class="list-disc pl-5 text-xs text-amber-900 space-y-2">
+                            <li><strong>Recursos interactivos externos (Genially):</strong> se alojan en un servicio de terceros; por ello, cada recurso incluye título accesible y un enlace alternativo de apertura externa.</li>
+                            <li><strong>Documentos PDF de terceros:</strong> algunos documentos del catálogo en <a href="descargas.html" class="underline font-semibold">Descargas</a> provienen de organismos externos y pueden no contar con etiquetado PDF/UA completo.</li>
+                            <li><strong>Validación con tecnologías de apoyo:</strong> las pruebas automatizadas con <code>axe-core</code> registran 0 incidencias críticas; queda programada la prueba manual con lectores de pantalla (NVDA / VoiceOver) antes del lanzamiento definitivo.</li>
+                            <li><strong>Reporte una barrera:</strong> escriba a <a href="mailto:ciodd@ucr.ac.cr?subject=Accesibilidad%20ED-3698%20(Ley%207600)" class="underline font-semibold">ciodd@ucr.ac.cr</a> indicando la página y la dificultad encontrada.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Ley N.° 8968 -->
+            <section id="ley8968" class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 lg:p-8 mb-8 scroll-mt-[128px] md:scroll-mt-[152px]" aria-labelledby="t-8968">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 id="t-8968" class="text-2xl font-bold text-gray-900">3. Ley N.° 8968 — Protección de Datos Personales</h2>
+                    <span class="px-3 py-1 bg-red-100 text-red-800 text-xs font-bold rounded-full">Privacidad por Diseño</span>
+                </div>
+                <p class="text-sm text-gray-700 leading-relaxed mb-4">
+                    La <strong>Ley de Protección de la Persona frente al Tratamiento de sus Datos Personales (Ley N.° 8968)</strong> protege la autodeterminación informativa, exige consentimiento informado para el tratamiento de datos personales (<strong>art. 5</strong>) y establece protección reforzada para los datos sensibles (<strong>art. 9</strong>), bajo fiscalización de la <strong>PRODHAB</strong>.
+                </p>
+                <ul class="list-disc pl-6 text-sm text-gray-700 space-y-2 mb-4">
+                    <li><strong>Sin recopilación en servidor:</strong> el sitio es estático; no exige cuentas ni envía datos personales a servidores del CIOdD o de la UCR.</li>
+                    <li><strong>Control local del usuario:</strong> el progreso de cuestionarios, el perfil de ruta, las reflexiones y las preferencias de accesibilidad se guardan únicamente en el navegador (<code>localStorage</code>) y pueden eliminarse por completo desde <a href="configuracion.html" class="text-mep-blue underline">Acerca del proyecto</a>.</li>
+                    <li><strong>Protección de datos de estudiantes:</strong> el curso enseña a no ingresar datos personales ni sensibles de menores en herramientas externas y ofrece el semáforo de datos en el <a href="herramientas-ia.html" class="text-mep-blue underline">Marco de decisión</a>.</li>
+                    <li><strong>Transparencia sobre terceros:</strong> el detalle de servicios externos (GitHub Pages, Google Fonts, Genially, WhatsApp) y las vías ante la PRODHAB constan en la <a href="politica-privacidad.html" class="text-mep-blue underline">Política de Privacidad</a>.</li>
+                </ul>
+            </section>
+
+            <!-- 4. Ley N.° 8292 -->
+            <section id="ley8292" class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 lg:p-8 mb-8 scroll-mt-[128px] md:scroll-mt-[152px]" aria-labelledby="t-8292">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 id="t-8292" class="text-2xl font-bold text-gray-900">4. Ley N.° 8292 — Ley General de Control Interno</h2>
+                    <span class="px-3 py-1 bg-purple-100 text-purple-800 text-xs font-bold rounded-full">Trazabilidad y Rendición de Cuentas</span>
+                </div>
+                <p class="text-sm text-gray-700 leading-relaxed mb-4">
+                    La <strong>Ley General de Control Interno (Ley N.° 8292)</strong> dispone que las instituciones públicas deben mantener sistemas de información confiables, oportunos y documentados que respalden la gestión documental, la prevención de riesgos y la rendición de cuentas (<strong>arts. 7, 8, 10, 12 y 16</strong>).
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
+                        <h3 class="text-sm font-bold text-gray-900 mb-2">Gobernanza y control del proyecto ED-3698</h3>
+                        <ul class="list-disc pl-5 text-xs text-gray-700 space-y-2">
+                            <li><strong>Trazabilidad de versiones:</strong> cada actualización curricular y técnica se documenta con línea base etiquetada, registro auditable de hallazgos y fechas de verificación.</li>
+                            <li><strong>Separación de ambientes:</strong> el paquete público se exporta con lista blanca para evitar la exposición accidental de insumos internos, respaldos o corpus de trabajo.</li>
+                            <li><strong>Seguridad y mantenimiento:</strong> política CSP estricta en todas las páginas, eliminación de dependencias CDN no verificables y ciclo trimestral de revisión de herramientas y normativa.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
+                        <h3 class="text-sm font-bold text-gray-900 mb-2">Apoyo a la rendición de cuentas docente</h3>
+                        <ul class="list-disc pl-5 text-xs text-gray-700 space-y-2">
+                            <li>La <a href="caja-practica.html#bitacora-seccion" class="text-mep-blue underline font-semibold">Bitácora de Trazabilidad de IA</a> permite a la persona docente documentar propósito pedagógico, herramienta utilizada, verificación de riesgos y curación humana.</li>
+                            <li><strong>Alcance honesto:</strong> la bitácora es una buena práctica de transparencia y respaldo pedagógico; por sí sola <strong>no sustituye</strong> los procedimientos administrativos ni el sistema formal de control interno de cada centro educativo del MEP.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Matriz resumen para etapa de revisión -->
+            <section id="matriz-cumplimiento" class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 lg:p-8 mb-8 scroll-mt-[128px] md:scroll-mt-[152px]" aria-labelledby="t-matriz">
+                <h2 id="t-matriz" class="text-2xl font-bold text-gray-900 mb-2">Matriz de Revisión Normativa (Preparación Cohorte 2027)</h2>
+                <p class="text-sm text-gray-600 mb-4">Resumen verificable para la revisión interna de la UCR antes de la publicación.</p>
+                <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Matriz de revisión normativa">
+                    <table class="min-w-full text-sm border border-gray-200 rounded-lg">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th scope="col" class="p-3 text-left font-bold text-gray-900">Norma</th>
+                                <th scope="col" class="p-3 text-left font-bold text-gray-900">Eje aplicado</th>
+                                <th scope="col" class="p-3 text-left font-bold text-gray-900">Evidencia en la plataforma</th>
+                                <th scope="col" class="p-3 text-left font-bold text-gray-900">Estado de revisión</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 text-xs text-gray-700">
+                            <tr class="align-top">
+                                <th scope="row" class="p-3 text-left font-bold text-gray-900">Ley N.° 10554</th>
+                                <td class="p-3">Transparencia activa, acceso gratuito y formatos abiertos.</td>
+                                <td class="p-3">Ficha de transparencia activa, versión y fechas visibles, plantilla <code>.md</code> abierta, canales y plazo legal de solicitud.</td>
+                                <td class="p-3"><span class="px-2 py-0.5 bg-green-100 text-green-800 font-bold rounded-full">Implementado · Listo para revisión</span></td>
+                            </tr>
+                            <tr class="align-top">
+                                <th scope="row" class="p-3 text-left font-bold text-gray-900">Ley N.° 7600 (art. 50)</th>
+                                <td class="p-3">Información accesible y equiparación de oportunidades (WCAG 2.2 AA).</td>
+                                <td class="p-3">Enlace saltar al contenido, panel universal en todas las páginas (texto, contraste, dislexia, espaciado, guía, lector de voz), declaración y canal de barreras.</td>
+                                <td class="p-3"><span class="px-2 py-0.5 bg-amber-100 text-amber-900 font-bold rounded-full">Implementado · Validar con NVDA/VoiceOver</span></td>
+                            </tr>
+                            <tr class="align-top">
+                                <th scope="row" class="p-3 text-left font-bold text-gray-900">Ley N.° 8968 (arts. 5 y 9)</th>
+                                <td class="p-3">Minimización de datos, consentimiento informado y datos sensibles.</td>
+                                <td class="p-3">Arquitectura local sin servidor, borrado integral en Configuración, semáforo de datos, Política de Privacidad con terceros y PRODHAB.</td>
+                                <td class="p-3"><span class="px-2 py-0.5 bg-amber-100 text-amber-900 font-bold rounded-full">Implementado · Visto bueno jurídico UCR</span></td>
+                            </tr>
+                            <tr class="align-top">
+                                <th scope="row" class="p-3 text-left font-bold text-gray-900">Ley N.° 8292 (arts. 8, 12 y 16)</th>
+                                <td class="p-3">Control interno, gestión documental, trazabilidad y rendición de cuentas.</td>
+                                <td class="p-3">Control de versiones auditable, tabla fechada con revisión trimestral, separación repositorio trabajo/público, CSP estricta y Bitácora de Trazabilidad.</td>
+                                <td class="p-3"><span class="px-2 py-0.5 bg-green-100 text-green-800 font-bold rounded-full">Implementado · Listo para revisión</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-xs text-gray-600 mt-4">Última actualización de esta capa normativa: 4 de diciembre de 2026 (versión 1.3.0).</p>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 text-gray-300 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+                <div>
+                    <p class="text-white text-lg font-bold mb-3 flex items-center gap-2">
+                        <span class="text-mep-blue bg-white rounded flex items-center justify-center w-6 h-6 text-sm" aria-hidden="true">🎓</span>
+                        Caja de Herramientas
+                    </p>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Plataforma de autoformación docente en Inteligencia Artificial, diseñada para el contexto educativo costarricense y alineada con la guía MEP 2026.
+                    </p>
+                </div>
+                <div>
+                    <p class="text-white text-sm font-bold uppercase tracking-wider mb-3">Enlaces Rápidos</p>
+                    <ul class="space-y-2">
+                        <li><a href="ayuda.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Tutorial paso a paso</a></li>
+                        <li><a href="herramientas-ia.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Marco de decisión (herramientas y datos)</a></li>
+                        <li><a href="ia-educacion.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Marco conceptual: IA en Educación</a></li>
+                        <li><a href="prompts-efectivos.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Guía de Prompts (Método 4P)</a></li>
+                        <li><a href="comunidad.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Comunidad y soporte</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-white text-sm font-bold uppercase tracking-wider mb-3">Marco Legal y Transparencia</p>
+                    <ul class="space-y-2">
+                        <li><a href="marco-normativo.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Marco Normativo (Leyes 10554, 7600, 8968 y 8292)</a></li>
+                        <li><a href="marco-normativo.html#ley7600" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Declaración de Accesibilidad (Ley 7600)</a></li>
+                        <li><a href="politica-privacidad.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Política de Privacidad (Ley 8968)</a></li>
+                        <li><a href="terminos-uso.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Términos de Uso</a></li>
+                        <li><a href="configuracion.html#licencia" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Licencia CC BY 4.0, Créditos y Uso de IA</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-sm text-gray-300 text-center md:text-left space-y-1">
+                    <p>
+                        Diseño: <strong>MSI. Agustín Gómez Meléndez</strong> (CIOdD-UCR) · Proyecto <strong>ED-3698</strong> y <strong>Proyectos Puentes para la Educación (VAS-UCR)</strong> · Agradecimiento a docentes del <strong>CTP Fernando Volio</strong> y <strong>CTP Palmar Norte</strong>.
+                    </p>
+                    <p class="text-xs text-gray-300">
+                        Obra original bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer" class="underline hover:text-white font-semibold">Creative Commons CC BY 4.0</a> (uso, descarga y compartición citando autoría) · <a href="configuracion.html#declaracion-ia" class="underline hover:text-white">Declaración de Uso de IA (Claude y Antigravity)</a>.
+                    </p>
+                </div>
+                <div class="flex gap-6">
+                    <a href="https://www.facebook.com/CIOdD.UCR" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors p-1">
+                        <span class="sr-only">Facebook del CIOdD-UCR</span>
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                    </a>
+                    <a href="https://x.com/CIOdDUCR" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors p-1">
+                        <span class="sr-only">X (Twitter) del CIOdD-UCR</span>
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                sidebar.classList.add('translate-x-0');
+                overlay.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                sidebar.classList.remove('translate-x-0');
+                overlay.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+    </script>
+    <script src="ruta-aprendizaje.js"></script>
+    <script src="menu-movil.js"></script>
+    <script src="accesibilidad.js"></script>
+</body>
+</html>

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; frame-src https://view.genially.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Información - Caja de Herramientas</title>
+    <link rel="stylesheet" href="assets/css/tailwind.css">
+    <link rel="stylesheet" href="assets/css/accesibilidad.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased flex flex-col min-h-screen">
+    <!-- Top Bar Institucional -->
+    <div class="fixed top-0 left-0 right-0 h-12 md:h-14 bg-white border-b border-gray-200 z-[60] flex items-center justify-between px-4 md:px-6 shadow-sm" role="region" aria-label="Identidad institucional UCR y CIOdD">
+        <div class="flex items-center gap-4 md:gap-6 h-full py-2">
+            <img src="Logos/UCR.png" alt="UCR" class="h-6 md:h-8 object-contain">
+            <img src="Logos/VASUCR.png" alt="VAS" class="h-6 md:h-8 object-contain">
+            <img src="Logos/PuenteVAS.png" alt="Puentes" class="h-6 md:h-8 object-contain hidden sm:block">
+            <img src="Logos/CIOdD.jpg" alt="CIOdD" class="h-6 md:h-8 object-contain">
+        </div>
+        <div class="flex items-center h-full py-2">
+            <img src="Logos/ED3698.png" alt="ED3698" class="h-6 md:h-8 object-contain">
+        </div>
+    </div>
+
+    
+    <!-- Header -->
+    <header class="fixed top-12 md:top-14 left-0 right-0 h-16 md:h-20 bg-white/80 backdrop-blur-md border-b border-gray-200 z-20 flex items-center justify-between px-4 md:px-6 shadow-sm">
+        <div class="flex items-center gap-4">
+            <!-- Botón menú hamburguesa -->
+            <button class="lg:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-mep-blue" onclick="toggleSidebar()" aria-label="Abrir o cerrar el menú">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+            <form action="modulos.html" method="get" role="search" class="hidden md:flex items-center relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <svg class="h-5 w-5 text-gray-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <input type="search" name="q" aria-label="Buscar módulos" placeholder="Buscar módulos..." class="pl-10 pr-12 py-2 border border-gray-200 rounded-lg w-64 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-mep-blue focus:border-transparent transition-all">
+                <button type="submit" aria-label="Ejecutar búsqueda de módulos" class="absolute inset-y-0 right-0 px-2.5 text-gray-600 hover:text-mep-blue rounded-r-lg focus:outline-none focus:ring-2 focus:ring-mep-blue">
+                    <span class="sr-only">Buscar</span>
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                </button>
+            </form>
+            <div class="hidden md:block text-lg font-bold text-gray-900">
+                Información del Proyecto
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="notificaciones.html" class="flex items-center gap-2 px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors text-gray-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                </svg>
+                <span class="text-sm font-medium sr-only sm:not-sr-only sm:block">Notificaciones</span>
+            </a>
+            <a href="preguntas-respuestas.html" class="flex items-center gap-2 px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors text-gray-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="text-sm font-medium sr-only sm:not-sr-only sm:block">Preguntas y Respuestas</span>
+            </a>
+            
+        </div>
+    </header>
+
+    <!-- Wrapper Principal -->
+    <div class="flex flex-1 pt-[112px] md:pt-[136px]">
+        
+        <!-- Overlay Sidebar Móvil -->
+        <div id="sidebarOverlay" class="fixed inset-0 bg-gray-900/50 backdrop-blur-sm z-30 hidden transition-opacity duration-300 lg:hidden" onclick="toggleSidebar()"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-gray-200 transform -translate-x-full transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0 flex flex-col shadow-2xl lg:shadow-none pt-[112px] md:pt-[136px] lg:pt-0">
+            <div class="flex items-center gap-3 px-6 py-5 border-b border-gray-100">
+                <div class="w-10 h-10 bg-gradient-to-br from-mep-blue to-blue-800 rounded-xl flex items-center justify-center text-white text-xl shadow-inner">🎓</div>
+                <div class="text-lg font-bold text-gray-900 tracking-tight">Caja Tools</div>
+            </div>
+
+                                    <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto" aria-label="Menú principal">
+                <a href="index.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">📊</span>
+                    <span>Inicio</span>
+                </a>
+                <a href="modulos.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">📚</span>
+                    <span>Ruta de aprendizaje</span>
+                </a>
+                <a href="herramientas-ia.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">🚦</span>
+                    <span>Marco de decisión</span>
+                </a>
+                <a href="caja-practica.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">🛠️</span>
+                    <span>Caja práctica</span>
+                </a>
+                <a href="biblioteca.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">📖</span>
+                    <span>Biblioteca</span>
+                </a>
+                <a href="comunidad.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">👥</span>
+                    <span>Comunidad y soporte</span>
+                </a>
+                <a href="ayuda.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">🧭</span>
+                    <span>Tutorial paso a paso</span>
+                </a>
+                <a href="configuracion.html" aria-current="page" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all bg-blue-50 text-mep-blue">
+                    <span class="text-xl group-hover:scale-110 transition-transform " aria-hidden="true">ℹ️</span>
+                    <span>Acerca del proyecto</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 overflow-y-auto">
+
+            <!-- Page Header -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-extrabold text-gray-900 mb-2">Información del Proyecto</h1>
+                <p class="text-gray-600">Datos, referencias y medios de contacto del Centro de Investigación Observatorio del Desarrollo (CIOdD).</p>
+            </div>
+
+            <div class="space-y-6">
+                
+                <!-- About Project -->
+                <div id="creditos" class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden scroll-mt-[128px] md:scroll-mt-[152px]">
+                    <div class="px-6 py-5 border-b border-gray-100 bg-gray-50/50">
+                        <h2 class="text-lg font-bold text-gray-900 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            Acerca del Proyecto, Créditos y Agradecimientos
+                        </h2>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <p class="text-gray-700 leading-relaxed">
+                            Esta plataforma es parte del proyecto <strong>ED-3698 «Inteligencia Artificial en el aula: una guía para la educación innovadora»</strong>, diseñado y coordinado por el <strong>MSI. Agustín Gómez Meléndez</strong> en el <strong>Centro de Investigación Observatorio del Desarrollo (CIOdD)</strong> de la Universidad de Costa Rica (UCR).
+                        </p>
+                        <p class="text-gray-700 leading-relaxed">
+                            El objetivo del <strong>CIOdD</strong> es contribuir a la creación, gestión y transmisión de conocimiento innovador multi, inter y transdisciplinario, por medio de índices y métricas para la definición y orientación de políticas, con el fin de incidir en el bienestar y desarrollo integral del país.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                            <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200">
+                                <h3 class="text-sm font-bold text-blue-900 mb-1.5">🏛️ Respaldo Institucional y Recursos</h3>
+                                <p class="text-xs text-gray-700 leading-relaxed">
+                                    Este proyecto cuenta con el respaldo y los recursos asignados por el <strong>Programa Proyectos Puentes para la Educación</strong> de la <strong>Vicerrectoría de Acción Social (VAS)</strong> de la Universidad de Costa Rica, en articulación con el Proyecto <strong>ED-3698</strong> del CIOdD-UCR.
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-green-50/60 border border-green-200">
+                                <h3 class="text-sm font-bold text-green-900 mb-1.5">🤝 Agradecimiento Especial a Docentes</h3>
+                                <p class="text-xs text-gray-700 leading-relaxed">
+                                    Agradecimiento especial a <strong>todas las personas docentes del CTP Fernando Volio Jiménez y del CTP de Palmar Norte</strong>, por sus valiosos aportes, acompañamiento pedagógico y retroalimentación desde la realidad cotidiana de los colegios técnicos profesionales de Costa Rica.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Licencia Creative Commons CC BY 4.0 -->
+                <div id="licencia" class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden scroll-mt-[128px] md:scroll-mt-[152px]">
+                    <div class="px-6 py-5 border-b border-gray-100 bg-gray-50/50 flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="text-lg font-bold text-gray-900 flex items-center gap-2">
+                            <span aria-hidden="true">📄</span>
+                            Licencia Abierta: Creative Commons CC BY 4.0
+                        </h2>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-bold rounded-full">CC BY 4.0 Internacional</span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            Los contenidos pedagógicos originales, plantillas y código fuente de esta plataforma y de su repositorio están licenciados bajo <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer" class="text-mep-blue underline font-semibold">Creative Commons Atribución 4.0 Internacional (CC BY 4.0) ↗</a>. Usted puede <strong>usar, descargar, compartir y adaptar</strong> el repositorio libremente, siempre que <strong>cite de manera explícita al diseñador y a la unidad académica</strong>: <strong>MSI. Agustín Gómez Meléndez, CIOdD-UCR</strong>.
+                        </p>
+                        <div class="bg-gray-50 border border-gray-200 rounded-xl p-4">
+                            <p class="text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">Cita recomendada</p>
+                            <p class="text-xs font-mono text-gray-800 leading-relaxed">
+                                Gómez Meléndez, A. (2026). Caja de Herramientas Docente en Inteligencia Artificial para Colegios (Versión 1.3.0) [Plataforma educativa abierta]. Diseño y autoría: MSI. Agustín Gómez Meléndez, Proyecto ED-3698, CIOdD-UCR / Puentes para la Educación (VAS-UCR). Licencia CC BY 4.0.
+                            </p>
+                        </div>
+                        <p class="text-xs text-gray-600 leading-relaxed">
+                            <strong>Alcance:</strong> los documentos PDF de terceros del catálogo de Biblioteca/Descargas, los recursos alojados en Genially y los emblemas institucionales mantienen sus propios derechos y licencias. Consulte el texto completo en <a href="LICENCIA.md" download class="text-mep-blue underline font-semibold">LICENCIA.md</a> y en los <a href="terminos-uso.html" class="text-mep-blue underline font-semibold">Términos de Uso</a>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Declaración de Uso de IA -->
+                <div id="declaracion-ia" class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden scroll-mt-[128px] md:scroll-mt-[152px]">
+                    <div class="px-6 py-5 border-b border-gray-100 bg-gray-50/50 flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="text-lg font-bold text-gray-900 flex items-center gap-2">
+                            <span aria-hidden="true">🤖</span>
+                            Declaración de Uso de Inteligencia Artificial en este Proyecto
+                        </h2>
+                        <span class="px-3 py-1 bg-blue-100 text-blue-900 text-xs font-bold rounded-full">Transparencia Pedagógica</span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            En coherencia con la transparencia y el enfoque crítico que enseña este curso, declaramos el uso de herramientas de Inteligencia Artificial como apoyo técnico y editorial durante el desarrollo y auditoría de las versiones de esta plataforma:
+                        </p>
+                        <ul class="list-disc pl-6 text-sm text-gray-700 space-y-2">
+                            <li><strong>Claude (Anthropic):</strong> apoyo en la auditoría curricular y técnica 2027 (<code>v1.3.0-rc1</code> y <code>v1.3.0-rc2</code>), actualización de contenidos, verificación de coherencia, accesibilidad automatizada, seguridad (CSP/XSS) y diseño adaptable.</li>
+                            <li><strong>Antigravity (Google DeepMind):</strong> apoyo en iteraciones de desarrollo y homologación de la plataforma (<code>v1.1.0</code>–<code>v1.2.0</code>), auditoría de UX/UI y contenidos (<code>v1.3.0-rc3</code>), capa normativa costarricense (Leyes 10554, 7600, 8968 y 8292) y funcionalidades de accesibilidad universal (<code>v1.3.0-rc4</code>).</li>
+                            <li><strong>NotebookLM (Google):</strong> generación preliminar de láminas visuales de apoyo por módulo, sujetas a verificación editorial humana.</li>
+                        </ul>
+                        <p class="text-xs text-gray-700 bg-amber-50 border border-amber-200 rounded-xl p-3.5 leading-relaxed">
+                            <strong>Supervisión y responsabilidad humana:</strong> todas las decisiones curriculares, pedagógicas, éticas, normativas y de publicación han sido dirigidas, revisadas y aprobadas por el <strong>MSI. Agustín Gómez Meléndez (CIOdD-UCR)</strong> y el equipo del Proyecto ED-3698.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+                    <div class="px-6 py-5 border-b border-gray-100 bg-gray-50/50">
+                        <h2 class="text-lg font-bold text-gray-900 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                            Contacto Institucional
+                        </h2>
+                    </div>
+                    <div class="p-0">
+                        <div class="grid grid-cols-1 md:grid-cols-2">
+                            <!-- Dirección -->
+                            <div class="p-6 border-b md:border-b-0 md:border-r border-gray-100">
+                                <h4 class="text-sm font-bold text-gray-900 mb-3 uppercase tracking-wider">Dirección General</h4>
+                                <div class="flex items-center gap-3 mb-2">
+                                    <span class="text-mep-blue">📧</span>
+                                    <a href="mailto:ciodd@ucr.ac.cr" class="text-gray-600 hover:text-mep-blue transition-colors">ciodd@ucr.ac.cr</a>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-mep-blue">📞</span>
+                                    <a href="tel:+50625111488" class="text-gray-600 hover:text-mep-blue transition-colors">(506) 2511-1488</a>
+                                </div>
+                            </div>
+                            
+                            <!-- Administración -->
+                            <div class="p-6 border-b border-gray-100">
+                                <h4 class="text-sm font-bold text-gray-900 mb-3 uppercase tracking-wider">Administración</h4>
+                                <div class="flex items-center gap-3 mb-2">
+                                    <span class="text-mep-blue">📧</span>
+                                    <a href="mailto:johanna.tenorio@ucr.ac.cr" class="text-gray-600 hover:text-mep-blue transition-colors">johanna.tenorio@ucr.ac.cr</a>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-mep-blue">📞</span>
+                                    <a href="tel:+50625114878" class="text-gray-600 hover:text-mep-blue transition-colors">(506) 2511-4878</a>
+                                </div>
+                            </div>
+
+                            <!-- Prensa -->
+                            <div class="p-6 border-b md:border-b-0 md:border-r border-gray-100">
+                                <h4 class="text-sm font-bold text-gray-900 mb-3 uppercase tracking-wider">Prensa</h4>
+                                <div class="flex items-center gap-3 mb-2">
+                                    <span class="text-mep-blue">📧</span>
+                                    <a href="mailto:ciodd@ucr.ac.cr" class="text-gray-600 hover:text-mep-blue transition-colors">ciodd@ucr.ac.cr</a>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-mep-blue">📞</span>
+                                    <a href="tel:+50625114878" class="text-gray-600 hover:text-mep-blue transition-colors">(506) 2511-4878</a>
+                                </div>
+                            </div>
+
+                            <!-- Ubicación -->
+                            <div class="p-6">
+                                <h4 class="text-sm font-bold text-gray-900 mb-3 uppercase tracking-wider">Ubicación</h4>
+                                <div class="flex items-start gap-3">
+                                    <span class="text-mep-blue mt-1">📍</span>
+                                    <p class="text-gray-600 text-sm leading-relaxed">
+                                        Montes de Oca, San Pedro.<br>
+                                        De la Fuente de la Hispanidad 100 E, 100 N, 100 E, 25 N.<br>
+                                        Universidad de Costa Rica.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enlaces y Redes -->
+                <div class="bg-blue-50 rounded-2xl border border-blue-100 p-6 shadow-inner mt-8">
+                    <h3 class="text-sm font-bold text-mep-blue uppercase tracking-wider mb-6">Enlaces y Redes Sociales (CIOdD)</h3>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://ciodd.ucr.ac.cr/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-white rounded-lg border border-blue-200 text-gray-700 hover:text-mep-blue hover:shadow-sm transition-all text-sm font-medium flex items-center gap-2">
+                            🌐 Sitio Web CIOdD
+                        </a>
+                        <a href="https://www.facebook.com/CIOdD.UCR" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-white rounded-lg border border-blue-200 text-gray-700 hover:text-mep-blue hover:shadow-sm transition-all text-sm font-medium flex items-center gap-2">
+                            📘 Facebook
+                        </a>
+                        <a href="https://www.instagram.com/ciobdesarrollo/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-white rounded-lg border border-blue-200 text-gray-700 hover:text-mep-blue hover:shadow-sm transition-all text-sm font-medium flex items-center gap-2">
+                            📸 Instagram
+                        </a>
+                        <a href="https://www.twitter.com/CIOdDUCR" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-white rounded-lg border border-blue-200 text-gray-700 hover:text-mep-blue hover:shadow-sm transition-all text-sm font-medium flex items-center gap-2">
+                            🐦 Twitter
+                        </a>
+                        <a href="https://www.youtube.com/channel/UC6Kz7-OMjFg4zwNDehxs2jQ" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-white rounded-lg border border-blue-200 text-gray-700 hover:text-mep-blue hover:shadow-sm transition-all text-sm font-medium flex items-center gap-2">
+                            ▶️ YouTube
+                        </a>
+                        <a href="https://www.linkedin.com/company/obdesarrollo/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-white rounded-lg border border-blue-200 text-gray-700 hover:text-mep-blue hover:shadow-sm transition-all text-sm font-medium flex items-center gap-2">
+                            💼 LinkedIn
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Marco Normativo, Transparencia y Accesibilidad -->
+                <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+                    <div class="px-6 py-5 border-b border-gray-100 bg-gray-50/50">
+                        <h2 class="text-lg font-bold text-gray-900 flex items-center gap-2">
+                            <span aria-hidden="true">⚖️</span>
+                            Marco Normativo, Transparencia y Accesibilidad
+                        </h2>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            Este sitio documenta su alineamiento con la <strong>Ley N.° 10554</strong> (Acceso a la Información Pública), la <strong>Ley N.° 7600</strong> (Igualdad de Oportunidades y Accesibilidad Universal), la <strong>Ley N.° 8968</strong> (Protección de Datos Personales) y la <strong>Ley N.° 8292</strong> (Control Interno).
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="marco-normativo.html" class="px-4 py-2.5 bg-mep-blue hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-colors shadow-sm">
+                                Ver Marco Normativo y Matriz de Revisión →
+                            </a>
+                            <button type="button" onclick="if(window.abrirPanelAccesibilidad) window.abrirPanelAccesibilidad();" class="px-4 py-2.5 bg-mep-green hover:bg-green-800 text-white rounded-xl text-xs font-bold transition-colors shadow-sm">
+                                ♿ Abrir Panel de Accesibilidad (Alt+A)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seguridad y Progreso Local -->
+                <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+                    <div class="px-6 py-5 border-b border-gray-100 bg-gray-50/50">
+                        <h2 class="text-lg font-bold text-gray-900 flex items-center gap-2">
+                            <span aria-hidden="true">⚙️</span>
+                            Seguridad y Progreso Local
+                        </h2>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Su progreso en los cuestionarios, la configuración de su perfil docente, sus reflexiones y sus preferencias de accesibilidad se almacenan exclusivamente de manera local en este navegador web (usando <code>LocalStorage</code>). Para comenzar el curso desde cero o borrar todos sus datos del dispositivo, presione el botón de abajo.
+                        </p>
+                        <div class="bg-red-50 border border-red-200 rounded-xl p-4 text-xs text-red-800 leading-relaxed">
+                            <strong>⚠️ Advertencia:</strong> Esta acción borrará permanentemente sus respuestas a los cuestionarios de los 10 módulos y su configuración de perfil. Esta acción no se puede deshacer.
+                        </div>
+                        <div>
+                            <button onclick="borrarProgresoLocal()" class="px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold transition-all shadow-md transform active:scale-95 flex items-center gap-2">
+                                🗑️ Borrar mi progreso local
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+</main>
+    </div>
+
+            <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 text-gray-300 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+                <div>
+                    <p class="text-white text-lg font-bold mb-3 flex items-center gap-2">
+                        <span class="text-mep-blue bg-white rounded flex items-center justify-center w-6 h-6 text-sm" aria-hidden="true">🎓</span>
+                        Caja de Herramientas
+                    </p>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Plataforma de autoformación docente en Inteligencia Artificial, diseñada para el contexto educativo costarricense y alineada con la guía MEP 2026.
+                    </p>
+                </div>
+                <div>
+                    <p class="text-white text-sm font-bold uppercase tracking-wider mb-3">Enlaces Rápidos</p>
+                    <ul class="space-y-2">
+                        <li><a href="ayuda.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Tutorial paso a paso</a></li>
+                        <li><a href="herramientas-ia.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Marco de decisión (herramientas y datos)</a></li>
+                        <li><a href="ia-educacion.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Marco conceptual: IA en Educación</a></li>
+                        <li><a href="prompts-efectivos.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Guía de Prompts (Método 4P)</a></li>
+                        <li><a href="comunidad.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Comunidad y soporte</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-white text-sm font-bold uppercase tracking-wider mb-3">Marco Legal y Transparencia</p>
+                    <ul class="space-y-2">
+                        <li><a href="marco-normativo.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Marco Normativo (Leyes 10554, 7600, 8968 y 8292)</a></li>
+                        <li><a href="marco-normativo.html#ley7600" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Declaración de Accesibilidad (Ley 7600)</a></li>
+                        <li><a href="politica-privacidad.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Política de Privacidad (Ley 8968)</a></li>
+                        <li><a href="terminos-uso.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Términos de Uso</a></li>
+                        <li><a href="configuracion.html#licencia" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Licencia CC BY 4.0, Créditos y Uso de IA</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-sm text-gray-300 text-center md:text-left space-y-1">
+                    <p>
+                        Diseño: <strong>MSI. Agustín Gómez Meléndez</strong> (CIOdD-UCR) · Proyecto <strong>ED-3698</strong> y <strong>Proyectos Puentes para la Educación (VAS-UCR)</strong> · Agradecimiento a docentes del <strong>CTP Fernando Volio</strong> y <strong>CTP Palmar Norte</strong>.
+                    </p>
+                    <p class="text-xs text-gray-300">
+                        Obra original bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer" class="underline hover:text-white font-semibold">Creative Commons CC BY 4.0</a> (uso, descarga y compartición citando autoría) · <a href="configuracion.html#declaracion-ia" class="underline hover:text-white">Declaración de Uso de IA (Claude y Antigravity)</a>.
+                    </p>
+                </div>
+                <div class="flex gap-6">
+                    <a href="https://www.facebook.com/CIOdD.UCR" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors p-1">
+                        <span class="sr-only">Facebook del CIOdD-UCR</span>
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                    </a>
+                    <a href="https://x.com/CIOdDUCR" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors p-1">
+                        <span class="sr-only">X (Twitter) del CIOdD-UCR</span>
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Manejo de estado UI (Vainilla JS) -->
+    <script>
+        // Sidebar Toggle
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                sidebar.classList.add('translate-x-0');
+                overlay.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                sidebar.classList.remove('translate-x-0');
+                overlay.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+
+        // Switches Toggle
+        function toggleSwitch(button) {
+            const span = button.querySelector('span');
+            const isChecked = button.getAttribute('aria-checked') === 'true';
+            
+            if (isChecked) {
+                // Turn off
+                button.setAttribute('aria-checked', 'false');
+                button.classList.remove('bg-mep-blue');
+                button.classList.add('bg-gray-200');
+                span.classList.remove('translate-x-5');
+                span.classList.add('translate-x-0');
+            } else {
+                // Turn on
+                button.setAttribute('aria-checked', 'true');
+                button.classList.remove('bg-gray-200');
+                button.classList.add('bg-mep-blue');
+                span.classList.remove('translate-x-0');
+                span.classList.add('translate-x-5');
+            }
+        }
+
+        // Borrar el progreso local del LocalStorage
+        function borrarProgresoLocal() {
+            if (confirm("¿Está seguro de que desea borrar todo su progreso local? Esto reiniciará su avance en todos los módulos y borrará su perfil y las reflexiones que escribió.")) {
+                // Borrar todo lo que esta plataforma guardó en el navegador: progreso, perfil,
+                // reflexiones escritas en los módulos y preferencias (claves «caja_*» y «reflection_*»).
+                try {
+                    Object.keys(localStorage).forEach(function (k) {
+                        if (k.indexOf('caja_') === 0 || k.indexOf('reflection_') === 0) localStorage.removeItem(k);
+                    });
+                } catch (e) {}
+                
+                alert("Progreso local borrado con éxito. La página se recargará.");
+                window.location.reload();
+            }
+        }
+    </script>
+    <script src="ruta-aprendizaje.js"></script>
+    <script src="menu-movil.js"></script>
+    <script src="accesibilidad.js"></script>
+</body>
+</html>

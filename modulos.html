@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; frame-src https://view.genially.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Módulos - Caja de Herramientas</title>
+    <link rel="stylesheet" href="assets/css/tailwind.css">
+    <link rel="stylesheet" href="assets/css/accesibilidad.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .roadmap-node circle {
+            transition: all 0.3s ease;
+        }
+        .roadmap-node:hover circle {
+            r: 22px;
+            filter: drop-shadow(0 0 10px rgba(0, 102, 204, 0.6));
+        }
+        .node-completed circle {
+            fill: #00803a !important;
+            stroke: #14532d !important;
+        }
+        .node-recommended circle {
+            fill: #0066cc !important;
+            stroke: #1e3a8a !important;
+            filter: drop-shadow(0 0 8px rgba(0, 102, 204, 0.7));
+            animation: pulse-glow 2s infinite alternate;
+        }
+        .node-locked circle {
+            fill: #4b5563 !important;
+            stroke: #1f2937 !important;
+            opacity: 0.7;
+        }
+        .node-active circle {
+            stroke: #c2410c !important;
+            stroke-width: 4px !important;
+            r: 22px !important;
+        }
+        @keyframes pulse-glow {
+            from { filter: drop-shadow(0 0 3px rgba(0, 102, 204, 0.4)); }
+            to { filter: drop-shadow(0 0 10px rgba(0, 102, 204, 0.8)); }
+        }
+    </style>
+    <script src="modules-data.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased flex flex-col min-h-screen">
+    <!-- Top Bar Institucional -->
+    <div class="fixed top-0 left-0 right-0 h-12 md:h-14 bg-white border-b border-gray-200 z-[60] flex items-center justify-between px-4 md:px-6 shadow-sm" role="region" aria-label="Identidad institucional UCR y CIOdD">
+        <div class="flex items-center gap-4 md:gap-6 h-full py-2">
+            <img src="Logos/UCR.png" alt="UCR" class="h-6 md:h-8 object-contain">
+            <img src="Logos/VASUCR.png" alt="VAS" class="h-6 md:h-8 object-contain">
+            <img src="Logos/PuenteVAS.png" alt="Puentes" class="h-6 md:h-8 object-contain hidden sm:block">
+            <img src="Logos/CIOdD.jpg" alt="CIOdD" class="h-6 md:h-8 object-contain">
+        </div>
+        <div class="flex items-center h-full py-2">
+            <img src="Logos/ED3698.png" alt="ED3698" class="h-6 md:h-8 object-contain">
+        </div>
+    </div>
+
+    
+    <!-- Header -->
+    <header class="fixed top-12 md:top-14 left-0 right-0 h-16 md:h-20 bg-white/80 backdrop-blur-md border-b border-gray-200 z-20 flex items-center justify-between px-4 md:px-6 shadow-sm">
+        <div class="flex items-center gap-4">
+            <!-- Botón menú hamburguesa -->
+            <button class="lg:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-mep-blue" onclick="toggleSidebar()" aria-label="Abrir o cerrar el menú">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+            <form action="modulos.html" method="get" role="search" class="hidden md:flex items-center relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <svg class="h-5 w-5 text-gray-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <input type="search" name="q" aria-label="Buscar módulos" placeholder="Buscar módulos..." class="pl-10 pr-12 py-2 border border-gray-200 rounded-lg w-64 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-mep-blue focus:border-transparent transition-all">
+                <button type="submit" aria-label="Ejecutar búsqueda de módulos" class="absolute inset-y-0 right-0 px-2.5 text-gray-600 hover:text-mep-blue rounded-r-lg focus:outline-none focus:ring-2 focus:ring-mep-blue">
+                    <span class="sr-only">Buscar</span>
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                </button>
+            </form>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="notificaciones.html" class="flex items-center gap-2 px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors text-gray-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                </svg>
+                <span class="text-sm font-medium sr-only sm:not-sr-only sm:block">Notificaciones</span>
+            </a>
+            <a href="preguntas-respuestas.html" class="flex items-center gap-2 px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors text-gray-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="text-sm font-medium sr-only sm:not-sr-only sm:block">Preguntas y Respuestas</span>
+            </a>
+            
+        </div>
+    </header>
+
+    <!-- Wrapper Principal -->
+    <div class="flex flex-1 pt-[112px] md:pt-[136px]">
+        
+        <!-- Overlay Sidebar Móvil -->
+        <div id="sidebarOverlay" class="fixed inset-0 bg-gray-900/50 backdrop-blur-sm z-30 hidden transition-opacity duration-300 lg:hidden" onclick="toggleSidebar()"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-gray-200 transform -translate-x-full transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0 flex flex-col shadow-2xl lg:shadow-none pt-[112px] md:pt-[136px] lg:pt-0">
+            <div class="flex items-center gap-3 px-6 py-5 border-b border-gray-100">
+                <div class="w-10 h-10 bg-gradient-to-br from-mep-blue to-blue-800 rounded-xl flex items-center justify-center text-white text-xl shadow-inner">🎓</div>
+                <div class="text-lg font-bold text-gray-900 tracking-tight">Caja Tools</div>
+            </div>
+
+                                    <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto" aria-label="Menú principal">
+                <a href="index.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">📊</span>
+                    <span>Inicio</span>
+                </a>
+                <a href="modulos.html" aria-current="page" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all bg-blue-50 text-mep-blue">
+                    <span class="text-xl group-hover:scale-110 transition-transform " aria-hidden="true">📚</span>
+                    <span>Ruta de aprendizaje</span>
+                </a>
+                <a href="herramientas-ia.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">🚦</span>
+                    <span>Marco de decisión</span>
+                </a>
+                <a href="caja-practica.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">🛠️</span>
+                    <span>Caja práctica</span>
+                </a>
+                <a href="biblioteca.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">📖</span>
+                    <span>Biblioteca</span>
+                </a>
+                <a href="comunidad.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">👥</span>
+                    <span>Comunidad y soporte</span>
+                </a>
+                <a href="ayuda.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">🧭</span>
+                    <span>Tutorial paso a paso</span>
+                </a>
+                <a href="configuracion.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">ℹ️</span>
+                    <span>Acerca del proyecto</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 overflow-y-auto">
+            
+            <!-- Page Header -->
+            <div class="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <h1 class="text-3xl font-extrabold text-gray-900 mb-2">Ruta de Aprendizaje y Módulos</h1>
+                    <p class="text-gray-600">Selecciona tu interés abajo para ver cómo cambian los módulos recomendados en tu ruta paso a paso.</p>
+                </div>
+                <a href="ayuda.html" class="inline-flex items-center gap-2 px-4 py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 rounded-xl text-xs font-bold transition-colors self-start md:self-auto">
+                    <span>🧭</span> ¿Cómo funciona esta ruta? Ver tutorial paso a paso
+                </a>
+            </div>
+
+            <!-- Selector Interactivo de Ruta por Interés (Mejora Versión Colegio) -->
+            <div class="bg-white p-5 rounded-2xl border-2 border-blue-100 shadow-sm mb-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+                    <div>
+                        <span class="text-[11px] font-black uppercase tracking-wider text-mep-blue">🎯 Esquema de Rutas según tu Interés</span>
+                        <h2 class="text-base sm:text-lg font-extrabold text-gray-900">Haz clic en un área de interés para actualizar los módulos de tu recorrido:</h2>
+                    </div>
+                    <div id="active-route-steps-pills" class="flex flex-wrap items-center gap-2 text-xs"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="modulos-route-selector">
+                    <button type="button" onclick="changeInterestFromModulos('planificacion')" data-mod-interest="planificacion" class="p-3.5 rounded-xl border-2 text-left transition-all">
+                        <div class="font-extrabold text-sm text-gray-900 flex items-center justify-between">
+                            <span>🗓️ Planificación Curricular</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-blue-100 text-mep-blue font-bold">M1 → M3 → M5</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Diseño de lecciones, DUA y plantillas.</p>
+                    </button>
+                    <button type="button" onclick="changeInterestFromModulos('evaluacion')" data-mod-interest="evaluacion" class="p-3.5 rounded-xl border-2 text-left transition-all">
+                        <div class="font-extrabold text-sm text-gray-900 flex items-center justify-between">
+                            <span>🎯 Evaluación Formativa</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-green-100 text-mep-green font-bold">M1 → M4 → M6</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Instrumentos, rúbricas MEP y REAC.</p>
+                    </button>
+                    <button type="button" onclick="changeInterestFromModulos('contenido')" data-mod-interest="contenido" class="p-3.5 rounded-xl border-2 text-left transition-all">
+                        <div class="font-extrabold text-sm text-gray-900 flex items-center justify-between">
+                            <span>🎨 Contenidos e Inclusión</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-orange-100 text-mep-orange font-bold">M1 → M7 → M8</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Guías, apoyos DUA y educación técnica.</p>
+                    </button>
+                    <button type="button" onclick="changeInterestFromModulos('gestion')" data-mod-interest="gestion" class="p-3.5 rounded-xl border-2 text-left transition-all">
+                        <div class="font-extrabold text-sm text-gray-900 flex items-center justify-between">
+                            <span>💼 Gestión y Consulta Rápida</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 font-bold">M2 → M9 → M10</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Ética de datos, adultos y micro-prompts.</p>
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- PENDIENTE-MODIFICAR (R-01): el Genially N1 usa nombres de módulos de la versión anterior.
+                 Corregir en Genially (M4, M5, M6, M7 y la opción «Primaria») y luego retirar el aviso data-pendiente="R-01". -->
+            <section aria-labelledby="titulo-n1" class="mb-6">
+                        <div class="not-prose my-0 rounded-2xl border border-indigo-200 bg-indigo-50 p-4">
+                            <p class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">🎮 Recurso interactivo (Genially)</p>
+                            <h3 id="titulo-n1" class="text-lg font-bold text-gray-900 mb-1">¿Cuál es tu ruta con IA?</h3>
+                            <p class="text-sm text-gray-700 mb-3">Tres preguntas sobre su experiencia con IA, su modalidad y lo que quiere mejorar, para sugerirle por dónde empezar.</p>
+
+                            <div role="note" class="mb-3 rounded-xl border-2 border-amber-400 bg-amber-50 p-3" data-pendiente="R-01">
+                                <p class="text-sm font-bold text-amber-900 mb-1">⚠️ Recurso en actualización</p>
+                                <p class="text-xs text-amber-900 mb-2">Algunos nombres de módulos de este recurso corresponden a la versión anterior del curso. Las rutas (qué módulos se recomiendan) siguen siendo válidas; guíese por los nombres de esta página.</p>
+                                <p class="hidden sm:grid sm:grid-cols-2 sm:gap-3 text-xs font-bold text-amber-950 mb-1" aria-hidden="true"><span>En el recurso</span><span>Nombre vigente en el curso</span></p>
+                                <ul class="text-xs text-amber-950 m-0 p-0 list-none">
+                                    <li class="border-t border-amber-200 py-1.5 sm:grid sm:grid-cols-2 sm:gap-3"><span class="block"><span class="sr-only">En el recurso: </span><s class="decoration-amber-700/60">Módulo 4 · Herramientas Prácticas de IA</s></span><span class="block font-semibold"><span aria-hidden="true" class="sm:hidden">→ </span><span class="sr-only">Nombre vigente: </span>Módulo 4 · Herramientas Prácticas para Docentes</span></li>
+                                    <li class="border-t border-amber-200 py-1.5 sm:grid sm:grid-cols-2 sm:gap-3"><span class="block"><span class="sr-only">En el recurso: </span><s class="decoration-amber-700/60">Módulo 5 · Aplicaciones Prácticas (en preparación)</s></span><span class="block font-semibold"><span aria-hidden="true" class="sm:hidden">→ </span><span class="sr-only">Nombre vigente: </span>Módulo 5 · Planificación Didáctica Asistida por IA (disponible)</span></li>
+                                    <li class="border-t border-amber-200 py-1.5 sm:grid sm:grid-cols-2 sm:gap-3"><span class="block"><span class="sr-only">En el recurso: </span><s class="decoration-amber-700/60">Módulo 6 · Análisis de Datos</s></span><span class="block font-semibold"><span aria-hidden="true" class="sm:hidden">→ </span><span class="sr-only">Nombre vigente: </span>Módulo 6 · Evaluación, Retroalimentación y REAC</span></li>
+                                    <li class="border-t border-amber-200 py-1.5 sm:grid sm:grid-cols-2 sm:gap-3"><span class="block"><span class="sr-only">En el recurso: </span><s class="decoration-amber-700/60">Módulo 7 · Comparativa de Motores de IA</s></span><span class="block font-semibold"><span aria-hidden="true" class="sm:hidden">→ </span><span class="sr-only">Nombre vigente: </span>Módulo 7 · Selección de Herramientas, DUA y Accesibilidad</span></li>
+                                    <li class="border-t border-amber-200 py-1.5 sm:grid sm:grid-cols-2 sm:gap-3"><span class="block"><span class="sr-only">En el recurso: </span><s class="decoration-amber-700/60">Modalidad «Primaria»</s></span><span class="block font-semibold"><span aria-hidden="true" class="sm:hidden">→ </span><span class="sr-only">Nombre vigente: </span>El curso está dirigido a secundaria, CTP e IPEC/CINDEA</span></li>
+                                </ul>
+                            </div>
+                            <div class="relative w-full aspect-video overflow-hidden rounded-xl border border-indigo-100 bg-white">
+                                <iframe title="¿Cuál es tu ruta con IA? (recurso interactivo en Genially)" src="https://view.genially.com/6afdd4350f7689efe81644ee" class="absolute inset-0 w-full h-full" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation"></iframe>
+                            </div>
+                            <p class="text-xs text-gray-600 mt-2">¿No se carga o lo prefiere en pantalla completa? <a href="https://view.genially.com/6afdd4350f7689efe81644ee" target="_blank" rel="noopener noreferrer" class="text-indigo-800 underline font-semibold">Abrir en Genially</a>. Recurso alojado en un servicio externo que puede usar cookies propias; no requiere crear cuenta.</p>
+                        </div>
+            </section>
+
+            <!-- Mapa de Ruta Interactivo (Sprint 5) -->
+            <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm mb-8">
+                <div class="flex flex-col lg:flex-row gap-6">
+                    <!-- Columna SVG -->
+                    <div class="flex-1 flex flex-col min-w-0">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+                            <div>
+                                <h2 class="text-lg font-bold text-gray-900 flex items-center gap-2">
+                                    <span class="text-mep-blue">🗺️</span> Mapa de Ruta y Red de Aprendizaje
+                                </h2>
+                                <p class="text-xs text-gray-600">Visualice su ruta conceptual personalizada según su perfil docente</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-gray-700 bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-100 self-start">
+                                <span class="flex items-center gap-1"><span class="w-3.5 h-3.5 rounded-full bg-mep-green"></span> Completado</span>
+                                <span class="flex items-center gap-1"><span class="w-3.5 h-3.5 rounded-full bg-[#0066cc]"></span> Recomendado</span>
+                                <span class="flex items-center gap-1"><span class="w-3.5 h-3.5 rounded-full bg-gray-500"></span> Pendiente</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Contenedor del SVG interactivo -->
+                        <p class="md:hidden text-xs text-gray-600 mb-2">↔ Deslice el mapa hacia los lados para verlo completo. La lista de módulos está debajo.</p>
+                        <div class="bg-slate-900 rounded-xl p-4 border border-slate-800 shadow-inner overflow-x-auto min-h-[300px]" tabindex="0" role="region" aria-label="Mapa de ruta (se desplaza horizontalmente)">
+                            <!-- SVG Roadmap (alineado con dependencies y las 4 rutas pedagógicas) -->
+                            <svg id="roadmap-svg" viewBox="0 0 820 390" class="block mx-auto w-full min-w-[680px] h-auto select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Red de dependencias entre los 10 módulos del curso">
+                                <!-- Definición de marcadores para flechas -->
+                                <defs>
+                                    <marker id="arrow" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+                                    </marker>
+                                    <marker id="arrow-completed" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#00803a" />
+                                    </marker>
+                                    <marker id="arrow-recommended" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6" />
+                                    </marker>
+                                </defs>
+
+                                <!-- CONEXIONES (LÍNEAS DE RUTA = dependencies) -->
+                                <!-- Desde M1 (Planificación, Evaluación, Contenidos y DUA) -->
+                                <line x1="110" y1="150" x2="400" y2="65" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" id="link-1-3" class="roadmap-link" />
+                                <line x1="110" y1="150" x2="400" y2="150" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" id="link-1-4" class="roadmap-link" />
+                                <line x1="110" y1="150" x2="400" y2="235" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" id="link-1-7" class="roadmap-link" />
+                                <!-- Desde M2 (Gestión y Consulta Rápida) -->
+                                <line x1="110" y1="320" x2="400" y2="320" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" id="link-2-9" class="roadmap-link" />
+                                <!-- Paso 2 a Paso 3 de cada ruta -->
+                                <line x1="400" y1="65" x2="690" y2="65" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" id="link-3-5" class="roadmap-link" />
+                                <line x1="400" y1="150" x2="690" y2="150" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" id="link-4-6" class="roadmap-link" />
+                                <line x1="400" y1="235" x2="690" y2="235" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" id="link-7-8" class="roadmap-link" />
+                                <line x1="400" y1="320" x2="690" y2="320" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" id="link-9-10" class="roadmap-link" />
+
+                                <!-- NODOS (Círculos Interactivos accesibles por teclado) -->
+                                <!-- Columna 1: Entrada (sin prerrequisitos) -->
+                                <g id="node-1" role="button" tabindex="0" aria-label="Módulo 1: Fundamentos de la IA" class="roadmap-node cursor-pointer select-none transition-all duration-300" onclick="selectNode(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectNode(1);}">
+                                    <circle cx="110" cy="150" r="18" fill="#4a5568" stroke="#1e293b" stroke-width="3" id="circle-1" class="transition-colors duration-300" />
+                                    <text x="110" y="154" fill="#ffffff" font-size="11" font-weight="900" text-anchor="middle">1</text>
+                                    <text x="110" y="182" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle">M1: Fundamentos</text>
+                                </g>
+                                <g id="node-2" role="button" tabindex="0" aria-label="Módulo 2: Ética y Privacidad" class="roadmap-node cursor-pointer select-none transition-all duration-300" onclick="selectNode(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectNode(2);}">
+                                    <circle cx="110" cy="320" r="18" fill="#4a5568" stroke="#1e293b" stroke-width="3" id="circle-2" />
+                                    <text x="110" y="324" fill="#ffffff" font-size="11" font-weight="900" text-anchor="middle">2</text>
+                                    <text x="110" y="352" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle">M2: Ética</text>
+                                </g>
+
+                                <!-- Columna 2: Desarrollo (Paso 2 de cada ruta) -->
+                                <g id="node-3" role="button" tabindex="0" aria-label="Módulo 3: Prompts Efectivos" class="roadmap-node cursor-pointer select-none transition-all duration-300" onclick="selectNode(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectNode(3);}">
+                                    <circle cx="400" cy="65" r="18" fill="#4a5568" stroke="#1e293b" stroke-width="3" id="circle-3" />
+                                    <text x="400" y="69" fill="#ffffff" font-size="11" font-weight="900" text-anchor="middle">3</text>
+                                    <text x="400" y="97" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle">M3: Prompts 4P</text>
+                                </g>
+                                <g id="node-4" role="button" tabindex="0" aria-label="Módulo 4: Herramientas Prácticas" class="roadmap-node cursor-pointer select-none transition-all duration-300" onclick="selectNode(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectNode(4);}">
+                                    <circle cx="400" cy="150" r="18" fill="#4a5568" stroke="#1e293b" stroke-width="3" id="circle-4" />
+                                    <text x="400" y="154" fill="#ffffff" font-size="11" font-weight="900" text-anchor="middle">4</text>
+                                    <text x="400" y="182" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle">M4: Herramientas</text>
+                                </g>
+                                <g id="node-7" role="button" tabindex="0" aria-label="Módulo 7: Herramientas, DUA y Accesibilidad" class="roadmap-node cursor-pointer select-none transition-all duration-300" onclick="selectNode(7)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectNode(7);}">
+                                    <circle cx="400" cy="235" r="18" fill="#4a5568" stroke="#1e293b" stroke-width="3" id="circle-7" />
+                                    <text x="400" y="239" fill="#ffffff" font-size="11" font-weight="900" text-anchor="middle">7</text>
+                                    <text x="400" y="267" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle">M7: Herram. y DUA</text>
+                                </g>
+                                <g id="node-9" role="button" tabindex="0" aria-label="Módulo 9: Jóvenes y Adultos" class="roadmap-node cursor-pointer select-none transition-all duration-300" onclick="selectNode(9)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectNode(9);}">
+                                    <circle cx="400" cy="320" r="18" fill="#4a5568" stroke="#1e293b" stroke-width="3" id="circle-9" />
+                                    <text x="400" y="324" fill="#ffffff" font-size="11" font-weight="900" text-anchor="middle">9</text>
+                                    <text x="400" y="352" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle">M9: Adultos</text>
+                                </g>
+
+                                <!-- Columna 3: Aplicación y Especialización (Paso 3 de cada ruta) -->
+                                <g id="node-5" role="button" tabindex="0" aria-label="Módulo 5: Planificación Didáctica" class="roadmap-node cursor-pointer select-none transition-all duration-300" onclick="selectNode(5)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectNode(5);}">
+                                    <circle cx="690" cy="65" r="18" fill="#4a5568" stroke="#1e293b" stroke-width="3" id="circle-5" />
+                                    <text x="690" y="69" fill="#ffffff" font-size="11" font-weight="900" text-anchor="middle">5</text>
+                                    <text x="690" y="97" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle">M5: Planificación</text>
+                                </g>
+                                <g id="node-6" role="button" tabindex="0" aria-label="Módulo 6: Evaluación y REAC" class="roadmap-node cursor-pointer select-none transition-all duration-300" onclick="selectNode(6)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectNode(6);}">
+                                    <circle cx="690" cy="150" r="18" fill="#4a5568" stroke="#1e293b" stroke-width="3" id="circle-6" />
+                                    <text x="690" y="154" fill="#ffffff" font-size="11" font-weight="900" text-anchor="middle">6</text>
+                                    <text x="690" y="182" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle">M6: Evaluación</text>
+                                </g>
+                                <g id="node-8" role="button" tabindex="0" aria-label="Módulo 8: Colegios Técnicos Profesionales" class="roadmap-node cursor-pointer select-none transition-all duration-300" onclick="selectNode(8)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectNode(8);}">
+                                    <circle cx="690" cy="235" r="18" fill="#4a5568" stroke="#1e293b" stroke-width="3" id="circle-8" />
+                                    <text x="690" y="239" fill="#ffffff" font-size="11" font-weight="900" text-anchor="middle">8</text>
+                                    <text x="690" y="267" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle">M8: CTP Técnico</text>
+                                </g>
+                                <g id="node-10" role="button" tabindex="0" aria-label="Módulo 10: Micro-Prompts" class="roadmap-node cursor-pointer select-none transition-all duration-300" onclick="selectNode(10)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectNode(10);}">
+                                    <circle cx="690" cy="320" r="18" fill="#4a5568" stroke="#1e293b" stroke-width="3" id="circle-10" />
+                                    <text x="690" y="324" fill="#ffffff" font-size="11" font-weight="900" text-anchor="middle">10</text>
+                                    <text x="690" y="352" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle">M10: Micro-Prompts</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <!-- Panel Lateral Informativo -->
+                    <div class="w-full lg:w-80 bg-slate-50 border border-gray-100 rounded-xl p-5 flex flex-col justify-between shadow-inner">
+                        <div id="node-detail-content">
+                            <div class="flex items-center justify-between mb-3">
+                                <span id="node-stage-badge" class="px-2.5 py-1 bg-blue-100 text-blue-900 text-[11px] font-black uppercase tracking-wider rounded-full border border-blue-200">Etapa 1: Inicio</span>
+                                <span id="node-status-badge" class="px-2 py-0.5 bg-gray-200 text-gray-800 text-[11px] font-bold rounded-full uppercase tracking-wider">Pendiente</span>
+                            </div>
+                            <h3 id="node-title" class="text-base font-extrabold text-gray-900 mb-2 leading-tight">Módulo 1: Fundamentos de la IA</h3>
+                            <p id="node-desc" class="text-xs text-gray-600 mb-4 leading-relaxed">Seleccione cualquier nodo de la red para visualizar sus prerrequisitos, tiempo estimado, objetivos instruccionales y acceder directamente al material.</p>
+                            
+                            <div class="space-y-2 border-t border-gray-200 pt-3 text-xs text-gray-600 font-medium">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">⏱️ Duración:</span>
+                                    <span id="node-time" class="font-bold text-gray-900">45 minutos</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">🔑 Prerrequisitos:</span>
+                                    <span id="node-prereq" class="font-bold text-gray-900">Ninguno</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">📈 Temas:</span>
+                                    <span id="node-topics" class="font-bold text-gray-900">4 temas didácticos</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pt-5 mt-5 border-t border-gray-200">
+                            <a id="node-action-btn" href="modulo-1.html" class="w-full py-2.5 bg-mep-blue text-white rounded-xl text-xs font-black uppercase tracking-widest text-center shadow-lg hover:bg-blue-700 active:scale-95 transition-all flex items-center justify-center gap-1.5">
+                                Empezar Módulo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+                        <!-- Buscador y Filtros Avanzados -->
+            <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm mb-8 flex flex-col gap-4">
+                <div class="relative w-full">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <svg class="h-5 w-5 text-gray-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <input type="text" id="searchInput" placeholder="Buscar fichas, prompts, cápsulas..." class="w-full pl-11 pr-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-mep-blue focus:border-transparent transition-all bg-gray-50 hover:bg-white text-gray-900 placeholder-gray-500">
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <select id="filterNivel" aria-label="Filtrar por modalidad" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-mep-blue bg-white text-gray-700 cursor-pointer text-sm font-medium hover:border-gray-300 transition-colors">
+                        <option value="">Cualquier Modalidad</option>
+                        <option value="secundaria">Secundaria Académica</option>
+                        <option value="ctp">CTP (Técnica)</option>
+                        <option value="ipec">IPEC/CINDEA</option>
+                    </select>
+                    
+                    <select id="filterProposito" aria-label="Filtrar por propósito" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-mep-blue bg-white text-gray-700 cursor-pointer text-sm font-medium hover:border-gray-300 transition-colors">
+                        <option value="">Cualquier Propósito</option>
+                        <option value="ideas">Generar ideas</option>
+                        <option value="analisis">Analizar información</option>
+                        <option value="materiales">Diseñar materiales</option>
+                        <option value="retroalimentacion">Retroalimentar</option>
+                    </select>
+
+                    <select id="filterTrimestre" aria-label="Filtrar por trimestre" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-mep-blue bg-white text-gray-700 cursor-pointer text-sm font-medium hover:border-gray-300 transition-colors">
+                        <option value="">Cualquier Trimestre</option>
+                        <option value="t1">T1 2026</option>
+                        <option value="t2">T2 2026</option>
+                        <option value="t3">T3 2026</option>
+                    </select>
+                    
+                    <select id="filterTipo" aria-label="Filtrar por tipo de recurso" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-mep-blue bg-white text-gray-700 cursor-pointer text-sm font-medium hover:border-gray-300 transition-colors">
+                        <option value="">Cualquier Tipo</option>
+                        <option value="ficha">Fichas Didácticas</option>
+                        <option value="prompt">Banco de Prompts</option>
+                        <option value="instrumento">Instrumentos</option>
+                    </select>
+                </div>
+                
+                <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-gray-100 mt-1">
+                    <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider mr-2">Filtros Rápidos:</span>
+                    <button id="pill15min" class="px-3 py-1.5 rounded-full bg-gray-50 text-gray-600 border border-gray-200 hover:bg-gray-100 text-xs font-medium transition-colors cursor-pointer">Menos de 15 min</button>
+                    <button id="pillDua" class="px-3 py-1.5 rounded-full bg-gray-50 text-gray-600 border border-gray-200 hover:bg-gray-100 text-xs font-medium transition-colors cursor-pointer">Inclusivo (DUA)</button>
+                    <button id="pillEtica" class="px-3 py-1.5 rounded-full bg-gray-50 text-gray-600 border border-gray-200 hover:bg-gray-100 text-xs font-medium transition-colors cursor-pointer">Ética y Seguridad</button>
+                    <button type="button" id="btnLimpiar" class="ml-auto py-1.5 px-2 text-sm text-gray-500 hover:text-mep-blue transition-colors font-medium cursor-pointer">Limpiar filtros</button>
+                </div>
+            </div>
+
+            <!-- YouTube Channel Banner -->
+            <a href="https://www.youtube.com/playlist?list=PLnY61_1lJZUX9eoqs61wcVH61u2ufo5dA" target="_blank" rel="noopener noreferrer" class="block mb-8 bg-gradient-to-r from-red-600 to-red-800 rounded-2xl p-6 md:p-8 text-white shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
+                <div class="absolute right-0 top-0 h-full w-1/3 bg-white/10 skew-x-12 transform group-hover:translate-x-8 transition-transform duration-500"></div>
+                <div class="flex flex-col md:flex-row items-start md:items-center gap-6 relative z-10">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center flex-shrink-0 shadow-inner group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8 text-red-600 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="px-2.5 py-1 bg-red-900/50 text-red-100 text-xs font-semibold rounded-full border border-red-500/30">NUEVO RECURSO</span>
+                            <h2 class="text-2xl font-bold">Canal Oficial en YouTube</h2>
+                        </div>
+                        <p class="text-red-100 max-w-3xl text-base md:text-lg">Accede a la lista de reproducción completa con todos los videos explicativos y grabaciones de los módulos. ¡Suscríbete para no perderte las actualizaciones!</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 md:ml-auto">
+                        <span class="inline-flex items-center gap-2 px-4 py-2 bg-white text-red-700 font-semibold rounded-lg hover:bg-gray-50 transition-colors">
+                            Ver Lista de Reproducción
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Modules Grid -->
+            <div id="modulesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                <!-- Módulo 1 -->
+                <a href="modulo-1.html" data-nivel="secundaria" data-proposito="ideas" data-trimestre="t1" data-tipo="ficha" class="module-card block bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col cursor-pointer group">
+                    <div class="h-2 bg-gradient-to-r from-blue-400 to-mep-blue"></div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">📚</div>
+                            <span class="px-2.5 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full border border-green-200">Activo</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-mep-blue transition-colors">Módulo 1: Fundamentos de la IA en la Educación</h3>
+                        <p class="text-sm text-gray-500 mb-6 flex-1">Aprenda qué es la IA generativa, cómo operan los modelos de lenguaje, qué cambió en 2026 (agentes, uso estudiantil) y cómo integrarla con rigor pedagógico usando TPACK.</p>
+                        
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-sm text-gray-500 font-medium">
+                            <div class="flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg> 4 temas</div>
+                            <div class="flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 45 min</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Módulo 2 -->
+                <a href="modulo-2.html" data-nivel="secundaria" data-proposito="retroalimentacion" data-trimestre="t1" data-tipo="ficha" data-tags="etico" class="module-card block bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col cursor-pointer group">
+                    <div class="h-2 bg-gradient-to-r from-emerald-400 to-mep-green"></div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">🔒</div>
+                            <span class="px-2.5 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full border border-green-200">Activo</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-mep-green transition-colors">Módulo 2: Ética, Privacidad y Verificación en el Aula</h3>
+                        <p class="text-sm text-gray-500 mb-6 flex-1">Aplique la Ley 8968, el semáforo de datos y criterios de verificación para usar la IA sin exponer a sus estudiantes; incluye detectores, deepfakes y chatbots de compañía.</p>
+                        
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-sm text-gray-500 font-medium">
+                            <div class="flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg> 3 temas</div>
+                            <div class="flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 40 min</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Módulo 3 -->
+                <a href="modulo-3.html" data-nivel="secundaria" data-proposito="materiales" data-trimestre="t2" data-tipo="prompt" data-tags="dua" class="module-card block bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col cursor-pointer group">
+                    <div class="h-2 bg-gradient-to-r from-orange-400 to-mep-orange"></div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">💬</div>
+                            <span class="px-2.5 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full border border-green-200">Activo</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-mep-orange transition-colors">Módulo 3: Creación de Prompts Efectivos</h3>
+                        <p class="text-sm text-gray-500 mb-6 flex-1">Domine el Método 4P (Propósito, Parámetros, Producto, Precisión) y el trabajo con documentos oficiales como fuente, verificando cada cita.</p>
+                        
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-sm text-gray-500 font-medium">
+                            <div class="flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg> 4 temas</div>
+                            <div class="flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 40 min</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Módulo 4 -->
+                <a href="modulo-4.html" data-nivel="secundaria" data-proposito="materiales" data-trimestre="t2" data-tipo="ficha" data-tags="dua" class="module-card block bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col cursor-pointer group">
+                    <div class="h-2 bg-gradient-to-r from-gray-300 to-gray-500"></div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">🛠️</div>
+                            <span class="px-2.5 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full border border-green-200">Activo</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-gray-600 transition-colors">Módulo 4: Herramientas Prácticas para Docentes</h3>
+                        <p class="text-sm text-gray-500 mb-6 flex-1">Use Copilot Chat y Canva (institucionales) y, con criterio, plataformas educativas especializadas para crear rúbricas y materiales diferenciados.</p>
+                        
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-sm text-gray-500 font-medium">
+                            <div class="flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg> 5 temas</div>
+                            <div class="flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 35 min</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Módulo 5 -->
+                <a href="modulo-5.html" data-nivel="secundaria" data-proposito="materiales" data-trimestre="t2" data-tipo="ficha" data-tags="dua" class="module-card block bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col cursor-pointer group">
+                    <div class="h-2 bg-gradient-to-r from-gray-300 to-gray-500"></div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 bg-gray-50 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">🎯</div>
+                            <span class="px-2.5 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full border border-green-200">Activo</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-gray-600 transition-colors">Módulo 5: Planificación Didáctica Asistida por IA</h3>
+                        <p class="text-sm text-gray-500 mb-6 flex-1">Aplique la Inteligencia Artificial a la planificación didáctica adaptativa siguiendo las pautas del DUA y el codiseño curricular.</p>
+                        
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-sm text-gray-500 font-medium">
+                            <div class="flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg> 5 temas</div>
+                            <div class="flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 35 min</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Módulo 6 -->
+                <a href="modulo-6.html" data-nivel="secundaria" data-proposito="analisis" data-trimestre="t3" data-tipo="instrumento" class="module-card block bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col cursor-pointer group">
+                    <div class="h-2 bg-gradient-to-r from-blue-400 to-mep-blue"></div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">📊</div>
+                            <span class="px-2.5 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full border border-green-200">Activo</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-mep-blue transition-colors">Módulo 6: Evaluación, Retroalimentación y REAC</h3>
+                        <p class="text-sm text-gray-500 mb-6 flex-1">Analice resultados de evaluación anonimizados con IA para detectar patrones, diseñar retroalimentación y rediseñar tareas en la era de la IA.</p>
+                        
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-sm text-gray-500 font-medium">
+                            <div class="flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg> 3 temas</div>
+                            <div class="flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 35 min</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Módulo 7 -->
+                <a href="modulo-7.html" data-nivel="secundaria" data-proposito="ideas" data-trimestre="t3" data-tipo="ficha" class="module-card block bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col cursor-pointer group">
+                    <div class="h-2 bg-gradient-to-r from-purple-400 to-purple-600"></div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">🤖</div>
+                            <span class="px-2.5 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full border border-green-200">Activo</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-purple-600 transition-colors">Módulo 7: Selección de Herramientas, DUA y Accesibilidad</h3>
+                        <p class="text-sm text-gray-500 mb-6 flex-1">Elija herramientas por capacidad y condiciones de datos, y úselas para crear apoyos accesibles (lectura fácil, audio, visuales) sin bajar la exigencia.</p>
+                        
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-sm text-gray-500 font-medium">
+                            <div class="flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg> 4 temas</div>
+                            <div class="flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 35 min</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Módulo 8 -->
+                <a href="modulo-8.html" data-nivel="ctp" data-proposito="materiales" data-trimestre="t3" data-tipo="ficha" class="module-card block bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col cursor-pointer group">
+                    <div class="h-2 bg-gradient-to-r from-red-400 to-red-600"></div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">⚙️</div>
+                            <span class="px-2.5 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full border border-green-200">Activo</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-red-600 transition-colors">Módulo 8: IA en Colegios Técnicos Profesionales</h3>
+                        <p class="text-sm text-gray-500 mb-6 flex-1">Adapte la generación de guías técnicas, manuales de procedimiento y simulaciones para la formación técnico-profesional.</p>
+                        
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-sm text-gray-500 font-medium">
+                            <div class="flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg> 4 temas</div>
+                            <div class="flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 35 min</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Módulo 9 -->
+                <a href="modulo-9.html" data-nivel="ipec" data-proposito="retroalimentacion" data-trimestre="t3" data-tipo="ficha" class="module-card block bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col cursor-pointer group">
+                    <div class="h-2 bg-gradient-to-r from-teal-400 to-teal-600"></div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 bg-teal-50 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">🌙</div>
+                            <span class="px-2.5 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full border border-green-200">Activo</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-teal-600 transition-colors">Módulo 9: Jóvenes y Adultos (IPEC/CINDEA)</h3>
+                        <p class="text-sm text-gray-500 mb-6 flex-1">Diseñe materiales y retroalimentación andragógica para personas jóvenes y adultas, cuidando sus datos sensibles, la brecha digital y la seguridad digital.</p>
+                        
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-sm text-gray-500 font-medium">
+                            <div class="flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg> 4 temas</div>
+                            <div class="flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 40 min</div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Módulo 10 -->
+                <a href="modulo-10.html" data-nivel="secundaria" data-proposito="ideas" data-trimestre="t3" data-tipo="prompt" data-duracion="corta" data-tags="etico" class="module-card block bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col cursor-pointer group">
+                    <div class="h-2 bg-gradient-to-r from-indigo-500 to-purple-600"></div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">⚡</div>
+                            <span class="px-2.5 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full border border-green-200">Activo</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-indigo-600 transition-colors">Módulo 10: Micro-Prompts de Consulta Rápida</h3>
+                        <p class="text-sm text-gray-500 mb-6 flex-1">Explore una colección de prompts ultracortos para generar ideas en menos de un minuto con criterio y rigor didáctico.</p>
+                        
+                        <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-sm text-gray-500 font-medium">
+                            <div class="flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg> 4 temas</div>
+                            <div class="flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 50 min</div>
+                        </div>
+                    </div>
+                </a>
+
+</div>
+            
+            <div id="noResults" class="hidden text-center py-16">
+                <div class="text-6xl mb-4">🔍</div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">No hay resultados</h3>
+                <p class="text-gray-500">Ningún módulo coincide con los filtros seleccionados.</p>
+                <button onclick="document.getElementById('btnLimpiar').click()" class="mt-4 px-4 py-2 bg-blue-50 text-mep-blue font-medium rounded-lg hover:bg-blue-100 transition-colors">Limpiar filtros</button>
+            </div>
+
+
+        </main>
+    </div>
+
+            <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 text-gray-300 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+                <div>
+                    <p class="text-white text-lg font-bold mb-3 flex items-center gap-2">
+                        <span class="text-mep-blue bg-white rounded flex items-center justify-center w-6 h-6 text-sm" aria-hidden="true">🎓</span>
+                        Caja de Herramientas
+                    </p>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Plataforma de autoformación docente en Inteligencia Artificial, diseñada para el contexto educativo costarricense y alineada con la guía MEP 2026.
+                    </p>
+                </div>
+                <div>
+                    <p class="text-white text-sm font-bold uppercase tracking-wider mb-3">Enlaces Rápidos</p>
+                    <ul class="space-y-2">
+                        <li><a href="ayuda.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Tutorial paso a paso</a></li>
+                        <li><a href="herramientas-ia.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Marco de decisión (herramientas y datos)</a></li>
+                        <li><a href="ia-educacion.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Marco conceptual: IA en Educación</a></li>
+                        <li><a href="prompts-efectivos.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Guía de Prompts (Método 4P)</a></li>
+                        <li><a href="comunidad.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Comunidad y soporte</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-white text-sm font-bold uppercase tracking-wider mb-3">Marco Legal y Transparencia</p>
+                    <ul class="space-y-2">
+                        <li><a href="marco-normativo.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Marco Normativo (Leyes 10554, 7600, 8968 y 8292)</a></li>
+                        <li><a href="marco-normativo.html#ley7600" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Declaración de Accesibilidad (Ley 7600)</a></li>
+                        <li><a href="politica-privacidad.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Política de Privacidad (Ley 8968)</a></li>
+                        <li><a href="terminos-uso.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Términos de Uso</a></li>
+                        <li><a href="configuracion.html#licencia" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Licencia CC BY 4.0, Créditos y Uso de IA</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-sm text-gray-300 text-center md:text-left space-y-1">
+                    <p>
+                        Diseño: <strong>MSI. Agustín Gómez Meléndez</strong> (CIOdD-UCR) · Proyecto <strong>ED-3698</strong> y <strong>Proyectos Puentes para la Educación (VAS-UCR)</strong> · Agradecimiento a docentes del <strong>CTP Fernando Volio</strong> y <strong>CTP Palmar Norte</strong>.
+                    </p>
+                    <p class="text-xs text-gray-300">
+                        Obra original bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer" class="underline hover:text-white font-semibold">Creative Commons CC BY 4.0</a> (uso, descarga y compartición citando autoría) · <a href="configuracion.html#declaracion-ia" class="underline hover:text-white">Declaración de Uso de IA (Claude y Antigravity)</a>.
+                    </p>
+                </div>
+                <div class="flex gap-6">
+                    <a href="https://www.facebook.com/CIOdD.UCR" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors p-1">
+                        <span class="sr-only">Facebook del CIOdD-UCR</span>
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                    </a>
+                    <a href="https://x.com/CIOdDUCR" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors p-1">
+                        <span class="sr-only">X (Twitter) del CIOdD-UCR</span>
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Manejo de estado UI (Vainilla JS) y Roadmap Controller (Sprint 5) -->
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                sidebar.classList.add('translate-x-0');
+                overlay.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                sidebar.classList.remove('translate-x-0');
+                overlay.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+
+        // Roadmap JS Controller (Sprint 5)
+        const modulesData = {};
+        Object.keys(window.MODULES_DATA).forEach(key => {
+            const m = window.MODULES_DATA[key];
+            let stage = "Etapa 1: Inicio";
+            if (m.level === "Inicial" && m.id > 1) stage = "Etapa 2: Básica";
+            if (m.level === "Intermedio") stage = "Etapa 3: Media";
+            if (m.level === "Avanzado") stage = "Etapa 4: Avanzada";
+            
+            modulesData[m.id] = {
+                id: m.id,
+                title: m.title,
+                stage: stage,
+                desc: m.desc,
+                time: m.duration,
+                prereqs: m.prerequisitesNames.join(', ') || "Ninguno",
+                topics: m.topics,
+                url: m.url
+            };
+        });
+
+        const dependencies = { 1: [], 2: [], 3: [1], 4: [1], 5: [3], 6: [4], 7: [1], 8: [7], 9: [2], 10: [9] };
+        const interestPaths = { planificacion: [1, 3, 5], evaluacion: [1, 4, 6], contenido: [1, 7, 8], gestion: [2, 9, 10] };
+
+        let selectedNodeId = 1;
+
+        function getProfile() {
+            try {
+                const profileStr = localStorage.getItem('caja_docente_perfil');
+                return profileStr ? JSON.parse(profileStr) : null;
+            } catch (e) {
+                console.error(e);
+                return null;
+            }
+        }
+
+        function getActiveInterest() {
+            const p = getProfile();
+            return (p && interestPaths[p.interest]) ? p.interest : 'planificacion';
+        }
+
+        function getModuleState(id) {
+            if ((function(k){try{var d=JSON.parse(localStorage.getItem(k));return !!(d&&d.passed===true);}catch(e){return false;}})(`caja_modulo_${id}_quiz`)) return 'completed';
+            const interest = getActiveInterest();
+            const path = interestPaths[interest] || interestPaths.planificacion;
+            if (path.includes(id)) return 'recommended';
+            const hasUncompletedPrereq = dependencies[id].some(pId => !(function(k){try{var d=JSON.parse(localStorage.getItem(k));return !!(d&&d.passed===true);}catch(e){return false;}})(`caja_modulo_${pId}_quiz`));
+            if (hasUncompletedPrereq) return 'locked';
+            return 'pending';
+        }
+
+        window.changeInterestFromModulos = function(interestKey) {
+            if (window.setActiveInterestRoute) {
+                window.setActiveInterestRoute(interestKey);
+            } else {
+                const p = getProfile() || { experience: 'basica', level: 'secundaria', computedLevel: 'beginner' };
+                p.interest = interestKey;
+                localStorage.setItem('caja_docente_perfil', JSON.stringify(p));
+            }
+            const path = interestPaths[interestKey] || [1, 3, 5];
+            selectedNodeId = path[0];
+            updateRoadmap();
+            syncCardsAndRouteUI();
+        };
+
+        function updateRoadmap() {
+            for (let id = 1; id <= 10; id++) {
+                const circle = document.getElementById(`circle-${id}`);
+                if (!circle) continue;
+                const state = getModuleState(id);
+                circle.classList.remove('animate-pulse');
+                circle.removeAttribute('filter');
+
+                if (state === 'completed') {
+                    circle.setAttribute('fill', '#00803a');
+                    circle.setAttribute('stroke', '#14532d');
+                } else if (state === 'recommended') {
+                    circle.setAttribute('fill', '#0066cc');
+                    circle.setAttribute('stroke', '#1e3a8a');
+                    circle.classList.add('animate-pulse');
+                } else if (state === 'locked') {
+                    circle.setAttribute('fill', '#4b5563');
+                    circle.setAttribute('stroke', '#1f2937');
+                } else {
+                    circle.setAttribute('fill', '#6b7280');
+                    circle.setAttribute('stroke', '#374151');
+                }
+
+                if (id === selectedNodeId) {
+                    circle.setAttribute('stroke', '#c2410c');
+                    circle.setAttribute('stroke-width', '4');
+                    circle.setAttribute('r', '21');
+                } else {
+                    circle.setAttribute('stroke-width', '3');
+                    circle.setAttribute('r', '18');
+                }
+            }
+
+            const connections = [
+                { from: 1, to: 3, id: 'link-1-3' }, { from: 1, to: 4, id: 'link-1-4' },
+                { from: 1, to: 7, id: 'link-1-7' }, { from: 2, to: 9, id: 'link-2-9' },
+                { from: 3, to: 5, id: 'link-3-5' }, { from: 4, to: 6, id: 'link-4-6' },
+                { from: 7, to: 8, id: 'link-7-8' }, { from: 9, to: 10, id: 'link-9-10' }
+            ];
+
+            connections.forEach(conn => {
+                const line = document.getElementById(conn.id);
+                if (!line) return;
+                const toState = getModuleState(conn.to);
+                if (toState === 'completed') {
+                    line.setAttribute('stroke', '#00803a');
+                    line.setAttribute('marker-end', 'url(#arrow-completed)');
+                } else if (toState === 'recommended') {
+                    line.setAttribute('stroke', '#3b82f6');
+                    line.setAttribute('marker-end', 'url(#arrow-recommended)');
+                } else {
+                    line.setAttribute('stroke', '#64748b');
+                    line.setAttribute('marker-end', 'url(#arrow)');
+                }
+            });
+            updateDetailCard();
+        }
+
+        function updateDetailCard() {
+            const data = modulesData[selectedNodeId];
+            if (!data) return;
+            const state = getModuleState(selectedNodeId);
+
+            document.getElementById('node-stage-badge').innerText = data.stage;
+            const statusEl = document.getElementById('node-status-badge');
+            if (state === 'completed') {
+                statusEl.innerText = 'Completado';
+                statusEl.className = 'px-2 py-0.5 bg-green-100 text-green-800 text-[11px] font-bold rounded-full uppercase tracking-wider border border-green-200';
+            } else if (state === 'recommended') {
+                statusEl.innerText = 'Recomendado';
+                statusEl.className = 'px-2 py-0.5 bg-blue-100 text-blue-900 text-[11px] font-bold rounded-full uppercase tracking-wider border border-blue-200';
+            } else if (state === 'locked') {
+                statusEl.innerText = 'Bloqueado';
+                statusEl.className = 'px-2 py-0.5 bg-gray-200 text-gray-800 text-[11px] font-bold rounded-full uppercase tracking-wider border border-gray-300';
+            } else {
+                statusEl.innerText = 'Disponible';
+                statusEl.className = 'px-2 py-0.5 bg-yellow-100 text-yellow-900 text-[11px] font-bold rounded-full uppercase tracking-wider border border-yellow-200';
+            }
+
+            document.getElementById('node-title').innerText = data.title;
+            document.getElementById('node-desc').innerText = data.desc;
+            document.getElementById('node-time').innerText = data.time;
+            document.getElementById('node-prereq').innerText = data.prereqs;
+            document.getElementById('node-topics').innerText = data.topics;
+
+            const actionBtn = document.getElementById('node-action-btn');
+            actionBtn.href = data.url;
+            if (state === 'completed') {
+                actionBtn.innerText = 'Repasar Módulo';
+                actionBtn.className = 'w-full py-2.5 bg-mep-green text-white rounded-xl text-xs font-black uppercase tracking-widest text-center shadow-lg hover:bg-green-800 active:scale-95 transition-all flex items-center justify-center gap-1.5';
+            } else if (state === 'locked') {
+                actionBtn.innerText = 'Prerrequisito Pendiente';
+                actionBtn.className = 'w-full py-2.5 bg-gray-500 text-white rounded-xl text-xs font-black uppercase tracking-widest text-center shadow-lg hover:bg-gray-600 active:scale-95 transition-all flex items-center justify-center gap-1.5 opacity-90 cursor-not-allowed';
+                actionBtn.removeAttribute('href');
+            } else {
+                actionBtn.innerText = state === 'recommended' ? 'Empezar Módulo ✨' : 'Empezar Módulo';
+                actionBtn.className = 'w-full py-2.5 bg-mep-blue text-white rounded-xl text-xs font-black uppercase tracking-widest text-center shadow-lg hover:bg-blue-700 active:scale-95 transition-all flex items-center justify-center gap-1.5';
+            }
+        }
+
+        window.selectNode = function(id) {
+            selectedNodeId = id;
+            updateRoadmap();
+        };
+
+        function syncCardsAndRouteUI() {
+            const activeInterest = getActiveInterest();
+            const path = interestPaths[activeInterest] || [1, 3, 5];
+
+            // Resaltar botón de ruta seleccionado
+            document.querySelectorAll('[data-mod-interest]').forEach(btn => {
+                const k = btn.getAttribute('data-mod-interest');
+                if (k === activeInterest) {
+                    btn.className = 'p-3.5 rounded-xl border-2 border-mep-blue bg-blue-50/60 text-left shadow-sm ring-2 ring-mep-blue/15 transition-all';
+                } else {
+                    btn.className = 'p-3.5 rounded-xl border-2 border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50 text-left transition-all';
+                }
+            });
+
+            // Mostrar píldoras de secuencia arriba
+            const pillsEl = document.getElementById('active-route-steps-pills');
+            if (pillsEl) {
+                pillsEl.innerHTML = path.map((modId, idx) => `
+                    <a href="modulo-${modId}.html" class="px-3 py-1 rounded-full bg-mep-blue text-white font-bold flex items-center gap-1 hover:bg-blue-700 transition-colors">
+                        <span>📍 Paso ${idx + 1}: Módulo ${modId}</span>
+                    </a>
+                    ${idx < path.length - 1 ? '<span class="text-gray-500 font-bold">→</span>' : ''}
+                `).join('');
+            }
+
+            // Sincronizar dinámicamente las tarjetas de la cuadrícula con window.MODULES_DATA y localStorage
+            Object.keys(window.MODULES_DATA).forEach(id => {
+                const m = window.MODULES_DATA[id];
+                const card = document.querySelector(`a[href="${m.url}"]`);
+                if (card) {
+                    const stepIndex = path.indexOf(m.id);
+                    const isRouteStep = stepIndex !== -1;
+
+                    // Estilo destacado para módulos de la ruta activa
+                    if (isRouteStep) {
+                        card.classList.add('ring-2', 'ring-mep-blue', 'border-mep-blue');
+                    } else {
+                        card.classList.remove('ring-2', 'ring-mep-blue', 'border-mep-blue');
+                    }
+
+                    // Actualizar Título
+                    const titleEl = card.querySelector('h3');
+                    if (titleEl) titleEl.innerText = m.title;
+                    
+                    // Actualizar Descripción
+                    const descEl = card.querySelector('p');
+                    if (descEl) descEl.innerText = m.desc;
+                    
+                    // Actualizar información inferior (temas y tiempo)
+                    const infoEls = card.querySelectorAll('.border-t > div');
+                    if (infoEls.length >= 2) {
+                        infoEls[0].innerHTML = `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg> ${m.topics}`;
+                        infoEls[1].innerHTML = `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> ${m.duration}`;
+                    }
+
+                    // Actualizar insignia de estado (Paso de ruta / Completado / Activo)
+                    const badge = card.querySelector('.flex.justify-between.items-start span');
+                    if (badge) {
+                        const state = getModuleState(m.id);
+                        if (state === 'completed') {
+                            badge.innerText = isRouteStep ? `✓ Paso ${stepIndex + 1} Completado` : 'Completado';
+                            badge.className = 'px-2.5 py-1 bg-green-100 text-green-700 text-xs font-extrabold rounded-full border border-green-200';
+                        } else if (isRouteStep) {
+                            badge.innerText = `📍 Paso ${stepIndex + 1} de tu Ruta`;
+                            badge.className = 'px-3 py-1 bg-mep-blue text-white text-xs font-extrabold rounded-full shadow-sm';
+                        } else if (state === 'locked') {
+                            badge.innerText = 'Complementario';
+                            badge.className = 'px-2.5 py-1 bg-gray-100 text-gray-600 text-xs font-semibold rounded-full border border-gray-200';
+                        } else {
+                            badge.innerText = 'Activo';
+                            badge.className = 'px-2.5 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full border border-green-200';
+                        }
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const activePath = interestPaths[getActiveInterest()] || [1, 3, 5];
+            let firstUncompleted = activePath[0];
+            for (const id of activePath) {
+                if (!(function(k){try{var d=JSON.parse(localStorage.getItem(k));return !!(d&&d.passed===true);}catch(e){return false;}})(`caja_modulo_${id}_quiz`)) {
+                    firstUncompleted = id;
+                    break;
+                }
+            }
+            selectedNodeId = firstUncompleted;
+            updateRoadmap();
+            syncCardsAndRouteUI();
+        });
+    </script>
+    <script src="ruta-aprendizaje.js"></script>
+    <script src="modulos-filter.js"></script>
+    <script src="menu-movil.js"></script>
+    <script src="accesibilidad.js"></script>
+</body>
+</html>

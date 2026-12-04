@@ -1,0 +1,135 @@
+// Base de datos oficial para los Módulos de la Caja de Herramientas (UCR/MEP) — v1.3.0, revisada 2026-12
+// Fuente única de verdad: títulos, descripciones, resultados, prerrequisitos y duraciones se sincronizan
+// hacia cada modulo-N.html con tools/sincronizar_modulos.py
+window.MODULES_DATA = {
+    1: {
+        id: 1,
+        title: "Módulo 1: Fundamentos de la IA en la Educación",
+        duration: "45 minutos",
+        level: "Inicial",
+        status: "activo",
+        prerequisites: [],
+        prerequisitesNames: [],
+        learningOutcome: "Al finalizar, la persona docente podrá explicar qué es la IA generativa, cómo operan los LLMs y cómo integrar la tecnología con rigor pedagógico usando el modelo TPACK.",
+        desc: "Aprenda qué es la IA generativa, cómo operan los modelos de lenguaje, qué cambió en 2026 (agentes, uso estudiantil) y cómo integrarla con rigor pedagógico usando TPACK.",
+        topics: "4 temas didácticos",
+        url: "modulo-1.html"
+    },
+    2: {
+        id: 2,
+        title: "Módulo 2: Ética, Privacidad y Verificación en el Aula",
+        duration: "40 minutos",
+        level: "Inicial",
+        status: "activo",
+        prerequisites: [],
+        prerequisitesNames: [],
+        learningOutcome: "Al finalizar, la persona docente podrá aplicar la Ley 8968 y el marco ético escolar para proteger los datos personales de los estudiantes al interactuar con herramientas de IA.",
+        desc: "Aplique la Ley 8968, el semáforo de datos y criterios de verificación para usar la IA sin exponer a sus estudiantes; incluye detectores, deepfakes y chatbots de compañía.",
+        topics: "4 temas didácticos",
+        url: "modulo-2.html"
+    },
+    3: {
+        id: 3,
+        title: "Módulo 3: Creación de Prompts Efectivos",
+        duration: "40 minutos",
+        level: "Inicial",
+        status: "activo",
+        prerequisites: [1],
+        prerequisitesNames: ["Módulo 1: Fundamentos de la IA en la Educación"],
+        learningOutcome: "Al finalizar, la persona docente podrá formular prompts estructurados con el Método 4P, apoyarlos en documentos oficiales y verificar las citas para obtener recursos didácticos de calidad.",
+        desc: "Domine el Método 4P (Propósito, Parámetros, Producto, Precisión) y el trabajo con documentos oficiales como fuente, verificando cada cita.",
+        topics: "4 temas didácticos",
+        url: "modulo-3.html"
+    },
+    4: {
+        id: 4,
+        title: "Módulo 4: Herramientas Prácticas para Docentes",
+        duration: "35 minutos",
+        level: "Intermedio",
+        status: "activo",
+        prerequisites: [1],
+        prerequisitesNames: ["Módulo 1: Fundamentos de la IA en la Educación"],
+        learningOutcome: "Al finalizar, la persona docente podrá usar las herramientas institucionales (Copilot Chat y Canva) y, con criterio, plataformas educativas especializadas para producir rúbricas, materiales diferenciados y recursos visuales alineados con los programas del MEP.",
+        desc: "Use Copilot Chat y Canva (institucionales) y, con criterio, plataformas educativas especializadas para crear rúbricas y materiales diferenciados.",
+        topics: "4 temas didácticos",
+        url: "modulo-4.html"
+    },
+    5: {
+        id: 5,
+        title: "Módulo 5: Planificación Didáctica Asistida por IA",
+        duration: "35 minutos",
+        level: "Intermedio",
+        status: "activo",
+        prerequisites: [3],
+        prerequisitesNames: ["Módulo 3: Creación de Prompts Efectivos"],
+        learningOutcome: "Al finalizar, la persona docente podrá codiseñar unidades didácticas y actividades adaptativas (DUA) con apoyo crítico de IA.",
+        desc: "Aplique la Inteligencia Artificial a la planificación didáctica adaptativa siguiendo las pautas del DUA y el codiseño curricular.",
+        topics: "4 temas didácticos",
+        url: "modulo-5.html"
+    },
+    6: {
+        id: 6,
+        title: "Módulo 6: Evaluación, Retroalimentación y REAC",
+        duration: "35 minutos",
+        level: "Intermedio",
+        status: "activo",
+        prerequisites: [4],
+        prerequisitesNames: ["Módulo 4: Herramientas Prácticas para Docentes"],
+        learningOutcome: "Al finalizar, la persona docente podrá analizar resultados de evaluación anonimizados con apoyo de IA para identificar patrones de aprendizaje y diseñar retroalimentación y estrategias de refuerzo coherentes con el REAC, sin delegar en la IA la calificación.",
+        desc: "Analice resultados de evaluación anonimizados con IA para detectar patrones, diseñar retroalimentación y rediseñar tareas en la era de la IA.",
+        topics: "4 temas didácticos",
+        url: "modulo-6.html"
+    },
+    7: {
+        id: 7,
+        title: "Módulo 7: Selección de Herramientas, DUA y Accesibilidad",
+        duration: "35 minutos",
+        level: "Avanzado",
+        status: "activo",
+        prerequisites: [1],
+        prerequisitesNames: ["Módulo 1: Fundamentos de la IA en la Educación"],
+        learningOutcome: "Al finalizar, la persona docente podrá seleccionar herramientas de IA según su capacidad y sus condiciones de uso de datos, y emplearlas para producir adaptaciones accesibles (lectura fácil, audio, apoyos visuales) sin disminuir la exigencia cognitiva del aula.",
+        desc: "Elija herramientas por capacidad y condiciones de datos, y úselas para crear apoyos accesibles (lectura fácil, audio, visuales) sin bajar la exigencia.",
+        topics: "4 temas didácticos",
+        url: "modulo-7.html"
+    },
+    8: {
+        id: 8,
+        title: "Módulo 8: IA en Colegios Técnicos Profesionales",
+        duration: "35 minutos",
+        level: "Avanzado",
+        status: "activo",
+        prerequisites: [7],
+        prerequisitesNames: ["Módulo 7: Selección de Herramientas, DUA y Accesibilidad"],
+        learningOutcome: "Al finalizar, la persona docente de especialidad técnica podrá de manera ética estructurar simulaciones, manuales técnicos de taller y resolución de problemas adaptados a la empleabilidad actual.",
+        desc: "Adapte la generación de guías técnicas, manuales de procedimiento y simulaciones para la formación técnico-profesional.",
+        topics: "4 temas didácticos",
+        url: "modulo-8.html"
+    },
+    9: {
+        id: 9,
+        title: "Módulo 9: Jóvenes y Adultos (IPEC/CINDEA)",
+        duration: "40 minutos",
+        level: "Avanzado",
+        status: "activo",
+        prerequisites: [2],
+        prerequisitesNames: ["Módulo 2: Ética, Privacidad y Verificación en el Aula"],
+        learningOutcome: "Al finalizar, la persona docente de educación de adultos podrá diseñar actividades de aprendizaje flexibles y andragógicas orientadas al contexto laboral y familiar.",
+        desc: "Diseñe materiales y retroalimentación andragógica para personas jóvenes y adultas, cuidando sus datos sensibles, la brecha digital y la seguridad digital.",
+        topics: "4 temas didácticos",
+        url: "modulo-9.html"
+    },
+    10: {
+        id: 10,
+        title: "Módulo 10: Micro-Prompts de Consulta Rápida",
+        duration: "50 minutos",
+        level: "Avanzado",
+        status: "activo",
+        prerequisites: [9],
+        prerequisitesNames: ["Módulo 9: Jóvenes y Adultos (IPEC/CINDEA)"],
+        learningOutcome: "Al finalizar, la persona docente podrá utilizar una colección de prompts ultracortos para generar ideas en menos de un minuto con criterio y rigor didáctico.",
+        desc: "Explore una colección de prompts ultracortos para generar ideas en menos de un minuto con criterio y rigor didáctico.",
+        topics: "4 temas didácticos",
+        url: "modulo-10.html"
+    }
+};

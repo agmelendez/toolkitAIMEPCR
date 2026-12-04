@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; frame-src https://view.genially.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Módulo 5: Planificación Didáctica Asistida por IA | Caja de Herramientas IA</title>
+    <link rel="stylesheet" href="assets/css/tailwind.css">
+    <link rel="stylesheet" href="assets/css/accesibilidad.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .prose h2 { font-size: 1.5rem; font-weight: 700; color: #111827; margin-top: 2rem; margin-bottom: 1rem; border-bottom: 2px solid #f3f4f6; padding-bottom: 0.5rem; }
+        .prose h3 { font-size: 1.25rem; font-weight: 600; color: #374151; margin-top: 1.5rem; margin-bottom: 0.75rem; }
+        .prose p { margin-bottom: 1rem; line-height: 1.75; color: #4b5563; }
+        .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1rem; color: #4b5563; }
+        .prose li { margin-bottom: 0.5rem; }
+        .toc-link.active { color: #4b5563; font-weight: 600; border-left-color: #4b5563; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased flex flex-col min-h-screen">
+    <!-- Top Bar Institucional -->
+    <div class="fixed top-0 left-0 right-0 h-12 md:h-14 bg-white border-b border-gray-200 z-[60] flex items-center justify-between px-4 md:px-6 shadow-sm" role="region" aria-label="Identidad institucional UCR y CIOdD">
+        <div class="flex items-center gap-4 md:gap-6 h-full py-2">
+            <img src="Logos/UCR.png" alt="UCR" class="h-6 md:h-8 object-contain">
+            <img src="Logos/VASUCR.png" alt="VAS" class="h-6 md:h-8 object-contain">
+            <img src="Logos/PuenteVAS.png" alt="Puentes" class="h-6 md:h-8 object-contain hidden sm:block">
+            <img src="Logos/CIOdD.jpg" alt="CIOdD" class="h-6 md:h-8 object-contain">
+        </div>
+        <div class="flex items-center h-full py-2">
+            <img src="Logos/ED3698.png" alt="ED3698" class="h-6 md:h-8 object-contain">
+        </div>
+    </div>
+
+    
+    <!-- Header -->
+    <header class="fixed top-12 md:top-14 left-0 right-0 h-16 md:h-20 bg-white/80 backdrop-blur-md border-b border-gray-200 z-20 flex items-center justify-between px-4 md:px-6 shadow-sm">
+        <div class="flex items-center gap-4">
+            <button class="lg:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-mep-blue" onclick="toggleSidebar()" aria-label="Abrir o cerrar el menú">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+            <form action="modulos.html" method="get" role="search" class="hidden md:flex items-center relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <svg class="h-5 w-5 text-gray-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <input type="search" name="q" aria-label="Buscar módulos" placeholder="Buscar módulos..." class="pl-10 pr-12 py-2 border border-gray-200 rounded-lg w-64 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-mep-blue focus:border-transparent transition-all">
+                <button type="submit" aria-label="Ejecutar búsqueda de módulos" class="absolute inset-y-0 right-0 px-2.5 text-gray-600 hover:text-mep-blue rounded-r-lg focus:outline-none focus:ring-2 focus:ring-mep-blue">
+                    <span class="sr-only">Buscar</span>
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                </button>
+            </form>
+            <div class="hidden md:flex items-center gap-2 text-sm font-medium text-gray-500">
+                <a href="modulos.html" class="hover:text-mep-blue transition-colors">Módulos</a>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                <span class="text-gray-900">Planificación Didáctica Asistida por IA</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="notificaciones.html" class="flex items-center gap-2 px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors text-gray-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                </svg>
+                <span class="text-sm font-medium sr-only sm:not-sr-only sm:block">Notificaciones</span>
+            </a>
+            <a href="preguntas-respuestas.html" class="flex items-center gap-2 px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors text-gray-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="text-sm font-medium sr-only sm:not-sr-only sm:block">Preguntas y Respuestas</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Wrapper Principal -->
+    <div class="flex flex-1 pt-[112px] md:pt-[136px]">
+        
+        <!-- Overlay Sidebar Móvil -->
+        <div id="sidebarOverlay" class="fixed inset-0 bg-gray-900/50 backdrop-blur-sm z-30 hidden transition-opacity duration-300 lg:hidden" onclick="toggleSidebar()"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-gray-200 transform -translate-x-full transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0 flex flex-col shadow-2xl lg:shadow-none pt-[112px] md:pt-[136px] lg:pt-0">
+            <div class="flex items-center gap-3 px-6 py-5 border-b border-gray-100">
+                <div class="w-10 h-10 bg-gradient-to-br from-mep-blue to-blue-800 rounded-xl flex items-center justify-center text-white text-xl shadow-inner">🎓</div>
+                <div class="text-lg font-bold text-gray-900 tracking-tight">Caja Tools</div>
+            </div>
+
+                                    <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto" aria-label="Menú principal">
+                <a href="index.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">📊</span>
+                    <span>Inicio</span>
+                </a>
+                <a href="modulos.html" aria-current="page" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all bg-blue-50 text-mep-blue">
+                    <span class="text-xl group-hover:scale-110 transition-transform " aria-hidden="true">📚</span>
+                    <span>Ruta de aprendizaje</span>
+                </a>
+                <a href="herramientas-ia.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">🚦</span>
+                    <span>Marco de decisión</span>
+                </a>
+                <a href="caja-practica.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">🛠️</span>
+                    <span>Caja práctica</span>
+                </a>
+                <a href="biblioteca.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">📖</span>
+                    <span>Biblioteca</span>
+                </a>
+                <a href="comunidad.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">👥</span>
+                    <span>Comunidad y soporte</span>
+                </a>
+                <a href="ayuda.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">🧭</span>
+                    <span>Tutorial paso a paso</span>
+                </a>
+                <a href="configuracion.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">ℹ️</span>
+                    <span>Acerca del proyecto</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+            <!-- 🔑 Panel de Prerrequisitos Dinámicos (Sprint 5) -->
+            <div id="caja-prerrequisitos" class="hidden bg-orange-50 border border-orange-200 rounded-2xl p-5 mb-8 flex gap-4 items-start shadow-sm transition-all duration-300">
+                <div class="flex-shrink-0 w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center text-xl">🔑</div>
+                <div class="flex-1">
+                    <h3 class="font-bold text-orange-950 mb-1 flex items-center gap-2">Recomendación de Prerrequisitos</h3>
+                    <p class="text-sm text-orange-900 leading-relaxed m-0">
+                        Te sugerimos completar los siguientes módulos antes de continuar para asegurar una mejor comprensión del contenido actual: 
+                        <span id="prereq-list" class="font-extrabold text-orange-950"></span>.
+                    </p>
+                    <div class="mt-3 flex gap-2">
+                        <a href="modulos.html" class="px-3.5 py-1.5 bg-orange-700 hover:bg-orange-800 text-white text-xs font-bold rounded-lg transition-colors flex items-center gap-1 shadow-sm">
+                            🗺️ Ver Mapa de Ruta
+                        </a>
+                        <button onclick="document.getElementById('caja-prerrequisitos').remove()" class="px-3.5 py-1.5 bg-orange-100 hover:bg-orange-200 text-orange-800 text-xs font-bold rounded-lg transition-colors">
+                            Omitir recomendación
+                        </button>
+                    </div>
+                </div>
+                <script>
+                    document.addEventListener('DOMContentLoaded', () => {
+                        const requiredPrereqs = [3];
+                        const namesMap = {
+                            1: "Módulo 1: Fundamentos de la IA en la Educación",
+                            2: "Módulo 2: Ética, Privacidad y Verificación en el Aula",
+                            3: "Módulo 3: Creación de Prompts Efectivos",
+                            4: "Módulo 4: Herramientas Prácticas para Docentes",
+                            5: "Módulo 5: Planificación Didáctica Asistida por IA",
+                            6: "Módulo 6: Evaluación, Retroalimentación y REAC",
+                            7: "Módulo 7: Selección de Herramientas, DUA y Accesibilidad",
+                            8: "Módulo 8: IA en Colegios Técnicos Profesionales",
+                            9: "Módulo 9: Jóvenes y Adultos (IPEC/CINDEA)",
+                            10: "Módulo 10: Micro-Prompts de Consulta Rápida"
+                        };
+                        const missing = requiredPrereqs.filter(id => !(function(k){try{var d=JSON.parse(localStorage.getItem(k));return !!(d&&d.passed===true);}catch(e){return false;}})("caja_modulo_" + id + "_quiz"));
+                        if (missing.length > 0) {
+                            const listEl = document.getElementById('prereq-list');
+                            if (listEl) {
+                                listEl.innerText = missing.map(id => namesMap[id]).join(', ');
+                            }
+                            const bannerEl = document.getElementById('caja-prerrequisitos');
+                            if (bannerEl) {
+                                bannerEl.classList.remove('hidden');
+                            }
+                        }
+                    });
+                </script>
+            </div>
+            <!-- Fin Panel de Prerrequisitos -->
+            
+            <!-- Hero Section -->
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-8 mb-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-gray-300 to-gray-500"></div>
+                <div class="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="px-3 py-1 bg-yellow-100 text-yellow-700 text-xs font-bold rounded-full uppercase tracking-wide">Módulo 5</span>
+                            <span class="flex items-center gap-1 text-sm font-medium text-gray-500">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                35 minutos
+                            </span>
+                            <span class="flex items-center gap-1 text-sm font-medium text-gray-500">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                                Borrador
+                            </span>
+                        </div>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4 tracking-tight">Planificación Didáctica Asistida por IA</h1>
+                        <p class="text-lg text-gray-600 max-w-3xl leading-relaxed">Aplique la Inteligencia Artificial a la planificación didáctica adaptativa siguiendo las pautas del DUA y el codiseño curricular.</p>
+                    </div>
+                    <div class="w-full md:w-auto flex-shrink-0" id="action-btn-container"></div>
+                </div>
+            </div>
+
+            
+            
+            <!-- ⚠️ Banner de Advertencia: Datos de Estudiantes -->
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 mb-8 flex gap-4 items-start">
+                <div class="flex-shrink-0 w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center text-xl">⚠️</div>
+                <div>
+                    <p class=\"font-bold text-amber-900 mb-1\">Importante: Protección de Datos de Estudiantes</p>
+                    <p class="text-sm text-amber-800 leading-relaxed m-0"><strong>Dato rojo:</strong> nunca ingrese nombres, cédulas, fotografías, calificaciones identificables ni situaciones personales de estudiantes en <em>ninguna</em> herramienta de IA. <strong>Dato amarillo:</strong> resultados anonimizados con códigos (E01, E02…) solo con la herramienta institucional (Copilot Chat con su cuenta @mep.go.cr). Use <strong>descripciones genéricas</strong> como "estudiante de sétimo con dificultad lectora". Vea el <a href="herramientas-ia.html" class="text-amber-900 underline font-semibold hover:text-amber-700">Marco de decisión (semáforo)</a>, nuestra <a href="politica-privacidad.html" class="text-amber-900 underline font-semibold hover:text-amber-700">Política de Privacidad</a> y la <a href="politica-privacidad.html" class="text-amber-900 underline font-semibold hover:text-amber-700">Ley 8968 / PRODHAB</a>.</p>
+                </div>
+
+            </div>
+
+            <!-- Recursos / Infografías Section -->
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 mb-8">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="text-2xl">🖼️</span>
+                    <h2 class="text-xl font-bold text-gray-900">Recursos / Infografías</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                    <div class="group relative rounded-xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-md transition-all cursor-pointer bg-gray-50 flex flex-col" onclick="openLightbox('infografias/modulo-5/infografia-5.1.png')">
+                        <div class="aspect-[3/4] overflow-hidden bg-gray-100 flex items-center justify-center p-2">
+                            <img src="infografias/modulo-5/infografia-5.1.png" alt="Infografía del Módulo 5 detallando su tema central" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-3 bg-white border-t border-gray-100">
+                            <p class="text-sm font-medium text-gray-700 text-center flex items-center justify-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-mep-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" /></svg>
+                                Ampliar Infografía
+                            </p>
+                            <p class="text-[11px] text-gray-500 mt-1 font-normal leading-tight text-center">
+                                Infografía elaborada con apoyo de IA (NotebookLM, 2026) a partir de documentos oficiales y revisada por el equipo ED-3698. Puede simplificar: consulte siempre la fuente.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Grid: 2 Columns -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 relative items-start">
+                
+                <!-- Left Column: 15 Sections Content -->
+                <div class="lg:col-span-3 bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-10 prose max-w-none">
+                    <section id="s1" class="scroll-mt-[128px] md:scroll-mt-[152px]">
+                        <h2>1. Introducción y Conceptos Clave</h2>
+                        <h3 class="text-lg font-bold text-gray-800 mt-6 mb-3">¿Para qué le sirve al docente?</h3>
+                        <p>Este módulo le sirve para <strong>salir de la teoría y ver aplicaciones tangibles en su materia específica</strong>. Entenderá cómo docentes de Matemáticas, Estudios Sociales, Español, Ciencias y Especialidades Técnicas están usando la IA hoy para resolver problemas cotidianos del aula, conectando los contenidos curriculares con la realidad inmediata de los estudiantes costarricenses.</p>
+                        <p>Desde la perspectiva del <strong>Aprendizaje Situado</strong> (Lave & Wenger, 1991), el conocimiento se adquiere de manera más profunda y duradera cuando está anclado en contextos auténticos y significativos para el aprendiz. La IA permite al docente generar ese contexto de forma rápida y personalizada: problemas matemáticos ambientados en el Mercado Central, simulaciones históricas en el Cabildo de Cartago, debates éticos sobre la pesca artesanal en el Pacífico.</p>
+                        <h3 class="text-lg font-bold text-gray-800 mt-6 mb-3">¿Cuándo sí usar IA?</h3>
+                        <p>Úsela para <strong>transversalizar contenidos</strong> y conectar el currículo formal con los intereses vitales de sus estudiantes. Es especialmente poderosa para:</p>
+                        <ul>
+                            <li><strong>Contextualizar problemas matemáticos</strong> en situaciones reales de interés para adolescentes: cálculo de estadísticas de fútbol, proporciones en recetas de cocina, probabilidad en videojuegos.</li>
+                            <li><strong>Simular debates históricos o sociales</strong> con múltiples perspectivas (ver Módulo 3), activando el pensamiento crítico y la empatía histórica.</li>
+                            <li><strong>Generar bancos de preguntas infinitos</strong> para prácticas pre-examen con distintos niveles de dificultad (LOTS a HOTS según la Taxonomía de Bloom).</li>
+                            <li><strong>Crear personajes o narradores ficticios</strong> para presentar contenidos: la IA puede «ser» el río Tempisque explicando su propio ecosistema, o el Benemérito Juan Santamaría relatando su perspectiva.</li>
+                        </ul>
+                        <h3 class="text-lg font-bold text-gray-800 mt-6 mb-3">¿Cuándo NO usarla?</h3>
+                        <p>Evite usar la IA para <strong>reemplazar la experiencia empírica directa</strong> que es irreemplazable en el desarrollo de competencias:</p>
+                        <ul>
+                            <li><strong>Experimentos científicos de laboratorio:</strong> la manipulación directa de materiales, el error manual y la corrección en tiempo real son aprendizajes que ninguna simulación digital puede replicar plenamente. La IA complementa; no sustituye el experimento real.</li>
+                            <li><strong>Lectura de obras literarias completas:</strong> resumir con IA «El Meneíto» o «Marcos Ramírez» priva al estudiante de la experiencia estética y el encuentro con el lenguaje literario en profundidad. Use resúmenes de IA como andamiaje, no como sustituto.</li>
+                            <li><strong>Actividades de educación socioemocional:</strong> los círculos restaurativos, el trabajo en equipo presencial y la resolución de conflictos cara a cara tienen dimensiones relacionales que los LLMs no pueden simular.</li>
+                        </ul>
+                        <h3 class="text-lg font-bold text-gray-800 mt-6 mb-3">Herramienta sugerida</h3>
+                        <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-xl border border-gray-200 my-4">
+                            <div class="w-12 h-12 flex-shrink-0 bg-yellow-100 rounded-lg flex items-center justify-center text-2xl">⚡</div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 m-0">Copilot Chat (cuenta MEP) + Canva</h4>
+                                <p class="text-sm text-gray-600 m-0">Use <strong>Copilot Chat</strong> con su cuenta institucional para codiseñar secuencias didácticas, escenarios de <strong>juego de rol</strong> (<em>role-playing</em>) y conexiones con el contexto costarricense; adjunte el programa de estudio para que la propuesta se apoye en él. Use <strong>Canva</strong> para convertir la secuencia en materiales visuales. Otros asistentes de uso personal ofrecen capacidades similares; elija por capacidad y condiciones de datos, no por marca (Módulo 7 y <a href="herramientas-ia.html" class="text-mep-blue underline">Marco de decisión</a>).</p>
+                            </div>
+                        </div>
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 mt-4">
+                            <h4 class="font-semibold text-yellow-900 mb-2">🎓 Modos de estudio y tutoría: planifique cómo los usarán sus estudiantes</h4>
+                            <p class="text-sm text-yellow-900 m-0">Varios asistentes ofrecen hoy un «modo de estudio» o «aprendizaje guiado» que, en lugar de dar la respuesta, hace preguntas, da pistas y verifica la comprensión (en Microsoft 365, el agente <em>Study and Learn</em> para estudiantes de 13 años o más, si el MEP lo habilita). Pueden apoyar la práctica autónoma, pero no sustituyen la mediación docente: planifique <strong>para qué</strong> se usarán, <strong>cuándo</strong> (práctica, no evaluación sumativa) y <strong>cómo</strong> recogerá evidencia de lo aprendido sin la herramienta.</p>
+                        </div>
+                    </section>
+                    <section id="s2" class="scroll-mt-[128px] md:scroll-mt-[152px]">
+                        <h2>2. Resultado de Aprendizaje</h2>
+                        <div class="my-6 p-6 bg-gradient-to-br from-blue-50 to-indigo-50 border-l-4 border-mep-blue rounded-r-xl shadow-sm">
+                            <p class="text-sm font-bold text-mep-blue uppercase tracking-wider mb-2">Logro Esperado</p>
+                            <p class="text-gray-800 text-base md:text-lg leading-relaxed m-0 font-medium">
+                                Al finalizar, la persona docente podrá codiseñar unidades didácticas y actividades adaptativas (DUA) con apoyo crítico de IA.
+                            </p>
+                        </div>
+                    </section>
+                    <section id="s3" class="scroll-mt-[128px] md:scroll-mt-[152px]">
+                        <h2>3. Actividad Aplicada</h2>
+                        <h3 class="text-lg font-bold text-gray-800 mt-6 mb-3">Prompt base (Ejemplo Matemáticas)</h3>
+                        <div class="bg-gray-900 text-gray-100 p-5 rounded-xl font-mono text-sm shadow-inner mb-4 break-words">
+                            "Dame 5 problemas de álgebra para mis estudiantes."
+                        </div>
+                        <p class="text-sm text-gray-500 italic">Problema: Obtendrá los clásicos enunciados sobre trenes que salen de estaciones a distintas velocidades, completamente desconectados de la realidad vital del estudiante costarricense de 14 años. Estos problemas no activan la <em>relevancia personal</em>, que según la Teoría de la Autodeterminación (Deci & Ryan, 1985) es uno de los tres componentes clave para la motivación intrínseca en el aprendizaje.</p>
+                        <h3 class="text-lg font-bold text-gray-800 mt-6 mb-3">Uso mejorado (Contextualizado y Motivante)</h3>
+                        <div class="bg-yellow-700 text-white p-5 rounded-xl font-mono text-sm shadow-lg mb-4 break-words">
+                            "Actúa como profesor de Matemáticas de octavo año en Costa Rica. Genera 5 problemas de ecuaciones de primer grado contextualizados en situaciones reales que interesan a adolescentes costarricenses de 14 años (por ejemplo: gestión de puntos en un videojuego popular, cálculo de seguidores en redes sociales, presupuesto para un concierto o partido de fútbol, precio de datos del teléfono). Cada problema debe ser resoluble en 5 minutos aproximadamente. Para el primer problema, incluye la solución paso a paso con el método de transposición de términos."
+                        </div>
+                        <p class="text-sm text-gray-500">La clave de este prompt es la <strong>contextualización cultural y etaria</strong>. Al conectar el contenido matemático con el universo simbólico del adolescente costarricense, se activa la relevancia personal (Deci & Ryan, 1985) y se reduce la resistencia cognitiva hacia la materia. Esto es lo que Paulo Freire llamaba «leer el mundo» antes de «leer la palabra».</p>
+                        <h3 class="text-lg font-bold text-gray-800 mt-6 mb-3">Adaptación por nivel/modalidad</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <h4 class="font-bold text-mep-blue text-sm uppercase tracking-wider mb-2">Tercer Ciclo — Estudios Sociales / Cívica</h4>
+                                <p class="text-sm text-gray-600">Diseñe escenarios interactivos donde el asistente asume un rol histórico o comunitario costarricense que responde preguntas del grupo en sétimo u octavo año. Usted proyecta y modera la interacción en clase para analizar rigor histórico y sesgos. Esta estrategia se alinea con el aprendizaje por <em>juego de roles</em> (Vygotsky, 1978).</p>
+                            </div>
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <h4 class="font-bold text-mep-green text-sm uppercase tracking-wider mb-2">Educación Diversificada — Español / Literatura</h4>
+                                <p class="text-sm text-gray-600">Simule <strong>entrevistas con figuras de la literatura costarricense</strong>: pida al asistente que adopte el estilo de Carmen Lyra o Joaquín Gutiérrez y contraste sus respuestas con las obras originales del programa MEP para desarrollar comprensión lectora crítica.</p>
+                            </div>
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <h4 class="font-bold text-mep-orange text-sm uppercase tracking-wider mb-2">CTP — Informática / Redes</h4>
+                                <p class="text-sm text-gray-600">Genere <strong>estudios de caso de fallas técnicas reales</strong> en redes de computadoras, sistemas electrónicos o circuitos: descripción del síntoma, pistas de diagnóstico, pregunta de cierre. Los estudiantes trabajan como «técnicos de soporte» que deben diagnosticar el problema usando sus conocimientos. ABP en su forma más auténtica.</p>
+                            </div>
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <h4 class="font-bold text-purple-600 text-sm uppercase tracking-wider mb-2">IPEC / CINDEA — Matemáticas Financieras</h4>
+                                <p class="text-sm text-gray-600">Cree escenarios de <strong>presupuesto familiar real</strong>: cálculo de cuotas de préstamos, comparación de planes de telefonía, análisis del costo de vida. Conectar las matemáticas con la economía doméstica activa la relevancia inmediata para el adulto trabajador que retoma sus estudios.</p>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mt-6 mb-3">Ejemplo Aplicado en Aula (Ciencias — Rol-Play)</h3>
+                        <p>En lugar de una presentación tradicional sobre <strong>biodiversidad y ecosistemas costarricenses</strong>, el docente diseña la siguiente actividad:</p>
+                        <ol class="list-decimal pl-6 space-y-2 text-gray-600 mb-4">
+                            <li><strong>Preparación (tarea previa):</strong> Los estudiantes investigan durante 15 minutos sobre la biodiversidad de la región Chorotega.</li>
+                            <li><strong>Rol-play en el aula:</strong> La IA (proyectada en la pizarra) actúa como el «Ministro de Ambiente ante la Asamblea Legislativa». Los estudiantes son «diputados» que deben interpelarlo sobre políticas de conservación del Bosque Seco Tropical.</li>
+                            <li><strong>Reglas del juego:</strong> Los estudiantes deben basar sus preguntas en datos reales que investigaron previamente. La IA responde desde su rol.</li>
+                            <li><strong>Cierre metacognitivo:</strong> El docente modera un análisis: «¿Qué respuestas de la IA sonaron reales? ¿Cuáles parecen inventadas? ¿Cómo lo verificarían?»</li>
+                        </ol>
+                        <p>Esta secuencia activa simultáneamente los niveles <em>Analizar, Evaluar y Crear</em> de la Taxonomía de Bloom (Anderson & Krathwohl, 2001), los más altos y los más raramente alcanzados en la educación tradicional.</p>
+                    </section>
+                    <section id="s4" class="scroll-mt-[128px] md:scroll-mt-[152px]">
+                        <h2>4. Plantilla y Bitácora de Trazabilidad</h2>
+                        <p>Para dar transparencia al uso de IA ante la dirección del centro educativo y documentar cómo protegió los datos de sus estudiantes (Ley 8968), se recomienda registrar esta actividad en su Bitácora de Trazabilidad. La bitácora apoya la rendición de cuentas; no sustituye el cumplimiento de la ley.</p>
+                        <div class="my-6 p-6 bg-blue-50 border-l-4 border-mep-blue rounded-r-xl space-y-4">
+                            <h3 class="font-bold text-gray-900 flex items-center gap-2"><span>📝</span> Recursos de Registro de la Actividad:</h3>
+                            <ul class="space-y-2 text-sm text-gray-700 list-disc pl-5">
+                                <li><strong>Bitácora Física (Markdown):</strong> Descargue la plantilla estructurada de bitácora en formato Markdown para documentar localmente su planificación, prompts y supervisión humana.</li>
+                                <li><strong>Bitácora Digital Interactiva:</strong> Complete su registro directamente en la plataforma en tiempo real, verifique los riesgos asociados y genere su informe para copiar o imprimir.</li>
+                            </ul>
+                            <div class="flex flex-wrap gap-3 pt-2">
+                                <a href="assets/templates/bitacora-trazabilidad-ia.md" download class="px-4 py-2 bg-mep-blue hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition-colors shadow">Descargar Plantilla (.md)</a>
+                                <a href="caja-practica.html#bitacora-seccion" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold rounded-lg transition-colors border border-gray-300">Ir a Bitácora Digital 💻</a>
+                            </div>
+                        </div>
+                    </section>
+                    <section id="s5" class="scroll-mt-[128px] md:scroll-mt-[152px]">
+                        <h2>5. Microreto Final</h2>
+                        <h3 class="text-lg font-bold text-gray-800 mt-6 mb-3">Microreto de Autoformación</h3>
+                        <div class="bg-yellow-50 border border-yellow-300 rounded-xl p-6 text-center my-6">
+                            <h4 class="text-lg font-bold text-yellow-800 mb-2">🔗 Reto Interdisciplinario</h4>
+                            <p class="text-gray-700 mb-4">Seleccione un tema que enseñe frecuentemente. Pida a Copilot Chat (con su cuenta MEP) que diseñe una actividad de clase que <strong>conecte ese tema con al menos otra materia distinta</strong> (por ejemplo: Biología con Español, Matemáticas con Educación Física, Historia con Artes). El prompt sugerido: «Diseña una actividad de aprendizaje de 45 minutos que conecte [tu materia y tema] con [otra materia]. El nivel es [grado]. La actividad debe ser colaborativa y culminar con un producto tangible». Evalúe el resultado y decida si lo aplica la próxima semana.</p>
+                        </div>
+                    </section>
+                    <section id="s6" class="scroll-mt-[128px] md:scroll-mt-[152px]">
+                        <h2>6. Criterios de Logro</h2>
+                        <h3 class="text-lg font-bold text-gray-800 mt-6 mb-3">Conexión con la Evaluación</h3>
+                        <p>Las aplicaciones prácticas con IA permiten evaluar el componente <strong>«Proyecto» del REAC</strong> de formas cualitativamente más ricas. En lugar de valorar solo el producto final (el ensayo entregado), el docente puede:</p>
+                        <ul>
+                            <li>Evaluar el <strong>proceso de indagación</strong>: qué preguntas hizo el estudiante a la IA, cómo las refinó, qué información verificó.</li>
+                            <li>Evaluar la <strong>capacidad argumentativa</strong> durante el rol-play o el debate con la IA proyectada.</li>
+                            <li>Solicitar una <strong>«bitácora de prompts»</strong> donde el estudiante documente y reflexione sobre su proceso de interacción con la IA.</li>
+                        </ul>
+                        <p>Esto es consistente con la evaluación del <strong>proceso de aprendizaje</strong> (y no solo del producto), principio central de la evaluación formativa.</p>
+                        <h3 class="text-lg font-bold text-gray-800 mt-6 mb-3">Evidencia que puede recoger</h3>
+                        <p>Durante actividades de rol-play o de indagación con IA, solicite a los estudiantes que <strong>capturen y reflexionen sobre sus interacciones</strong> con la herramienta. Una «bitácora de prompts» —con el prompt usado, la respuesta obtenida y una breve valoración crítica («¿qué fue útil? ¿qué fue incorrecto?»)— constituye evidencia cualitativa valiosa del pensamiento crítico y el aprendizaje activo del estudiante.</p>
+                        <p>Guarde en su portafolio docente las transcripciones anonimizadas de las mejores interacciones del grupo como demostración de su diseño pedagógico innovador.</p>
+                        <h3 class="text-lg font-bold text-gray-800 mt-6 mb-3">Checklist Rápido</h3>
+                        <ul class="space-y-2 list-none pl-0">
+                            <li><label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 text-yellow-600 rounded focus:ring-yellow-600 border-gray-300">
+                                <span class="text-gray-700">Exploré al menos un caso de uso de IA directamente aplicable a mi materia.</span>
+                            </label></li>
+                            <li><label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 text-yellow-600 rounded focus:ring-yellow-600 border-gray-300">
+                                <span class="text-gray-700">He diseñado o probado una actividad de «rol-play» o simulación con apoyo de IA.</span>
+                            </label></li>
+                            <li><label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 text-yellow-600 rounded focus:ring-yellow-600 border-gray-300">
+                                <span class="text-gray-700">Verifico activamente que los ejemplos generados sean culturalmente apropiados e inclusivos.</span>
+                            </label></li>
+                            <li><label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 text-yellow-600 rounded focus:ring-yellow-600 border-gray-300">
+                                <span class="text-gray-700">Entiendo la diferencia entre usar IA como complemento vs. sustituto de la experiencia empírica directa.</span>
+                            </label></li>
+                            <li><label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 text-yellow-600 rounded focus:ring-yellow-600 border-gray-300">
+                                <span class="text-gray-700">Completé el microreto interdisciplinario.</span>
+                            </label></li>
+                        </ul>
+                    </section>
+                    <section id="s7" class="scroll-mt-[128px] md:scroll-mt-[152px]">
+                        <h2>7. Cuidado Ético y Privacidad</h2>
+                        <h3 class="text-lg font-bold text-gray-800 mt-6 mb-3">Riesgos y cuidados éticos</h3>
+                        <div class="bg-orange-50 border-l-4 border-orange-500 p-4 rounded-r-lg my-4">
+                            <h4 class="text-orange-800 font-bold mb-2">⚠️ Estereotipos y Sesgos Culturales</h4>
+                            <p class="text-sm text-orange-700 m-0">Al pedir a la IA que «contextualice» o use ejemplos locales, a menudo recurre a estereotipos (asociar fútbol solo con niños, asociar cocina con mujeres, asociar pobreza con ciertas zonas geográficas). <strong>Revise críticamente que los ejemplos generados sean culturalmente apropiados, inclusivos de género y representativos de la diversidad costarricense</strong> (población afrocostarricense, pueblos indígenas, personas con discapacidad, diversidad sexual). Si el ejemplo generado reproduce un estereotipo, corríjalo explícitamente antes de usarlo.</p>
+                        </div>
+                        <div class="bg-blue-50 border-l-4 border-blue-400 p-4 rounded-r-lg mt-4">
+                            <h4 class="text-blue-800 font-bold mb-2">🧠 El Docente como Curador Pedagógico</h4>
+                            <p class="text-sm text-blue-700 m-0">La IA genera materia prima; el docente es el curador pedagógico. Esta distinción es fundamental: no presente el material de la IA como si fuera su propio diseño sin haberlo revisado. Su valor profesional reside precisamente en la capacidad de seleccionar, adaptar y contextualizar —habilidades que ningun modelo de lenguaje posee.</p>
+                        </div>
+                        <div class="mt-4 p-4 bg-red-50 border border-red-200 rounded-xl">
+                            <p class="text-xs text-red-800 leading-relaxed m-0">
+                                <strong>Recordatorio:</strong> La <strong>Ley N.° 8968</strong> (Protección de la Persona frente al tratamiento de sus datos personales) exige consentimiento informado para tratar datos personales (art. 5) y protege de forma reforzada los datos sensibles (art. 9). Por eso, la regla mínima de este curso es no compartir nombres ni datos sensibles de estudiantes con herramientas de IA. Vea el <a href="herramientas-ia.html" class="underline font-semibold">Marco de decisión</a>.
+                            </p>
+                        </div>
+                    </section>
+                    <section id="s8" class="scroll-mt-[128px] md:scroll-mt-[152px]">
+                        <h2>8. Errores Frecuentes y Solución de Problemas</h2>
+                        <h3 class="text-lg font-bold text-gray-800 mt-6 mb-3">Versión Inclusiva (DUA)</h3>
+                        <p>Las aplicaciones prácticas con IA pueden diseñarse para ser intrínsecamente multimodales, atendiendo distintos estilos y necesidades de aprendizaje:</p>
+                        <ul>
+                            <li><strong>Múltiples formas de representación (DUA):</strong> ofrezca a todo el grupo representaciones visuales de conceptos abstractos de biología, geografía o historia, generadas con Canva o Copilot y verificadas en su exactitud (el DUA no se basa en «estilos de aprendizaje», sino en ofrecer opciones a todos).</li>
+                            <li><strong>Aprendices kinestésicos:</strong> diseñe actividades donde la interacción con la IA sea el punto de partida para una actividad manual (primero preguntan a la IA, luego construyen un modelo físico del concepto).</li>
+                            <li><strong>Aprendices con barreras lingüísticas</strong> (estudiantes de lengua materna indígena o migrantes): pida a la IA que explique el concepto en un español más sencillo y con analogías de la vida cotidiana.</li>
+                        </ul>
+                        <h3 class="text-lg font-bold text-gray-800 mt-6 mb-3">Recursos Complementarios</h3>
+                        <ul>
+                            
+                            
+                            <li class="text-gray-700">Lave & Wenger (1991): Aprendizaje situado — Participación periférica legítima</li>
+                            <li class="text-gray-700">Deci & Ryan (1985): Teoría de la Autodeterminación — Motivación intrínseca y extrínseca</li>
+                            <li class="text-gray-700">Anderson & Krathwohl (2001): Taxonomía de Bloom revisada para la era digital</li>
+                            <li class="text-gray-700">MEP (2024): Programas de Estudio por materia y nivel — Repositorio oficial</li>
+                        </ul>
+                        
+                    </section>
+                </div>
+
+                <!-- Right Column: Sticky Navigation (TOC) -->
+                <div class="hidden lg:block lg:col-span-1">
+                    <div class="sticky top-[152px] bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+                        <h3 class="text-sm font-bold text-gray-900 uppercase tracking-wider mb-4">En este módulo</h3>
+                        <nav class="space-y-1 text-sm" aria-label="Tabla de contenidos">
+                            <a href="#s1" class="toc-link block px-3 py-2 text-gray-500 hover:text-gray-900 hover:bg-gray-50 rounded-lg border-l-2 border-transparent transition-all font-medium">1. Conceptos Clave</a>
+                            <a href="#s2" class="toc-link block px-3 py-2 text-gray-500 hover:text-gray-900 hover:bg-gray-50 rounded-lg border-l-2 border-transparent transition-all font-medium">2. Aprendizaje</a>
+                            <a href="#s3" class="toc-link block px-3 py-2 text-gray-500 hover:text-gray-900 hover:bg-gray-50 rounded-lg border-l-2 border-transparent transition-all font-medium">3. Actividad Aplicada</a>
+                            <a href="#s4" class="toc-link block px-3 py-2 text-gray-500 hover:text-gray-900 hover:bg-gray-50 rounded-lg border-l-2 border-transparent transition-all font-medium">4. Bitácora</a>
+                            <a href="#s5" class="toc-link block px-3 py-2 text-gray-500 hover:text-gray-900 hover:bg-gray-50 rounded-lg border-l-2 border-transparent transition-all font-medium">5. Microreto Final</a>
+                            <a href="#s6" class="toc-link block px-3 py-2 text-gray-500 hover:text-gray-900 hover:bg-gray-50 rounded-lg border-l-2 border-transparent transition-all font-medium">6. Criterios de Logro</a>
+                            <a href="#s7" class="toc-link block px-3 py-2 text-gray-500 hover:text-gray-900 hover:bg-gray-50 rounded-lg border-l-2 border-transparent transition-all font-medium">7. Cuidado Ético</a>
+                            <a href="#s8" class="toc-link block px-3 py-2 text-gray-500 hover:text-gray-900 hover:bg-gray-50 rounded-lg border-l-2 border-transparent transition-all font-medium">8. Errores Frecuentes</a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- Autoevaluación del Módulo 5 (v1.3.0: 5 ítems, aprobación con 4 de 5) -->
+            <!-- ═══════════════════════════════════════════ -->
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-10 mt-8" id="quiz-section-5">
+                <div class="flex items-center gap-3 mb-6 border-b border-gray-100 pb-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-2xl" aria-hidden="true">📝</div>
+                    <h2 class="text-2xl font-bold text-gray-900 m-0">Autoevaluación del Módulo 5</h2>
+                </div>
+                <p class="text-gray-600 mb-6">Responda las 5 preguntas para verificar su comprensión. Se aprueba con 4 respuestas correctas. Sus resultados se guardan solo en este navegador.</p>
+
+                <div id="quiz-container-5">
+                    <fieldset class="mb-6 p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <legend class="font-bold text-gray-900 mb-4 px-1">1. ¿Cuál es el papel adecuado de la IA en la planificación didáctica?</legend>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-mep-blue hover:bg-blue-50 cursor-pointer transition-all"><input type="radio" name="q5_0" value="0" class="w-4 h-4 text-mep-blue flex-shrink-0"><span class="text-gray-800 text-sm">Elaborar el planeamiento final sin revisión</span></label>
+                            <label class="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-mep-blue hover:bg-blue-50 cursor-pointer transition-all"><input type="radio" name="q5_0" value="1" class="w-4 h-4 text-mep-blue flex-shrink-0"><span class="text-gray-800 text-sm">Sustituir el programa de estudio</span></label>
+                            <label class="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-mep-blue hover:bg-blue-50 cursor-pointer transition-all"><input type="radio" name="q5_0" value="2" class="w-4 h-4 text-mep-blue flex-shrink-0"><span class="text-gray-800 text-sm">Codiseñar borradores de secuencias que la persona docente valida y ajusta a su grupo</span></label>
+                            <label class="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-mep-blue hover:bg-blue-50 cursor-pointer transition-all"><input type="radio" name="q5_0" value="3" class="w-4 h-4 text-mep-blue flex-shrink-0"><span class="text-gray-800 text-sm">Decidir los objetivos de aprendizaje</span></label>
+                        </div>
+                        <div id="feedback-5-0" class="hidden mt-3 p-3 rounded-lg text-sm" role="status" aria-live="polite"></div>
+                    </fieldset>
+                    <fieldset class="mb-6 p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <legend class="font-bold text-gray-900 mb-4 px-1">2. Según el DUA, ofrecer una imagen generada con IA para explicar un concepto abstracto sirve para…</legend>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-mep-blue hover:bg-blue-50 cursor-pointer transition-all"><input type="radio" name="q5_1" value="0" class="w-4 h-4 text-mep-blue flex-shrink-0"><span class="text-gray-800 text-sm">Atender a los «aprendices visuales» según su estilo de aprendizaje</span></label>
+                            <label class="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-mep-blue hover:bg-blue-50 cursor-pointer transition-all"><input type="radio" name="q5_1" value="1" class="w-4 h-4 text-mep-blue flex-shrink-0"><span class="text-gray-800 text-sm">Sustituir la lectura del texto</span></label>
+                            <label class="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-mep-blue hover:bg-blue-50 cursor-pointer transition-all"><input type="radio" name="q5_1" value="2" class="w-4 h-4 text-mep-blue flex-shrink-0"><span class="text-gray-800 text-sm">Reducir el contenido del programa</span></label>
+                            <label class="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-mep-blue hover:bg-blue-50 cursor-pointer transition-all"><input type="radio" name="q5_1" value="3" class="w-4 h-4 text-mep-blue flex-shrink-0"><span class="text-gray-800 text-sm">Ofrecer múltiples formas de representación a todo el grupo, verificando su exactitud</span></label>
+                        </div>
+                        <div id="feedback-5-1" class="hidden mt-3 p-3 rounded-lg text-sm" role="status" aria-live="polite"></div>
+                    </fieldset>
+                    <fieldset class="mb-6 p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <legend class="font-bold text-gray-900 mb-4 px-1">3. ¿Qué caracteriza a un «modo de estudio» o tutor de IA?</legend>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-mep-blue hover:bg-blue-50 cursor-pointer transition-all"><input type="radio" name="q5_2" value="0" class="w-4 h-4 text-mep-blue flex-shrink-0"><span class="text-gray-800 text-sm">Guía con preguntas y pistas en lugar de dar la respuesta directamente</span></label>
+                            <label class="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-mep-blue hover:bg-blue-50 cursor-pointer transition-all"><input type="radio" name="q5_2" value="1" class="w-4 h-4 text-mep-blue flex-shrink-0"><span class="text-gray-800 text-sm">Resuelve las tareas completas por el estudiante</span></label>
+                            <label class="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-mep-blue hover:bg-blue-50 cursor-pointer transition-all"><input type="radio" name="q5_2" value="2" class="w-4 h-4 text-mep-blue flex-shrink-0"><span class="text-gray-800 text-sm">Califica automáticamente los exámenes</span></label>
+                            <label class="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-mep-blue hover:bg-blue-50 cursor-pointer transition-all"><input type="radio" name="q5_2" value="3" class="w-4 h-4 text-mep-blue flex-shrink-0"><span class="text-gray-800 text-sm">Funciona solo para matemáticas</span></label>
+                        </div>
+                        <div id="feedback-5-2" class="hidden mt-3 p-3 rounded-lg text-sm" role="status" aria-live="polite"></div>
+                    </fieldset>
+                    <fieldset class="mb-6 p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <legend class="font-bold text-gray-900 mb-4 px-1">4. Al conectar un tema con el contexto costarricense mediante IA, ¿qué debe verificar?</legend>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-mep-blue hover:bg-blue-50 cursor-pointer transition-all"><input type="radio" name="q5_3" value="0" class="w-4 h-4 text-mep-blue flex-shrink-0"><span class="text-gray-800 text-sm">Que el ejemplo sea lo más largo posible</span></label>
+                            <label class="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-mep-blue hover:bg-blue-50 cursor-pointer transition-all"><input type="radio" name="q5_3" value="1" class="w-4 h-4 text-mep-blue flex-shrink-0"><span class="text-gray-800 text-sm">Que los ejemplos, datos y referencias locales sean reales y pertinentes</span></label>
+                            <label class="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-mep-blue hover:bg-blue-50 cursor-pointer transition-all"><input type="radio" name="q5_3" value="2" class="w-4 h-4 text-mep-blue flex-shrink-0"><span class="text-gray-800 text-sm">Que la IA use palabras en inglés</span></label>
+                            <label class="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-mep-blue hover:bg-blue-50 cursor-pointer transition-all"><input type="radio" name="q5_3" value="3" class="w-4 h-4 text-mep-blue flex-shrink-0"><span class="text-gray-800 text-sm">Nada: la IA conoce bien el contexto local</span></label>
+                        </div>
+                        <div id="feedback-5-3" class="hidden mt-3 p-3 rounded-lg text-sm" role="status" aria-live="polite"></div>
+                    </fieldset>
+                    <fieldset class="mb-6 p-5 bg-gray-50 rounded-xl border border-gray-200">
+                        <legend class="font-bold text-gray-900 mb-4 px-1">5. ¿Dónde conviene usar un tutor de IA en una secuencia didáctica?</legend>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-mep-blue hover:bg-blue-50 cursor-pointer transition-all"><input type="radio" name="q5_4" value="0" class="w-4 h-4 text-mep-blue flex-shrink-0"><span class="text-gray-800 text-sm">En la evaluación sumativa, para ahorrar tiempo</span></label>
+                            <label class="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-mep-blue hover:bg-blue-50 cursor-pointer transition-all"><input type="radio" name="q5_4" value="1" class="w-4 h-4 text-mep-blue flex-shrink-0"><span class="text-gray-800 text-sm">En la práctica y el repaso, recogiendo evidencia de aprendizaje sin la herramienta</span></label>
+                            <label class="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-mep-blue hover:bg-blue-50 cursor-pointer transition-all"><input type="radio" name="q5_4" value="2" class="w-4 h-4 text-mep-blue flex-shrink-0"><span class="text-gray-800 text-sm">En lugar de la explicación docente</span></label>
+                            <label class="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-mep-blue hover:bg-blue-50 cursor-pointer transition-all"><input type="radio" name="q5_4" value="3" class="w-4 h-4 text-mep-blue flex-shrink-0"><span class="text-gray-800 text-sm">Solo con estudiantes de bajo rendimiento</span></label>
+                        </div>
+                        <div id="feedback-5-4" class="hidden mt-3 p-3 rounded-lg text-sm" role="status" aria-live="polite"></div>
+                    </fieldset>
+                    <div class="text-center mt-8">
+                        <button type="button" onclick="evaluarQuiz(5)" id="quiz-submit-5" class="px-8 py-3 bg-mep-blue hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-500/30 transition-all">
+                            Verificar Respuestas
+                        </button>
+                    </div>
+                    <div id="quiz-result-5" class="hidden mt-6 p-6 rounded-xl text-center" role="status" aria-live="polite"></div>
+                    <div id="quiz-retry-5" class="hidden text-center mt-4">
+                        <button type="button" onclick="reintentarQuiz(5)" class="px-6 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium rounded-lg transition-colors">
+                            🔄 Reintentar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+            (function() {
+                const quizData_5 = [{"correct": 2, "explanation": "La intencionalidad pedagógica y el conocimiento del grupo son decisiones docentes."}, {"correct": 3, "explanation": "El DUA no se basa en «estilos de aprendizaje», sino en ofrecer opciones de representación, acción y compromiso a todas las personas."}, {"correct": 0, "explanation": "Puede apoyar la práctica autónoma, pero requiere que el docente planifique para qué, cuándo y cómo se usa."}, {"correct": 1, "explanation": "Los modelos pueden inventar lugares, cifras o hechos locales; la contextualización requiere comprobación."}, {"correct": 1, "explanation": "La evidencia de lo aprendido debe obtenerse en condiciones donde el estudiante demuestre su propio dominio."}];
+                window['quizData_' + 5] = quizData_5;
+                function umbral(total) { return Math.ceil(total * 0.8); }
+                function leer(mod) {
+                    try { const raw = localStorage.getItem('caja_modulo_' + mod + '_quiz'); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+                }
+                function setMsg(el, cls, titulo, detalle) {
+                    el.textContent = '';
+                    const t = document.createElement('div'); t.className = cls[0]; t.textContent = titulo;
+                    const d = document.createElement('p'); d.className = cls[1]; d.textContent = detalle;
+                    el.appendChild(t); el.appendChild(d);
+                }
+                window.showSavedResult = window.showSavedResult || function(mod, data) {
+                    const r = document.getElementById('quiz-result-' + mod);
+                    if (!r || !data) return;
+                    let fecha = '';
+                    try { fecha = new Date(data.date).toLocaleDateString('es-CR', {day:'numeric', month:'long', year:'numeric'}); } catch (e) {}
+                    if (data.passed) {
+                        setMsg(r, ['text-green-800 font-bold text-lg','text-green-700 text-sm mt-2'], '🎉 Aprobado anteriormente: ' + data.correct + '/' + data.total, 'Completado el ' + fecha);
+                        r.className = 'mt-6 p-6 rounded-xl text-center bg-green-50 border border-green-200';
+                    } else {
+                        setMsg(r, ['text-orange-800 font-bold text-lg','text-orange-700 text-sm mt-2'], '📘 Resultado anterior: ' + data.correct + '/' + data.total, 'Intentado el ' + fecha + '. Le recomendamos repasar y volver a intentarlo.');
+                        r.className = 'mt-6 p-6 rounded-xl text-center bg-orange-50 border border-orange-200';
+                    }
+                    r.classList.remove('hidden');
+                    const rt = document.getElementById('quiz-retry-' + mod); if (rt) rt.classList.remove('hidden');
+                };
+                window.evaluarQuiz = window.evaluarQuiz || function(mod) {
+                    const data = window['quizData_' + mod];
+                    const sinResponder = data.filter(function(_, i) {
+                        return !document.querySelector('input[name="q' + mod + '_' + i + '"]:checked');
+                    }).length;
+                    if (sinResponder > 0) {
+                        const rWarn = document.getElementById('quiz-result-' + mod);
+                        if (rWarn) {
+                            setMsg(rWarn, ['text-amber-900 font-bold text-base', 'text-amber-800 text-sm mt-1'],
+                                '⚠️ Faltan preguntas por responder',
+                                'Por favor responda las ' + data.length + ' preguntas antes de verificar sus respuestas (faltan ' + sinResponder + ').');
+                            rWarn.className = 'mt-6 p-4 rounded-xl text-center bg-amber-50 border border-amber-300';
+                            rWarn.classList.remove('hidden');
+                        }
+                        return;
+                    }
+                    let correct = 0;
+                    data.forEach(function(q, i) {
+                        const selected = document.querySelector('input[name="q' + mod + '_' + i + '"]:checked');
+                        const fb = document.getElementById('feedback-' + mod + '-' + i);
+                        document.querySelectorAll('input[name="q' + mod + '_' + i + '"]').forEach(function(o) { o.disabled = true; });
+                        const ok = selected && parseInt(selected.value, 10) === q.correct;
+                        if (ok) correct++;
+                        fb.textContent = (ok ? '✅ ¡Correcto! ' : '❌ Incorrecto. ') + q.explanation;
+                        fb.className = 'mt-3 p-3 rounded-lg text-sm ' + (ok ? 'bg-green-50 border border-green-200 text-green-800' : 'bg-red-50 border border-red-200 text-red-800');
+                    });
+                    const total = data.length, passed = correct >= umbral(total);
+                    const r = document.getElementById('quiz-result-' + mod);
+                    if (passed) {
+                        setMsg(r, ['text-green-800 font-bold text-lg','text-green-700 text-sm mt-2'], '🎉 ¡Aprobado! ' + correct + '/' + total + ' respuestas correctas.', 'Su progreso ha sido guardado en este navegador.');
+                        r.className = 'mt-6 p-6 rounded-xl text-center bg-green-50 border border-green-200';
+                    } else {
+                        setMsg(r, ['text-orange-800 font-bold text-lg','text-orange-700 text-sm mt-2'], '📘 ' + correct + '/' + total + ' respuestas correctas.', 'Se requieren ' + umbral(total) + '. Le recomendamos repasar el contenido y volver a intentarlo.');
+                        r.className = 'mt-6 p-6 rounded-xl text-center bg-orange-50 border border-orange-200';
+                    }
+                    r.classList.remove('hidden');
+                    document.getElementById('quiz-submit-' + mod).classList.add('hidden');
+                    document.getElementById('quiz-retry-' + mod).classList.remove('hidden');
+                    try { localStorage.setItem('caja_modulo_' + mod + '_quiz', JSON.stringify({correct: correct, total: total, passed: passed, date: new Date().toISOString()})); } catch (e) {}
+                    if (passed) {
+                        const btnCont = document.getElementById('action-btn-container');
+                        if (btnCont) { btnCont.innerHTML = '<div class="px-6 py-3 bg-green-100 border border-green-300 text-green-700 font-bold rounded-xl shadow-sm flex items-center gap-2 justify-center"><span>✅</span> Completado</div>'; }
+                        if (typeof window.renderModuleRouteTracker === 'function') window.renderModuleRouteTracker();
+                    }
+                };
+                window.reintentarQuiz = window.reintentarQuiz || function(mod) {
+                    try { localStorage.removeItem('caja_modulo_' + mod + '_quiz'); } catch (e) {}
+                    const c = document.getElementById('quiz-container-' + mod);
+                    c.querySelectorAll('input[type="radio"]').forEach(function(x) { x.checked = false; x.disabled = false; });
+                    c.querySelectorAll('[id^="feedback-"]').forEach(function(f) { f.classList.add('hidden'); });
+                    document.getElementById('quiz-result-' + mod).classList.add('hidden');
+                    document.getElementById('quiz-retry-' + mod).classList.add('hidden');
+                    document.getElementById('quiz-submit-' + mod).classList.remove('hidden');
+                };
+                const previo = leer(5);
+                if (previo) window.showSavedResult(5, previo);
+            })();
+            </script>
+
+
+            <!-- ═══ Navegación entre módulos ═══ -->
+            <div class="border-t border-gray-200 mt-10 pt-8 pb-2
+                        flex items-center justify-between gap-4" id="mod-nav">
+                
+        <a href="modulo-4.html"
+           class="flex items-center gap-3 px-5 py-3 bg-white border border-gray-200
+                  rounded-xl text-gray-600 hover:bg-gray-50 hover:border-gray-300
+                  font-medium transition-all group">
+            <svg class="w-4 h-4 flex-shrink-0 group-hover:-translate-x-1 transition-transform"
+                 fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M15 19l-7-7 7-7"/>
+            </svg>
+            <div class="sr-only sm:not-sr-only sm:block text-left">
+                <div class="text-xs text-gray-500">Anterior</div>
+                <div class="text-sm font-semibold">Herramientas Prácticas para Docentes</div>
+            </div>
+        </a>
+                <a href="modulos.html"
+                   class="text-sm text-gray-500 hover:text-mep-blue underline transition-colors
+                          hidden sm:block">
+                    Ver catálogo
+                </a>
+                
+        <a href="modulo-6.html"
+           class="flex items-center gap-3 px-5 py-3 bg-mep-blue hover:bg-blue-700
+                  rounded-xl text-white font-medium transition-all group
+                  shadow-lg shadow-blue-500/20">
+            <div class="sr-only sm:not-sr-only sm:block text-right">
+                <div class="text-xs text-blue-100">Siguiente</div>
+                <div class="text-sm font-semibold">Evaluación, Retroalimentación y REAC</div>
+            </div>
+            <svg class="w-4 h-4 flex-shrink-0 group-hover:translate-x-1 transition-transform"
+                 fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M9 5l7 7-7 7"/>
+            </svg>
+        </a>
+            </div>
+        </main>
+    </div>
+
+            <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 text-gray-300 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+                <div>
+                    <p class="text-white text-lg font-bold mb-3 flex items-center gap-2">
+                        <span class="text-mep-blue bg-white rounded flex items-center justify-center w-6 h-6 text-sm" aria-hidden="true">🎓</span>
+                        Caja de Herramientas
+                    </p>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Plataforma de autoformación docente en Inteligencia Artificial, diseñada para el contexto educativo costarricense y alineada con la guía MEP 2026.
+                    </p>
+                </div>
+                <div>
+                    <p class="text-white text-sm font-bold uppercase tracking-wider mb-3">Enlaces Rápidos</p>
+                    <ul class="space-y-2">
+                        <li><a href="ayuda.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Tutorial paso a paso</a></li>
+                        <li><a href="herramientas-ia.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Marco de decisión (herramientas y datos)</a></li>
+                        <li><a href="ia-educacion.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Marco conceptual: IA en Educación</a></li>
+                        <li><a href="prompts-efectivos.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Guía de Prompts (Método 4P)</a></li>
+                        <li><a href="comunidad.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Comunidad y soporte</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-white text-sm font-bold uppercase tracking-wider mb-3">Marco Legal y Transparencia</p>
+                    <ul class="space-y-2">
+                        <li><a href="marco-normativo.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Marco Normativo (Leyes 10554, 7600, 8968 y 8292)</a></li>
+                        <li><a href="marco-normativo.html#ley7600" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Declaración de Accesibilidad (Ley 7600)</a></li>
+                        <li><a href="politica-privacidad.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Política de Privacidad (Ley 8968)</a></li>
+                        <li><a href="terminos-uso.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Términos de Uso</a></li>
+                        <li><a href="configuracion.html#licencia" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Licencia CC BY 4.0, Créditos y Uso de IA</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-sm text-gray-300 text-center md:text-left space-y-1">
+                    <p>
+                        Diseño: <strong>MSI. Agustín Gómez Meléndez</strong> (CIOdD-UCR) · Proyecto <strong>ED-3698</strong> y <strong>Proyectos Puentes para la Educación (VAS-UCR)</strong> · Agradecimiento a docentes del <strong>CTP Fernando Volio</strong> y <strong>CTP Palmar Norte</strong>.
+                    </p>
+                    <p class="text-xs text-gray-300">
+                        Obra original bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer" class="underline hover:text-white font-semibold">Creative Commons CC BY 4.0</a> (uso, descarga y compartición citando autoría) · <a href="configuracion.html#declaracion-ia" class="underline hover:text-white">Declaración de Uso de IA (Claude y Antigravity)</a>.
+                    </p>
+                </div>
+                <div class="flex gap-6">
+                    <a href="https://www.facebook.com/CIOdD.UCR" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors p-1">
+                        <span class="sr-only">Facebook del CIOdD-UCR</span>
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                    </a>
+                    <a href="https://x.com/CIOdDUCR" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors p-1">
+                        <span class="sr-only">X (Twitter) del CIOdD-UCR</span>
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                sidebar.classList.add('translate-x-0');
+                overlay.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                sidebar.classList.remove('translate-x-0');
+                overlay.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        document.querySelectorAll('.toc-link').forEach(link => {
+                            link.classList.remove('active', 'bg-gray-100');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active', 'bg-gray-100');
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: '-100px 0px -60% 0px' });
+
+            document.querySelectorAll('section[id]').forEach((section) => {
+                observer.observe(section);
+            });
+        });
+    </script>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-[100] bg-black/90 hidden flex-col items-center justify-center backdrop-blur-sm transition-opacity duration-300 opacity-0">
+        <div class="absolute top-4 right-4 flex gap-4">
+            <a id="lightbox-download" href="#" download class="text-white hover:text-gray-300 p-2 bg-white/10 rounded-full transition-colors" title="Descargar">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+            </a>
+            <button type="button" onclick="closeLightbox()" aria-label="Cerrar" class="text-white hover:text-gray-300 p-2 bg-white/10 rounded-full transition-colors" title="Cerrar">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <div class="w-full h-full p-4 md:p-12 flex items-center justify-center overflow-auto" onclick="if(event.target === this) closeLightbox()">
+            <img id="lightbox-img" src="" alt="Infografía Ampliada" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl">
+        </div>
+    </div>
+
+    <script>
+        function openLightbox(imageSrc) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            const downloadBtn = document.getElementById('lightbox-download');
+            
+            img.src = imageSrc;
+            downloadBtn.href = imageSrc;
+            
+            lightbox.classList.remove('hidden');
+            setTimeout(() => {
+                lightbox.classList.remove('opacity-0');
+            }, 10);
+            
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.add('opacity-0');
+            
+            setTimeout(() => {
+                lightbox.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }, 300);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+
+    <!-- Botón Dinámico de Evaluación y Trazabilidad (UCR 2026) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modId = 5;
+            const quizKey = `caja_modulo_${modId}_quiz`;
+            const passed = (function(k){try{var d=JSON.parse(localStorage.getItem(k));return !!(d&&d.passed===true);}catch(e){return false;}})(quizKey);
+            const container = document.getElementById('action-btn-container');
+            if (container) {
+                if (passed) {
+                    container.innerHTML = `
+                        <div class="px-6 py-3 bg-green-100 border border-green-300 text-green-700 font-bold rounded-xl shadow-sm flex items-center gap-2 justify-center">
+                            <span>✅</span> Completado
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = `
+                        <a href="#quiz-section-5" class="px-6 py-3 bg-mep-blue hover:bg-blue-700 text-white font-bold rounded-xl shadow-md flex items-center gap-2 justify-center transition-all transform active:scale-95">
+                            <span>📝</span> Ir a Evaluación
+                        </a>
+                    `;
+                }
+            }
+        });
+    </script>
+    <script src="ruta-aprendizaje.js"></script>
+    <script src="herramientas-data.js"></script>
+    <script src="herramientas-tabla.js"></script>
+    <script src="menu-movil.js"></script>
+    <script src="accesibilidad.js"></script>
+</body>
+</html>

@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; frame-src https://view.genially.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Inicio | Caja de Herramientas de IA para Colegios (ED-3698)</title>
+    <link rel="stylesheet" href="assets/css/tailwind.css">
+    <link rel="stylesheet" href="assets/css/accesibilidad.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased flex flex-col min-h-screen">
+    <!-- Top Bar Institucional -->
+    <div class="fixed top-0 left-0 right-0 h-12 md:h-14 bg-white border-b border-gray-200 z-[60] flex items-center justify-between px-4 md:px-6 shadow-sm" role="region" aria-label="Identidad institucional UCR y CIOdD">
+        <div class="flex items-center gap-4 md:gap-6 h-full py-2">
+            <img src="Logos/UCR.png" alt="UCR" class="h-6 md:h-8 object-contain">
+            <img src="Logos/VASUCR.png" alt="VAS" class="h-6 md:h-8 object-contain">
+            <img src="Logos/PuenteVAS.png" alt="Puentes" class="h-6 md:h-8 object-contain hidden sm:block">
+            <img src="Logos/CIOdD.jpg" alt="CIOdD" class="h-6 md:h-8 object-contain">
+        </div>
+        <div class="flex items-center h-full py-2">
+            <img src="Logos/ED3698.png" alt="ED3698" class="h-6 md:h-8 object-contain">
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="fixed top-12 md:top-14 left-0 right-0 h-16 md:h-20 bg-white/80 backdrop-blur-md border-b border-gray-200 z-20 flex items-center justify-between px-4 md:px-6 shadow-sm">
+        <div class="flex items-center gap-4">
+            <!-- Botón menú hamburguesa -->
+            <button class="lg:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-mep-blue" onclick="toggleSidebar()" aria-label="Abrir o cerrar el menú">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+            <form action="modulos.html" method="get" role="search" class="hidden md:flex items-center relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <svg class="h-5 w-5 text-gray-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <input type="search" name="q" aria-label="Buscar módulos" placeholder="Buscar módulos..." class="pl-10 pr-12 py-2 border border-gray-200 rounded-lg w-64 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-mep-blue focus:border-transparent transition-all">
+                <button type="submit" aria-label="Ejecutar búsqueda de módulos" class="absolute inset-y-0 right-0 px-2.5 text-gray-600 hover:text-mep-blue rounded-r-lg focus:outline-none focus:ring-2 focus:ring-mep-blue">
+                    <span class="sr-only">Buscar</span>
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                </button>
+            </form>
+        </div>
+        <div class="flex items-center gap-3">
+            <a href="ayuda.html" class="flex items-center gap-2 px-3 py-2 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg transition-colors text-amber-900 font-semibold text-sm">
+                <span>🧭</span>
+                <span class="hidden sm:block">Tutorial Paso a Paso</span>
+            </a>
+            <a href="notificaciones.html" aria-label="Notificaciones" class="flex items-center gap-2 px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors text-gray-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                </svg>
+                <span class="text-sm font-medium hidden lg:block">Notificaciones</span>
+            </a>
+            <a href="preguntas-respuestas.html" aria-label="Preguntas y Respuestas" class="flex items-center gap-2 px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors text-gray-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="text-sm font-medium hidden lg:block">Preguntas y Respuestas</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Wrapper Principal -->
+    <div class="flex flex-1 pt-[112px] md:pt-[136px]">
+        
+        <!-- Overlay Sidebar Móvil -->
+        <div id="sidebarOverlay" class="fixed inset-0 bg-gray-900/50 backdrop-blur-sm z-30 hidden transition-opacity duration-300 lg:hidden" onclick="toggleSidebar()"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-gray-200 transform -translate-x-full transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0 flex flex-col shadow-2xl lg:shadow-none pt-[112px] md:pt-[136px] lg:pt-0">
+            <div class="flex items-center gap-3 px-6 py-5 border-b border-gray-100">
+                <div class="w-10 h-10 bg-gradient-to-br from-mep-blue to-blue-800 rounded-xl flex items-center justify-center text-white text-xl shadow-inner">🎓</div>
+                <div class="text-lg font-bold text-gray-900 tracking-tight">Caja Tools</div>
+            </div>
+
+                                    <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto" aria-label="Menú principal">
+                <a href="index.html" aria-current="page" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all bg-blue-50 text-mep-blue">
+                    <span class="text-xl group-hover:scale-110 transition-transform " aria-hidden="true">📊</span>
+                    <span>Inicio</span>
+                </a>
+                <a href="modulos.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">📚</span>
+                    <span>Ruta de aprendizaje</span>
+                </a>
+                <a href="herramientas-ia.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">🚦</span>
+                    <span>Marco de decisión</span>
+                </a>
+                <a href="caja-practica.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">🛠️</span>
+                    <span>Caja práctica</span>
+                </a>
+                <a href="biblioteca.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">📖</span>
+                    <span>Biblioteca</span>
+                </a>
+                <a href="comunidad.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">👥</span>
+                    <span>Comunidad y soporte</span>
+                </a>
+                <a href="ayuda.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">🧭</span>
+                    <span>Tutorial paso a paso</span>
+                </a>
+                <a href="configuracion.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">ℹ️</span>
+                    <span>Acerca del proyecto</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8 overflow-y-auto">
+            
+            <!-- ═════════════════════════════════════════════════════════════════════ -->
+            <!-- MEJORA 1 y 2: Hero Compacto + Video-Tarjeta / Guía Visual Interactiva -->
+            <!-- ═════════════════════════════════════════════════════════════════════ -->
+            <div class="bg-white rounded-3xl border border-gray-200 shadow-sm p-6 sm:p-8 lg:p-10 mb-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-mep-blue via-mep-green to-mep-orange"></div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    
+                    <!-- Columna Izquierda: Introducción Breve y Acciones Directas -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-mep-blue text-xs font-bold border border-blue-100">
+                            <span>🎓</span> Autoformación Docente • Guía MEP 2026 y REAC
+                        </div>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">
+                            Caja de Herramientas de IA para Colegios
+                        </h1>
+                        <p class="text-base text-gray-600 leading-relaxed">
+                            Aprende a tu propio ritmo con <strong>rutas cortas de 3 módulos</strong> adaptadas a tu interés pedagógico. Sin tecnicismos complicados, con ejemplos listos para el aula y protección de datos estudiantiles.
+                        </p>
+
+                        <!-- Botones de Acción Inmediata (Evita sobrecarga inicial) -->
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <a href="#esquema-rutas" class="px-5 py-3 bg-mep-blue hover:bg-blue-700 text-white font-bold rounded-xl text-sm shadow-md shadow-blue-500/20 transition-all flex items-center gap-2">
+                                <span>🗺️</span> Elegir mi Ruta (3 pasos)
+                            </a>
+                            <a href="#acceso-modulos-inicio" class="px-5 py-3 bg-green-50 hover:bg-green-100 text-mep-green border border-green-200 font-bold rounded-xl text-sm transition-all flex items-center gap-2">
+                                <span>📚</span> Ver los 10 Módulos
+                            </a>
+                            <a href="ayuda.html" class="px-4 py-3 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-semibold rounded-xl text-xs sm:text-sm transition-all flex items-center gap-1.5">
+                                <span>🧭</span> ¿Poca experiencia digital? Guía visual
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Video-Tarjeta Interactiva de Introducción (1 minuto) -->
+                    <div class="lg:col-span-6">
+                        <div class="bg-slate-900 rounded-2xl p-4 sm:p-5 text-white shadow-xl border border-slate-800 relative">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-blue-300">Recorrido Visual Interactivo • 4 Pasos</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" id="tour-play-btn" onclick="toggleTourAutoplay()" class="px-2.5 py-1 rounded-lg bg-mep-blue hover:bg-blue-600 text-[11px] font-bold flex items-center gap-1 transition-colors">
+                                        <span id="tour-play-icon">▶</span> <span id="tour-play-text">Reproducir</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Escenario Visual de las Diapositivas -->
+                            <div id="tour-slide-stage" class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl p-5 border border-slate-700/80 min-h-[210px] flex flex-col justify-between transition-all duration-300">
+                                <!-- Se inyecta dinámicamente -->
+                            </div>
+
+                            <!-- Controles inferiores tipo reproductor de video -->
+                            <div class="mt-3 flex items-center justify-between gap-2">
+                                <button type="button" onclick="changeTourSlide(-1)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition-colors">
+                                    ← Anterior
+                                </button>
+                                <div class="flex items-center gap-2" id="tour-dots">
+                                    <button type="button" onclick="goToTourSlide(0)" class="w-6 h-2 py-[11px] box-content bg-clip-content rounded-full bg-mep-blue transition-all" aria-label="Paso 1"></button>
+                                    <button type="button" onclick="goToTourSlide(1)" class="w-2.5 h-2 px-[7px] py-[11px] box-content bg-clip-content rounded-full bg-slate-600 transition-all" aria-label="Paso 2"></button>
+                                    <button type="button" onclick="goToTourSlide(2)" class="w-2.5 h-2 px-[7px] py-[11px] box-content bg-clip-content rounded-full bg-slate-600 transition-all" aria-label="Paso 3"></button>
+                                    <button type="button" onclick="goToTourSlide(3)" class="w-2.5 h-2 px-[7px] py-[11px] box-content bg-clip-content rounded-full bg-slate-600 transition-all" aria-label="Paso 4"></button>
+                                </div>
+                                <button type="button" onclick="changeTourSlide(1)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition-colors">
+                                    Siguiente →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Script de la Video-Tarjeta / Recorrido Visual Interactivo -->
+            <script>
+            (function() {
+                const slides = [
+                    {
+                        step: 'Paso 1 de 4',
+                        badge: '🎯 ¿Cómo funciona la plataforma?',
+                        icon: '🧭',
+                        title: '1. Elige tu interés y recibe una ruta de solo 3 módulos',
+                        desc: 'No necesitas leer todo el sitio de una vez. Selecciona si te interesa Planificación, Evaluación, Creación de Contenidos o Gestión, y la plataforma ordenará tus 3 módulos clave.',
+                        visual: `
+                            <div class="grid grid-cols-4 gap-2 mt-3 text-center">
+                                <div class="p-2 rounded-lg bg-blue-500/20 border border-blue-400/40 text-[11px] font-bold text-blue-100">🗓️ Planificar</div>
+                                <div class="p-2 rounded-lg bg-green-500/20 border border-green-400/40 text-[11px] font-bold text-green-200">🎯 Evaluar</div>
+                                <div class="p-2 rounded-lg bg-orange-500/20 border border-orange-400/40 text-[11px] font-bold text-orange-200">🎨 Contenidos</div>
+                                <div class="p-2 rounded-lg bg-purple-500/20 border border-purple-400/40 text-[11px] font-bold text-purple-200">💼 Gestión</div>
+                            </div>
+                        `
+                    },
+                    {
+                        step: 'Paso 2 de 4',
+                        badge: '📍 Sin perder la secuencia',
+                        icon: '🗺️',
+                        title: '2. Avanza guiado por números (Paso 1 → Paso 2 → Paso 3)',
+                        desc: 'En cada módulo verás arriba tu barra de seguimiento. Aunque explores otros apartados o adelantes temas, siempre sabrás en qué paso vas y cómo retomar tu ruta.',
+                        visual: `
+                            <div class="flex items-center justify-center gap-2 mt-3 bg-slate-950/60 p-2.5 rounded-lg border border-slate-700 text-xs">
+                                <span class="px-2.5 py-1 rounded bg-mep-green text-white font-bold">✓ Paso 1 (M1)</span>
+                                <span class="text-slate-400">→</span>
+                                <span class="px-2.5 py-1 rounded bg-mep-blue text-white font-bold ring-2 ring-blue-400">📍 Paso 2 (M3)</span>
+                                <span class="text-slate-400">→</span>
+                                <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-bold">Paso 3 (M5)</span>
+                            </div>
+                        `
+                    },
+                    {
+                        step: 'Paso 3 de 4',
+                        badge: '🌱 Lenguaje amigable',
+                        icon: '💡',
+                        title: '3. Ajusta el nivel a "Principiante" y usa infografías',
+                        desc: 'Cada módulo incluye un botón para leer en modo Principiante (sin jerga técnica), infografías ampliables, ejemplos listos para copiar y preguntas de reflexión.',
+                        visual: `
+                            <div class="flex items-center justify-between gap-3 mt-3 bg-slate-950/60 p-2.5 rounded-lg border border-slate-700 text-xs">
+                                <span class="text-slate-300">Nivel de lectura:</span>
+                                <div class="flex gap-1.5">
+                                    <span class="px-2.5 py-1 rounded bg-green-600 text-white font-bold">🌱 Principiante (Activo)</span>
+                                    <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-400">🚀 Avanzado</span>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        step: 'Paso 4 de 4',
+                        badge: '🤝 Acompañamiento permanente',
+                        icon: '👥',
+                        title: '4. Caja Práctica, Comunidad y Botón de Ayuda',
+                        desc: 'Si en algún momento te pierdes, haz clic en el botón azul con la brújula 🧭 (abajo a la derecha; en computadora dice "¿Necesitas guía? Paso a paso") o visita Comunidad y Soporte.',
+                        visual: `
+                            <div class="flex items-center justify-center gap-3 mt-3">
+                                <a href="ayuda.html" class="px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-bold hover:bg-amber-500/30">🧭 Abrir Tutorial Completo</a>
+                                <a href="https://www.youtube.com/playlist?list=PLnY61_1lJZUX9eoqs61wcVH61u2ufo5dA" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-red-500/20 border border-red-400/40 text-red-200 text-xs font-bold hover:bg-red-500/30">▶ Videos en YouTube</a>
+                            </div>
+                        `
+                    }
+                ];
+
+                let currentIdx = 0;
+                let timer = null;
+
+                function renderSlide() {
+                    const s = slides[currentIdx];
+                    const stage = document.getElementById('tour-slide-stage');
+                    if (!stage) return;
+                    stage.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+                                <span class="px-2 py-0.5 rounded bg-slate-700/80 text-blue-300 font-semibold">${s.badge}</span>
+                                <span class="font-bold">${s.step}</span>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-white mb-1.5 flex items-center gap-2">
+                                <span>${s.icon}</span> <span>${s.title}</span>
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${s.desc}</p>
+                        </div>
+                        ${s.visual}
+                    `;
+
+                    const dots = document.querySelectorAll('#tour-dots button');
+                    dots.forEach((d, i) => {
+                        d.className = i === currentIdx
+                            ? 'w-6 h-2 py-[11px] box-content bg-clip-content rounded-full bg-mep-blue transition-all'
+                            : 'w-2.5 h-2 px-[7px] py-[11px] box-content bg-clip-content rounded-full bg-slate-600 hover:bg-slate-500 transition-all';
+                    });
+                }
+
+                window.changeTourSlide = function(delta) {
+                    currentIdx = (currentIdx + delta + slides.length) % slides.length;
+                    renderSlide();
+                };
+
+                window.goToTourSlide = function(idx) {
+                    currentIdx = idx;
+                    renderSlide();
+                };
+
+                window.toggleTourAutoplay = function() {
+                    const icon = document.getElementById('tour-play-icon');
+                    const text = document.getElementById('tour-play-text');
+                    if (timer) {
+                        clearInterval(timer);
+                        timer = null;
+                        icon.textContent = '▶';
+                        text.textContent = 'Reproducir';
+                    } else {
+                        icon.textContent = '⏸';
+                        text.textContent = 'Pausar';
+                        timer = setInterval(() => {
+                            window.changeTourSlide(1);
+                        }, 4500);
+                    }
+                };
+
+                document.addEventListener('DOMContentLoaded', renderSlide);
+            })();
+            </script>
+
+            <!-- ═════════════════════════════════════════════════════════════════════════════ -->
+            <!-- MEJORA 3 y 4: Esquema Sencillo "Cómo cambian los módulos según tu interés" -->
+            <!-- ═════════════════════════════════════════════════════════════════════════════ -->
+            <div id="esquema-rutas" class="bg-white rounded-2xl border-2 border-blue-100 shadow-sm p-6 lg:p-8 mb-8 scroll-mt-[128px] md:scroll-mt-[152px]">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 text-mep-blue text-xs font-extrabold uppercase tracking-wider mb-2">
+                            <span>🗺️</span> Esquema de Recorrido Personalizado
+                        </div>
+                        <h2 class="text-2xl font-extrabold text-gray-900">¿Cómo se relacionan la Ruta de Aprendizaje y los Módulos?</h2>
+                        <p class="text-sm text-gray-600 mt-1">
+                            La plataforma cuenta con 10 módulos, pero <strong>no tienes que cursarlos todos en orden lineal</strong>. Dependiendo de tu interés principal, tu ruta selecciona <strong>3 módulos específicos paso a paso</strong>:
+                        </p>
+                    </div>
+                    <button type="button" onclick="document.getElementById('onboarding-quiz-box').classList.toggle('hidden')" class="px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-xl text-xs font-bold transition-colors shrink-0 flex items-center gap-2 self-start md:self-auto">
+                        <span>🧭</span> ¿No sabes cuál elegir? Hacer test de 3 preguntas
+                    </button>
+                </div>
+
+                <!-- Botones selectores de las 4 rutas por interés -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6" id="interest-selector-cards">
+                    <button type="button" onclick="selectVisualRoute('planificacion')" data-route-btn="planificacion" class="route-tab-btn text-left p-4 rounded-xl border-2 transition-all">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-2xl">🗓️</span>
+                            <span class="text-[11px] font-black uppercase px-2 py-0.5 rounded-full bg-blue-100 text-mep-blue">Ruta 1</span>
+                        </div>
+                        <div class="font-extrabold text-gray-900 text-sm">Planificación Curricular</div>
+                        <div class="text-xs text-gray-500 mt-0.5">Módulo 1 → Módulo 3 → Módulo 5</div>
+                    </button>
+
+                    <button type="button" onclick="selectVisualRoute('evaluacion')" data-route-btn="evaluacion" class="route-tab-btn text-left p-4 rounded-xl border-2 transition-all">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-2xl">🎯</span>
+                            <span class="text-[11px] font-black uppercase px-2 py-0.5 rounded-full bg-green-100 text-mep-green">Ruta 2</span>
+                        </div>
+                        <div class="font-extrabold text-gray-900 text-sm">Evaluación Formativa</div>
+                        <div class="text-xs text-gray-500 mt-0.5">Módulo 1 → Módulo 4 → Módulo 6</div>
+                    </button>
+
+                    <button type="button" onclick="selectVisualRoute('contenido')" data-route-btn="contenido" class="route-tab-btn text-left p-4 rounded-xl border-2 transition-all">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-2xl">🎨</span>
+                            <span class="text-[11px] font-black uppercase px-2 py-0.5 rounded-full bg-orange-100 text-mep-orange">Ruta 3</span>
+                        </div>
+                        <div class="font-extrabold text-gray-900 text-sm">Contenidos e Inclusión DUA</div>
+                        <div class="text-xs text-gray-500 mt-0.5">Módulo 1 → Módulo 7 → Módulo 8</div>
+                    </button>
+
+                    <button type="button" onclick="selectVisualRoute('gestion')" data-route-btn="gestion" class="route-tab-btn text-left p-4 rounded-xl border-2 transition-all">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-2xl">💼</span>
+                            <span class="text-[11px] font-black uppercase px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">Ruta 4</span>
+                        </div>
+                        <div class="font-extrabold text-gray-900 text-sm">Gestión y Consulta Rápida</div>
+                        <div class="text-xs text-gray-500 mt-0.5">Módulo 2 → Módulo 9 → Módulo 10</div>
+                    </button>
+                </div>
+
+                <!-- Esquema Visual de los 3 Pasos de la Ruta Seleccionada -->
+                <div id="visual-route-diagram" class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                    <!-- Se renderiza dinámicamente con JS -->
+                </div>
+
+                <!-- Cuestionario guiado de 3 preguntas (Desplegable para quien prefiera ayuda) -->
+                <div id="onboarding-quiz-box" class="hidden mt-6 pt-6 border-t border-gray-200">
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <h3 class="text-base font-bold text-gray-900">🧭 Asistente rápido: Responde 3 preguntas para configurar tu perfil</h3>
+                        <button type="button" onclick="document.getElementById('onboarding-quiz-box').classList.add('hidden')" class="shrink-0 px-2 py-1.5 text-xs text-gray-600 hover:text-gray-900 rounded focus:outline-none focus:ring-2 focus:ring-mep-blue">Cerrar ✕</button>
+                    </div>
+                    <!-- Step 1: Experiencia -->
+                    <div id="onb-step-1" class="onb-step">
+                        <p class="text-sm font-bold text-gray-800 mb-3">1. ¿Cuánta experiencia tienes con herramientas de IA?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button onclick="onbSelect(1,'ninguna')" class="onb-opt p-4 border-2 border-gray-200 rounded-xl text-left hover:border-mep-blue hover:bg-blue-50 transition-all">
+                                <div class="font-bold text-gray-900 text-sm">🌱 Ninguna</div>
+                                <div class="text-xs text-gray-500">Nunca he usado un asistente de IA (Copilot, ChatGPT, Gemini…)</div>
+                            </button>
+                            <button onclick="onbSelect(1,'basica')" class="onb-opt p-4 border-2 border-gray-200 rounded-xl text-left hover:border-mep-blue hover:bg-blue-50 transition-all">
+                                <div class="font-bold text-gray-900 text-sm">📱 Básica</div>
+                                <div class="text-xs text-gray-500">He probado alguna herramienta por curiosidad</div>
+                            </button>
+                            <button onclick="onbSelect(1,'intermedia')" class="onb-opt p-4 border-2 border-gray-200 rounded-xl text-left hover:border-mep-blue hover:bg-blue-50 transition-all">
+                                <div class="font-bold text-gray-900 text-sm">💡 Intermedia</div>
+                                <div class="text-xs text-gray-500">Uso IA regularmente en mi trabajo</div>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Step 2: Interés -->
+                    <div id="onb-step-2" class="onb-step hidden">
+                        <p class="text-sm font-bold text-gray-800 mb-3">2. ¿Qué le interesa más aprender hoy?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <button onclick="onbSelect(2,'planificacion')" class="onb-opt p-4 border-2 border-gray-200 rounded-xl text-left hover:border-mep-green hover:bg-green-50 transition-all">
+                                <div class="font-bold text-gray-900 text-sm">🗓️ Planificación Curricular</div>
+                                <div class="text-xs text-gray-500">Diseño de lecciones y DUA</div>
+                            </button>
+                            <button onclick="onbSelect(2,'evaluacion')" class="onb-opt p-4 border-2 border-gray-200 rounded-xl text-left hover:border-mep-green hover:bg-green-50 transition-all">
+                                <div class="font-bold text-gray-900 text-sm">🎯 Evaluación Formativa</div>
+                                <div class="text-xs text-gray-500">Rúbricas MEP e instrumentos</div>
+                            </button>
+                            <button onclick="onbSelect(2,'contenido')" class="onb-opt p-4 border-2 border-gray-200 rounded-xl text-left hover:border-mep-green hover:bg-green-50 transition-all">
+                                <div class="font-bold text-gray-900 text-sm">🎨 Creación de Contenidos</div>
+                                <div class="text-xs text-gray-500">Guías, lecturas y apoyos</div>
+                            </button>
+                            <button onclick="onbSelect(2,'gestion')" class="onb-opt p-4 border-2 border-gray-200 rounded-xl text-left hover:border-mep-green hover:bg-green-50 transition-all">
+                                <div class="font-bold text-gray-900 text-sm">💼 Gestión y Consulta Rápida</div>
+                                <div class="text-xs text-gray-500">Ética, adultos y micro-prompts</div>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Step 3: Modalidad educativa (colegios MEP) -->
+                    <div id="onb-step-3" class="onb-step hidden">
+                        <p class="text-sm font-bold text-gray-800 mb-3">3. ¿En qué modalidad de secundaria trabaja?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button onclick="onbSelect(3,'secundaria')" class="onb-opt p-4 border-2 border-gray-200 rounded-xl text-center hover:border-mep-orange hover:bg-orange-50 transition-all font-bold text-sm">📐 Secundaria Académica</button>
+                            <button onclick="onbSelect(3,'tecnica')" class="onb-opt p-4 border-2 border-gray-200 rounded-xl text-center hover:border-mep-orange hover:bg-orange-50 transition-all font-bold text-sm">🔧 CTP (Educación Técnica)</button>
+                            <button onclick="onbSelect(3,'adultos')" class="onb-opt p-4 border-2 border-gray-200 rounded-xl text-center hover:border-mep-orange hover:bg-orange-50 transition-all font-bold text-sm">🎓 IPEC / CINDEA</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═════════════════════════════════════════════════════════════════════════════ -->
+            <!-- MEJORA 1 y 4: Presentar los Módulos desde el Inicio con Indicadores de Ruta -->
+            <!-- ═════════════════════════════════════════════════════════════════════════════ -->
+            <div id="acceso-modulos-inicio" class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 lg:p-8 mb-8 scroll-mt-[128px] md:scroll-mt-[152px]">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 flex items-center gap-2">
+                            <span>📚</span> Módulos de Autoformación (Acceso Directo)
+                        </h2>
+                        <p class="text-sm text-gray-600">
+                            Los módulos marcados con <span class="px-2 py-0.5 bg-mep-blue text-white text-xs font-bold rounded-full">📍 Paso 1, 2, 3</span> corresponden a su ruta de interés seleccionada. También puede explorar cualquier otro módulo libremente.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <div class="text-right">
+                            <div class="text-xs text-gray-500 font-medium">Progreso total</div>
+                            <div class="text-sm font-extrabold text-mep-blue" id="prog-text">0 / 10 completados</div>
+                        </div>
+                        <a href="modulos.html" class="px-4 py-2 bg-blue-50 hover:bg-blue-100 text-mep-blue font-bold rounded-xl text-xs transition-colors">
+                            Ver Red Interactiva →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Barra de progreso compacta -->
+                <div class="w-full bg-gray-100 rounded-full h-2 mb-6">
+                    <div id="prog-bar" class="bg-gradient-to-r from-mep-blue to-mep-green h-2 rounded-full transition-all duration-700" style="width:0%"></div>
+                </div>
+
+                <!-- Grid de los 10 Módulos en el Inicio -->
+                <div id="home-modules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <!-- Se renderiza dinámicamente para reflejar pasos de la ruta activa y estado -->
+                </div>
+            </div>
+
+            <!-- ═════════════════════════════════════════════════════════════════════════════ -->
+            <!-- Accesos Rápidos de Apoyo y Principio Pedagógico (Compacto sin sobrecarga)   -->
+            <!-- ═════════════════════════════════════════════════════════════════════════════ -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Columna 1 y 2: Manifiesto Compacto Desplegable -->
+                <div class="lg:col-span-2 bg-gradient-to-br from-blue-50/50 via-white to-orange-50/30 rounded-2xl border border-gray-200 shadow-sm p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-100 text-mep-blue text-[11px] font-bold uppercase">
+                                🛡️ Principio de Mediación Humana
+                            </span>
+                            <h2 class="text-xl font-extrabold text-gray-900 mt-1">Lo que siempre comienza en usted (100% Humano)</h2>
+                        </div>
+                        <a href="rol-docente-ia.html" class="text-xs font-bold text-mep-blue hover:underline shrink-0">
+                            Leer reflexión completa →
+                        </a>
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-600 mb-4">
+                        La IA apoya en borradores y tareas operativas, pero estas 4 decisiones pedagógicas son <strong>insustituiblemente humanas</strong>:
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-3.5 bg-white rounded-xl border border-gray-100 flex items-start gap-3">
+                            <span class="text-xl" aria-hidden="true">🎯</span>
+                            <div>
+                                <h3 class="font-bold text-gray-900 text-xs sm:text-sm">1. Definir objetivos pedagógicos</h3>
+                                <p class="text-xs text-gray-600">Determinar el qué, para qué y por qué enseñar según su grupo.</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 bg-white rounded-xl border border-gray-100 flex items-start gap-3">
+                            <span class="text-xl" aria-hidden="true">👥</span>
+                            <div>
+                                <h3 class="font-bold text-gray-900 text-xs sm:text-sm">2. Conocer al estudiante</h3>
+                                <p class="text-xs text-gray-600">Comprender su contexto socioemocional, familiar y comunitario.</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 bg-white rounded-xl border border-gray-100 flex items-start gap-3">
+                            <span class="text-xl" aria-hidden="true">📝</span>
+                            <div>
+                                <h3 class="font-bold text-gray-900 text-xs sm:text-sm">3. Diseñar y validar la evaluación</h3>
+                                <p class="text-xs text-gray-600">Ejercer juicio profesional crítico bajo el reglamento REAC 2026.</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 bg-white rounded-xl border border-gray-100 flex items-start gap-3">
+                            <span class="text-xl" aria-hidden="true">💬</span>
+                            <div>
+                                <h3 class="font-bold text-gray-900 text-xs sm:text-sm">4. Retroalimentación con calidez</h3>
+                                <p class="text-xs text-gray-600">Acompañar cara a cara con empatía y tacto pedagógico.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna 3: Comunidad, Soporte y Caja Práctica -->
+                <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-gray-900 mb-2 flex items-center gap-2">
+                            <span aria-hidden="true">🤝</span> Recursos y Acompañamiento
+                        </h2>
+                        <p class="text-xs text-gray-600 mb-4">
+                            Acceda directamente a nuestras herramientas listas para usar, guías conceptuales o apoyo en la comunidad:
+                        </p>
+                        <div class="space-y-2.5">
+                            <a href="herramientas-ia.html" class="flex items-center justify-between p-3 rounded-xl bg-gray-50 hover:bg-amber-50 border border-gray-200 hover:border-amber-200 transition-all group">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="text-lg" aria-hidden="true">🚦</span>
+                                    <div>
+                                        <div class="text-xs font-bold text-gray-900 group-hover:text-mep-blue">Marco de decisión: herramientas y datos</div>
+                                        <div class="text-[11px] text-gray-600">Semáforo, 8 preguntas y qué hacer si algo sale mal</div>
+                                    </div>
+                                </div>
+                                <span class="text-gray-500 group-hover:text-mep-blue text-xs font-bold" aria-hidden="true">→</span>
+                            </a>
+                            <a href="ia-educacion.html" class="flex items-center justify-between p-3 rounded-xl bg-gray-50 hover:bg-indigo-50 border border-gray-200 hover:border-indigo-200 transition-all group">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="text-lg" aria-hidden="true">🧠</span>
+                                    <div>
+                                        <div class="text-xs font-bold text-gray-900 group-hover:text-mep-blue">Marco Conceptual: IA en Educación</div>
+                                        <div class="text-[11px] text-gray-600">Qué sí hace, qué no hace y datos PISA 2025</div>
+                                    </div>
+                                </div>
+                                <span class="text-gray-500 group-hover:text-mep-blue text-xs font-bold" aria-hidden="true">→</span>
+                            </a>
+                            <a href="prompts-efectivos.html" class="flex items-center justify-between p-3 rounded-xl bg-gray-50 hover:bg-orange-50 border border-gray-200 hover:border-orange-200 transition-all group">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="text-lg" aria-hidden="true">💬</span>
+                                    <div>
+                                        <div class="text-xs font-bold text-gray-900 group-hover:text-mep-orange">Guía de Prompts (Método 4P)</div>
+                                        <div class="text-[11px] text-gray-600">Fórmula estructurada y verificación de citas</div>
+                                    </div>
+                                </div>
+                                <span class="text-gray-500 group-hover:text-mep-orange text-xs font-bold" aria-hidden="true">→</span>
+                            </a>
+                            <a href="caja-practica.html" class="flex items-center justify-between p-3 rounded-xl bg-gray-50 hover:bg-blue-50 border border-gray-200 hover:border-blue-200 transition-all group">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="text-lg" aria-hidden="true">🛠️</span>
+                                    <div>
+                                        <div class="text-xs font-bold text-gray-900 group-hover:text-mep-blue">Caja Práctica y Bitácora IA</div>
+                                        <div class="text-[11px] text-gray-600">Plantillas 4P, rúbricas y registro de trazabilidad</div>
+                                    </div>
+                                </div>
+                                <span class="text-gray-500 group-hover:text-mep-blue text-xs font-bold" aria-hidden="true">→</span>
+                            </a>
+                            <a href="comunidad.html" class="flex items-center justify-between p-3 rounded-xl bg-gray-50 hover:bg-green-50 border border-gray-200 hover:border-green-200 transition-all group">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="text-lg" aria-hidden="true">👥</span>
+                                    <div>
+                                        <div class="text-xs font-bold text-gray-900 group-hover:text-mep-green">Comunidad y Soporte Docente</div>
+                                        <div class="text-[11px] text-gray-600">Normas del grupo y canales de consulta</div>
+                                    </div>
+                                </div>
+                                <span class="text-gray-500 group-hover:text-mep-green text-xs font-bold" aria-hidden="true">→</span>
+                            </a>
+                            <a href="ayuda.html" class="flex items-center justify-between p-3 rounded-xl bg-amber-50/70 hover:bg-amber-100 border border-amber-200 transition-all group">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="text-lg" aria-hidden="true">🧭</span>
+                                    <div>
+                                        <div class="text-xs font-bold text-amber-950">Tutoriales Paso a Paso</div>
+                                        <div class="text-[11px] text-amber-800">Guía visual para navegar el curso</div>
+                                    </div>
+                                </div>
+                                <span class="text-amber-800 text-xs font-bold" aria-hidden="true">→</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-[11px] text-gray-600">
+                        <span>Versión 1.3.0 · Cohorte 2027 (UCR-CIOdD)</span>
+                        <a href="dashboard.html" class="font-bold text-mep-blue hover:underline">Ver Panel de Progreso →</a>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+            <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 text-gray-300 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+                <div>
+                    <p class="text-white text-lg font-bold mb-3 flex items-center gap-2">
+                        <span class="text-mep-blue bg-white rounded flex items-center justify-center w-6 h-6 text-sm" aria-hidden="true">🎓</span>
+                        Caja de Herramientas
+                    </p>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Plataforma de autoformación docente en Inteligencia Artificial, diseñada para el contexto educativo costarricense y alineada con la guía MEP 2026.
+                    </p>
+                </div>
+                <div>
+                    <p class="text-white text-sm font-bold uppercase tracking-wider mb-3">Enlaces Rápidos</p>
+                    <ul class="space-y-2">
+                        <li><a href="ayuda.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Tutorial paso a paso</a></li>
+                        <li><a href="herramientas-ia.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Marco de decisión (herramientas y datos)</a></li>
+                        <li><a href="ia-educacion.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Marco conceptual: IA en Educación</a></li>
+                        <li><a href="prompts-efectivos.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Guía de Prompts (Método 4P)</a></li>
+                        <li><a href="comunidad.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Comunidad y soporte</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-white text-sm font-bold uppercase tracking-wider mb-3">Marco Legal y Transparencia</p>
+                    <ul class="space-y-2">
+                        <li><a href="marco-normativo.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Marco Normativo (Leyes 10554, 7600, 8968 y 8292)</a></li>
+                        <li><a href="marco-normativo.html#ley7600" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Declaración de Accesibilidad (Ley 7600)</a></li>
+                        <li><a href="politica-privacidad.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Política de Privacidad (Ley 8968)</a></li>
+                        <li><a href="terminos-uso.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Términos de Uso</a></li>
+                        <li><a href="configuracion.html#licencia" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Licencia CC BY 4.0, Créditos y Uso de IA</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-sm text-gray-300 text-center md:text-left space-y-1">
+                    <p>
+                        Diseño: <strong>MSI. Agustín Gómez Meléndez</strong> (CIOdD-UCR) · Proyecto <strong>ED-3698</strong> y <strong>Proyectos Puentes para la Educación (VAS-UCR)</strong> · Agradecimiento a docentes del <strong>CTP Fernando Volio</strong> y <strong>CTP Palmar Norte</strong>.
+                    </p>
+                    <p class="text-xs text-gray-300">
+                        Obra original bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer" class="underline hover:text-white font-semibold">Creative Commons CC BY 4.0</a> (uso, descarga y compartición citando autoría) · <a href="configuracion.html#declaracion-ia" class="underline hover:text-white">Declaración de Uso de IA (Claude y Antigravity)</a>.
+                    </p>
+                </div>
+                <div class="flex gap-6">
+                    <a href="https://www.facebook.com/CIOdD.UCR" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors p-1">
+                        <span class="sr-only">Facebook del CIOdD-UCR</span>
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                    </a>
+                    <a href="https://x.com/CIOdDUCR" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors p-1">
+                        <span class="sr-only">X (Twitter) del CIOdD-UCR</span>
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts de Datos y Ruta Pedagógica -->
+    <script src="modules-data.js"></script>
+    <script src="ruta-aprendizaje.js"></script>
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                sidebar.classList.add('translate-x-0');
+                overlay.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                sidebar.classList.remove('translate-x-0');
+                overlay.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+
+        // Controlador del Esquema de Rutas y Cuadrícula de Módulos en el Inicio
+        (function() {
+            const onbState = { answers: {} };
+
+            function getActiveInterest() {
+                try {
+                    const p = JSON.parse(localStorage.getItem('caja_docente_perfil'));
+                    if (p && p.interest && window.CAJA_ROUTES[p.interest]) return p.interest;
+                } catch (e) {}
+                return 'planificacion';
+            }
+
+            function isCompleted(modId) {
+                try {
+                    const d = localStorage.getItem('caja_modulo_' + modId + '_quiz');
+                    return d && JSON.parse(d).passed === true;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            window.selectVisualRoute = function(interestKey) {
+                if (!window.CAJA_ROUTES || !window.CAJA_ROUTES[interestKey]) return;
+                window.setActiveInterestRoute(interestKey);
+                renderRouteDiagramAndModules();
+            };
+
+            window.onbSelect = function(step, value) {
+                onbState.answers[step] = value;
+                const stepEl = document.getElementById('onb-step-' + step);
+                stepEl.classList.add('hidden');
+                if (step < 3) {
+                    document.getElementById('onb-step-' + (step + 1)).classList.remove('hidden');
+                } else {
+                    const exp = onbState.answers[1] || 'basica';
+                    const interest = onbState.answers[2] || 'planificacion';
+                    const level = onbState.answers[3] || 'secundaria';
+                    const computedLevel = (exp === 'ninguna' || exp === 'basica') ? 'beginner' : 'advanced';
+                    localStorage.setItem('caja_docente_perfil', JSON.stringify({
+                        experience: exp,
+                        interest: interest,
+                        level: level,
+                        computedLevel: computedLevel
+                    }));
+                    // Reset steps for next time and close quiz box
+                    document.getElementById('onb-step-1').classList.remove('hidden');
+                    document.getElementById('onboarding-quiz-box').classList.add('hidden');
+                    renderRouteDiagramAndModules();
+                }
+            };
+
+            function renderRouteDiagramAndModules() {
+                const interest = getActiveInterest();
+                const route = window.CAJA_ROUTES[interest];
+                if (!route) return;
+
+                // 1. Resaltar botón de ruta activo
+                document.querySelectorAll('[data-route-btn]').forEach(btn => {
+                    const key = btn.getAttribute('data-route-btn');
+                    if (key === interest) {
+                        btn.className = 'route-tab-btn text-left p-4 rounded-xl border-2 border-mep-blue bg-blue-50/60 shadow-sm ring-2 ring-mep-blue/15 transition-all';
+                    } else {
+                        btn.className = 'route-tab-btn text-left p-4 rounded-xl border-2 border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50 transition-all';
+                    }
+                });
+
+                // 2. Renderizar el diagrama de 3 pasos
+                const diagramEl = document.getElementById('visual-route-diagram');
+                if (diagramEl) {
+                    const stepsCards = route.steps.map((s, idx) => {
+                        const done = isCompleted(s.mod);
+                        const modInfo = (window.MODULES_DATA && window.MODULES_DATA[s.mod]) ? window.MODULES_DATA[s.mod] : { desc: '', duration: s.time };
+                        const arrowHtml = idx < route.steps.length - 1
+                            ? `<div class="hidden md:flex items-center justify-center text-mep-blue font-black text-2xl px-1">→</div>`
+                            : '';
+                        return `
+                            <div class="flex-1 bg-white rounded-xl p-4 border-2 ${done ? 'border-mep-green' : idx === 0 ? 'border-mep-blue' : 'border-gray-200'} shadow-sm flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-2">
+                                        <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${
+                                            done ? 'bg-green-100 text-mep-green' : 'bg-mep-blue text-white'
+                                        }">
+                                            ${done ? '✓ Completado' : 'Paso ' + s.step + ' de 3'}
+                                        </span>
+                                        <span class="text-xs font-semibold text-gray-500">⏱️ ${modInfo.duration}</span>
+                                    </div>
+                                    <h4 class="font-extrabold text-gray-900 text-sm mb-1">${s.title}</h4>
+                                    <p class="text-xs text-gray-600 leading-relaxed mb-3">${modInfo.desc}</p>
+                                </div>
+                                <a href="modulo-${s.mod}.html" class="w-full py-2 px-3 rounded-lg text-xs font-bold text-center transition-colors ${
+                                    done
+                                        ? 'bg-green-50 hover:bg-green-100 text-mep-green border border-green-200'
+                                        : 'bg-mep-blue hover:bg-blue-700 text-white shadow-sm'
+                                }">
+                                    ${done ? 'Repasar Paso ' + s.step : 'Iniciar Paso ' + s.step + ' →'}
+                                </a>
+                            </div>
+                            ${arrowHtml}
+                        `;
+                    }).join('');
+
+                    diagramEl.innerHTML = `
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl">${route.icon}</span>
+                                <div>
+                                    <span class="text-xs font-bold uppercase text-mep-blue">Ruta Activa Seleccionada:</span>
+                                    <h3 class="text-base font-extrabold text-gray-900 inline ml-1">${route.label}</h3>
+                                </div>
+                            </div>
+                            <span class="text-xs text-gray-500">${route.desc}</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row items-stretch gap-3">
+                            ${stepsCards}
+                        </div>
+                    `;
+                }
+
+                // 3. Renderizar los 10 módulos en el inicio marcando cuáles son Paso 1, 2 y 3
+                const gridEl = document.getElementById('home-modules-grid');
+                if (gridEl && window.MODULES_DATA) {
+                    const icons = {1:'📚', 2:'🔒', 3:'💬', 4:'🛠️', 5:'🗓️', 6:'📊', 7:'♿', 8:'⚙️', 9:'🌙', 10:'⚡'};
+                    let completadosCount = 0;
+                    gridEl.innerHTML = '';
+
+                    for (let id = 1; id <= 10; id++) {
+                        const m = window.MODULES_DATA[id];
+                        if (!m) continue;
+                        const done = isCompleted(id);
+                        if (done) completadosCount++;
+
+                        const routeStep = route.steps.find(s => s.mod === id);
+                        const card = document.createElement('a');
+                        card.href = m.url;
+                        card.className = `p-4 rounded-xl border-2 transition-all hover:-translate-y-0.5 hover:shadow-md flex flex-col justify-between ${
+                            routeStep
+                                ? 'border-mep-blue bg-blue-50/30 ring-1 ring-mep-blue/20'
+                                : done
+                                ? 'border-green-200 bg-green-50/20'
+                                : 'border-gray-200 bg-white'
+                        }`;
+
+                        let badgeHtml = '';
+                        if (routeStep) {
+                            badgeHtml = `<span class="px-2 py-0.5 rounded-full bg-mep-blue text-white text-[11px] font-black uppercase">📍 Paso ${routeStep.step}</span>`;
+                        } else if (done) {
+                            badgeHtml = `<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-[11px] font-bold">✓ Hecho</span>`;
+                        } else {
+                            badgeHtml = `<span class="px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 text-[11px] font-semibold">${m.level}</span>`;
+                        }
+
+                        card.innerHTML = `
+                            <div>
+                                <div class="flex items-center justify-between gap-1 mb-2">
+                                    <span class="text-xl">${icons[id] || '📘'}</span>
+                                    ${badgeHtml}
+                                </div>
+                                <h3 class="font-extrabold text-gray-900 text-xs sm:text-sm mb-1 leading-snug">${m.title}</h3>
+                                <p class="text-[11px] text-gray-500 line-clamp-2 mb-3">${m.desc}</p>
+                            </div>
+                            <div class="pt-2 border-t border-gray-100 flex items-center justify-between text-[11px] font-semibold ${routeStep ? 'text-mep-blue' : 'text-gray-500'}">
+                                <span>⏱️ ${m.duration}</span>
+                                <span>${done ? 'Repasar →' : 'Entrar →'}</span>
+                            </div>
+                        `;
+                        gridEl.appendChild(card);
+                    }
+
+                    const pct = Math.round((completadosCount / 10) * 100);
+                    const bar = document.getElementById('prog-bar');
+                    const txt = document.getElementById('prog-text');
+                    if (bar) bar.style.width = pct + '%';
+                    if (txt) txt.textContent = completadosCount + ' / 10 completados';
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', renderRouteDiagramAndModules);
+            window.addEventListener('cajaRouteChanged', renderRouteDiagramAndModules);
+        })();
+    </script>
+    <script src="menu-movil.js"></script>
+    <script src="accesibilidad.js"></script>
+</body>
+</html>

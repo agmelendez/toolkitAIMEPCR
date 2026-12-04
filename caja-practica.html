@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; frame-src https://view.genially.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Caja Práctica - Caja de Herramientas</title>
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="assets/css/tailwind.css">
+    <link rel="stylesheet" href="assets/css/accesibilidad.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased flex flex-col min-h-screen">
+    <!-- Top Bar Institucional -->
+    <div class="fixed top-0 left-0 right-0 h-12 md:h-14 bg-white border-b border-gray-200 z-[60] flex items-center justify-between px-4 md:px-6 shadow-sm" role="region" aria-label="Identidad institucional UCR y CIOdD">
+        <div class="flex items-center gap-4 md:gap-6 h-full py-2">
+            <img src="Logos/UCR.png" alt="UCR" class="h-6 md:h-8 object-contain">
+            <img src="Logos/VASUCR.png" alt="VAS" class="h-6 md:h-8 object-contain">
+            <img src="Logos/PuenteVAS.png" alt="Puentes" class="h-6 md:h-8 object-contain hidden sm:block">
+            <img src="Logos/CIOdD.jpg" alt="CIOdD" class="h-6 md:h-8 object-contain">
+        </div>
+        <div class="flex items-center h-full py-2">
+            <img src="Logos/ED3698.png" alt="ED3698" class="h-6 md:h-8 object-contain">
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="fixed top-12 md:top-14 left-0 right-0 h-16 md:h-20 bg-white/80 backdrop-blur-md border-b border-gray-200 z-20 flex items-center justify-between px-4 md:px-6 shadow-sm">
+        <div class="flex items-center gap-4">
+            <button class="lg:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-mep-blue" onclick="toggleSidebar()" aria-label="Abrir o cerrar el menú">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+            <form action="modulos.html" method="get" role="search" class="hidden md:flex items-center relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <svg class="h-5 w-5 text-gray-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <input type="search" name="q" aria-label="Buscar módulos" placeholder="Buscar módulos..." class="pl-10 pr-12 py-2 border border-gray-200 rounded-lg w-64 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-mep-blue focus:border-transparent transition-all">
+                <button type="submit" aria-label="Ejecutar búsqueda de módulos" class="absolute inset-y-0 right-0 px-2.5 text-gray-600 hover:text-mep-blue rounded-r-lg focus:outline-none focus:ring-2 focus:ring-mep-blue">
+                    <span class="sr-only">Buscar</span>
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                </button>
+            </form>
+            <h1 class="text-xl font-bold text-gray-800 tracking-tight">Caja Práctica</h1>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="notificaciones.html" class="flex items-center gap-2 px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors text-gray-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                </svg>
+                <span class="text-sm font-medium sr-only sm:not-sr-only sm:block">Notificaciones</span>
+            </a>
+            <a href="preguntas-respuestas.html" class="flex items-center gap-2 px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors text-gray-600">
+                <span class="text-sm font-medium">Ayuda y FAQ</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Wrapper Principal -->
+    <div class="flex flex-1 pt-[112px] md:pt-[136px]">
+        <!-- Overlay Sidebar Móvil -->
+        <div id="sidebarOverlay" class="fixed inset-0 bg-gray-900/50 backdrop-blur-sm z-30 hidden transition-opacity duration-300 lg:hidden" onclick="toggleSidebar()"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-gray-200 transform -translate-x-full transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0 flex flex-col shadow-2xl lg:shadow-none pt-[112px] md:pt-[136px] lg:pt-0">
+            <div class="flex items-center gap-3 px-6 py-5 border-b border-gray-100">
+                <div class="w-10 h-10 bg-gradient-to-br from-mep-blue to-blue-800 rounded-xl flex items-center justify-center text-white text-xl shadow-inner">🎓</div>
+                <div class="text-lg font-bold text-gray-900 tracking-tight">Caja Tools</div>
+            </div>
+
+                                    <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto" aria-label="Menú principal">
+                <a href="index.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">📊</span>
+                    <span>Inicio</span>
+                </a>
+                <a href="modulos.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">📚</span>
+                    <span>Ruta de aprendizaje</span>
+                </a>
+                <a href="herramientas-ia.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">🚦</span>
+                    <span>Marco de decisión</span>
+                </a>
+                <a href="caja-practica.html" aria-current="page" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all bg-blue-50 text-mep-blue">
+                    <span class="text-xl group-hover:scale-110 transition-transform " aria-hidden="true">🛠️</span>
+                    <span>Caja práctica</span>
+                </a>
+                <a href="biblioteca.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">📖</span>
+                    <span>Biblioteca</span>
+                </a>
+                <a href="comunidad.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">👥</span>
+                    <span>Comunidad y soporte</span>
+                </a>
+                <a href="ayuda.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">🧭</span>
+                    <span>Tutorial paso a paso</span>
+                </a>
+                <a href="configuracion.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">ℹ️</span>
+                    <span>Acerca del proyecto</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 overflow-y-auto space-y-12">
+            <div class="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">Antes de usar una herramienta nueva o de decidir qué información puede ingresar, consulte el <a href="herramientas-ia.html" class="underline font-semibold">Marco de decisión (semáforo de herramientas y datos)</a>.</div>
+                        <div class="not-prose my-6 rounded-2xl border border-indigo-200 bg-indigo-50 p-4">
+                            <p class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">🎮 Recurso interactivo (Genially)</p>
+                            <h3 class="text-lg font-bold text-gray-900 mb-1">Escape room «Misión Cero Fugas»</h3>
+                            <p class="text-sm text-gray-700 mb-3">Cuatro salas para practicar privacidad (Ley 8968), verificación de alucinaciones, diseño de prompts y DUA con trazabilidad. Al completarlo obtiene la insignia «Docente Curador(a) Crítico(a) en IA».</p>
+                            <div class="relative w-full aspect-video overflow-hidden rounded-xl border border-indigo-100 bg-white">
+                                <iframe title="Escape room «Misión Cero Fugas» (recurso interactivo en Genially)" src="https://view.genially.com/6af67a3da3457f46a0e645e5" class="absolute inset-0 w-full h-full" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation"></iframe>
+                            </div>
+                            <p class="text-xs text-gray-600 mt-2">¿No se carga o lo prefiere en pantalla completa? <a href="https://view.genially.com/6af67a3da3457f46a0e645e5" target="_blank" rel="noopener noreferrer" class="text-indigo-800 underline font-semibold">Abrir en Genially</a>. Recurso alojado en un servicio externo que puede usar cookies propias; no requiere crear cuenta. Al terminar, vuelva aquí para generar su Bitácora de Trazabilidad.</p>
+                        </div>
+            <!-- Hero Section -->
+            <div class="bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 rounded-3xl p-8 md:p-12 text-white shadow-xl relative overflow-hidden">
+                <div class="absolute right-0 top-0 h-full w-1/3 bg-white/5 skew-x-12 transform"></div>
+                <div class="relative z-10 max-w-3xl">
+                    <span class="px-3 py-1 bg-white/20 text-white text-xs font-semibold rounded-full uppercase tracking-wider">Laboratorio de Aplicación</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold mt-4 mb-3">Caja de Herramientas Prácticas</h2>
+                    <p class="text-blue-100 text-lg">Encuentra plantillas de mediación, rúbricas de co-evaluación, y genera tu bitácora de trazabilidad de uso de IA de manera completamente interactiva.</p>
+                </div>
+            </div>
+
+            <!-- Grid de Recursos Prácticos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Tarjeta 1: Prompts Seguros -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-2xl mb-4">💬</div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Prompts de Aula Seguros</h3>
+                    <p class="text-sm text-gray-600 mb-4">Fórmulas estructuradas listas para usar en planificación, andamiaje DUA y generación de materiales respetando la confidencialidad.</p>
+                    <a href="#prompts-seccion" class="text-sm font-bold text-mep-blue hover:underline">Ver prompts →</a>
+                </div>
+
+                <!-- Tarjeta 2: Plantillas de Mediación -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center text-2xl mb-4">📋</div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Plantillas y Rúbricas</h3>
+                    <p class="text-sm text-gray-600 mb-4">Plantillas de rúbricas de evaluación formativa y guías de codiseño curricular DUA para secundaria.</p>
+                    <a href="#plantillas-seccion" class="text-sm font-bold text-mep-blue hover:underline">Explorar plantillas →</a>
+                </div>
+
+                <!-- Tarjeta 3: Declaraciones de Uso de IA -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center text-2xl mb-4">⚖️</div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Declaraciones de Transparencia</h3>
+                    <p class="text-sm text-gray-600 mb-4">Formatos estándar para declarar en tus planeamientos didácticos el uso ético y crítico de la Inteligencia Artificial.</p>
+                    <a href="#declaraciones-seccion" class="text-sm font-bold text-mep-blue hover:underline">Ver formatos →</a>
+                </div>
+            </div>
+
+            <!-- Bitácora Interactiva de Trazabilidad -->
+            <section id="bitacora-seccion" class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+                <div class="px-6 py-5 bg-gradient-to-r from-gray-50 to-gray-100 border-b border-gray-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 flex items-center gap-2">
+                            <span>📝</span> Bitácora Interactiva de Trazabilidad de IA
+                        </h3>
+                        <p class="text-sm text-gray-500 mt-1">Registra de manera transparente el uso de IA y genera el log de auditoría ética para tus lecciones.</p>
+                    </div>
+                    <a href="assets/templates/bitacora-trazabilidad-ia.md" download class="px-4 py-2 bg-mep-blue hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition-all shadow flex items-center gap-2">
+                        <span>📥</span> Descargar Plantilla .md
+                    </a>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Formulario de Bitácora -->
+                    <form id="bitacoraForm" class="space-y-4" onsubmit="generateLog(event)">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Nombre de la Persona Docente</label>
+                            <input type="text" id="logDocente" required placeholder="Ej. Prof. Carlos Alvarado" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-mep-blue focus:border-transparent outline-none transition-all">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Asignatura o Módulo</label>
+                                <input type="text" id="logAsignatura" required placeholder="Ej. Ciencias / Química" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-mep-blue focus:border-transparent outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Colegio o Institución</label>
+                                <input type="text" id="logColegio" required placeholder="Ej. CTP de Flores" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-mep-blue focus:border-transparent outline-none transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Propósito Didáctico / Tarea</label>
+                            <input type="text" id="logProposito" required placeholder="Ej. Diseño de rúbrica analítica para laboratorio de física" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-mep-blue focus:border-transparent outline-none transition-all">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Herramienta de IA</label>
+                                <select id="logHerramienta" aria-label="Herramienta de IA utilizada" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-mep-blue focus:border-transparent outline-none transition-all bg-white">
+                                    <option value="Microsoft Copilot Chat (cuenta institucional MEP)">Microsoft Copilot Chat (cuenta institucional MEP)</option>
+                                    <option value="Canva (cuenta institucional)">Canva (cuenta institucional)</option>
+                                    <option value="Google Gemini (uso personal)">Google Gemini (uso personal)</option>
+                                    <option value="NotebookLM (uso personal)">NotebookLM (uso personal)</option>
+                                    <option value="ChatGPT (uso personal)">ChatGPT (uso personal)</option>
+                                    <option value="Claude (uso personal)">Claude (uso personal)</option>
+                                    <option value="Otra herramienta (especificar en el propósito)">Otra herramienta (especificar en el propósito)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Riesgo Ético Detectado</label>
+                                <select id="logRiesgo" aria-label="Riesgo ético prioritario" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-mep-blue focus:border-transparent outline-none transition-all bg-white">
+                                    <option value="Filtración de Datos Personales (Protegido Ley 8968)">Filtración de Datos Personales (Protegido Ley 8968)</option>
+                                    <option value="Sesgos cognitivos o culturales en la respuesta">Sesgos cognitivos o culturales en la respuesta</option>
+                                    <option value="Alucinación y datos no verificados">Alucinación y datos no verificados</option>
+                                    <option value="Baja accesibilidad / Exclusión DUA">Baja accesibilidad / Exclusión DUA</option>
+                                    <option value="Ninguno / Riesgo bajo mitigado">Ninguno / Riesgo bajo mitigado</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Prompt Exacto Utilizado</label>
+                            <textarea id="logPrompt" required rows="3" placeholder="Ej. Actúa como docente experto en química costarricense..." class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-mep-blue focus:border-transparent outline-none transition-all"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Acción de Supervisión y Curación Humana</label>
+                            <textarea id="logSupervision" required rows="2" placeholder="Ej. Se eliminó la recomendación X por no ajustarse al REAC del MEP..." class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-mep-blue focus:border-transparent outline-none transition-all"></textarea>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <button type="submit" class="flex-1 py-3 bg-mep-blue hover:bg-blue-700 text-white rounded-lg font-bold text-sm shadow transition-all transform active:scale-[0.98]">
+                                Generar Log en Markdown
+                            </button>
+                            <button type="button" onclick="printLog()" class="px-5 py-3 border border-gray-300 hover:bg-gray-50 text-gray-700 rounded-lg font-bold text-sm transition-all">
+                                Imprimir / PDF
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Salida del Log Generado -->
+                    <div class="flex flex-col h-full bg-gray-900 rounded-xl p-6 text-white relative">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xs font-bold text-gray-300 uppercase tracking-wider">Log de Trazabilidad (.md)</span>
+                            <button onclick="copyLog()" class="px-2.5 py-1 bg-white/10 hover:bg-white/20 text-xs font-bold rounded transition-all flex items-center gap-1.5">
+                                <span id="copyText">Copiar Markdown</span>
+                            </button>
+                        </div>
+                        <pre id="logOutput" class="flex-1 text-sm font-mono overflow-y-auto whitespace-pre-wrap max-h-[420px] text-emerald-400 leading-relaxed bg-black/30 p-4 rounded-lg break-words">
+# Esperando datos del formulario...
+# Complete los campos a la izquierda y presione «Generar Log».
+                        </pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Biblioteca de Prompts -->
+            <section id="prompts-seccion" class="space-y-6">
+                <div class="border-b border-gray-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-gray-900">Biblioteca de Prompts Seguros (Método 4P)</h2>
+                        <p class="text-gray-600 mt-1">Fórmulas estructuradas con el Método 4P (Propósito, Parámetros, Producto, Precisión) y listas para el contexto escolar costarricense.</p>
+                    </div>
+                    <a href="prompts-efectivos.html" class="text-xs font-bold text-mep-blue hover:underline shrink-0">Ver guía completa del Método 4P →</a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Prompt 1: Método 4P Planificación -->
+                    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span class="px-2.5 py-1 bg-blue-100 text-blue-800 text-xs font-bold rounded-full">Método 4P</span>
+                            <h3 class="font-bold text-gray-900">Diseño de Mediación Curricular</h3>
+                        </div>
+                        <p class="text-sm text-gray-600">Aplica el Método 4P (equivalente en otros marcos a la estructura R-A-F-T) para generar una secuencia didáctica alineada con el MEP.</p>
+                        <div class="bg-gray-50 rounded-xl p-4 font-mono text-xs text-gray-700 select-all border border-gray-200 leading-relaxed break-words">
+Actúa como asesor pedagógico oficial del MEP en Costa Rica. Diseña una secuencia de mediación pedagógica para la asignatura de [ASIGNATURA] en el nivel de [NIVEL] de secundaria, sobre el tema [TEMA]. Organiza la propuesta en tres fases: Inicio (focalización y exploración), Desarrollo (reflexión y contrastación) y Cierre (aplicación y metacognición). Asegura que no se requieran recursos tecnológicos avanzados de pago y que incluya pautas DUA.
+                        </div>
+                    </div>
+
+                    <!-- Prompt 2: DUA Adaptaciones -->
+                    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span class="px-2.5 py-1 bg-green-100 text-green-800 text-xs font-bold rounded-full">Accesibilidad DUA</span>
+                            <h3 class="font-bold text-gray-900">Adaptación Curricular Inclusiva</h3>
+                        </div>
+                        <p class="text-sm text-gray-600">Ideal para diversificar formas de representación sin alterar el rigor cognitivo del contenido.</p>
+                        <div class="bg-gray-50 rounded-xl p-4 font-mono text-xs text-gray-700 select-all border border-gray-200 leading-relaxed break-words">
+Actúa como docente especialista en educación inclusiva. Toma el siguiente texto escolar: "[TEXTO_ESCOLAR]". Redáctalo en un formato de Lectura Fácil, manteniendo los conceptos clave pero simplificando la estructura gramatical y la longitud de las oraciones para estudiantes con necesidades de apoyo educativo. Proporciona además 3 preguntas de autoverificación con andamiajes visuales sugeridos.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Plantillas y Rúbricas -->
+            <section id="plantillas-seccion" class="space-y-6">
+                <div class="border-b border-gray-200 pb-4">
+                    <h3 class="text-2xl font-extrabold text-gray-900">Plantillas y Rúbricas</h3>
+                    <p class="text-gray-600 mt-1">Estructuras listas para descargar o copiar en tus reportes.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Rúbrica MEP -->
+                    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 space-y-4">
+                        <h4 class="font-bold text-gray-900 text-lg flex items-center gap-2">
+                            <span>📊</span> Rúbrica Analítica General de Desempeño
+                        </h4>
+                        <p class="text-sm text-gray-600">Niveles oficiales de logro para la evaluación formativa según las pautas de evaluación del MEP (REAC Costa Rica).</p>
+                        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Tabla desplazable">
+                            <table class="w-full text-left text-xs border-collapse">
+                                <thead>
+                                    <tr class="bg-gray-50 text-gray-700 border-b border-gray-200">
+                                        <th class="p-2 font-bold">Indicador</th>
+                                        <th class="p-2 font-bold">Inicial (1)</th>
+                                        <th class="p-2 font-bold">Intermedio (2)</th>
+                                        <th class="p-2 font-bold">Avanzado (3)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-gray-600">
+                                    <tr class="border-b border-gray-100">
+                                        <td class="p-2 font-medium">Uso crítico de IA</td>
+                                        <td class="p-2">Copia salidas directamente sin validar.</td>
+                                        <td class="p-2">Identifica alucinaciones básicas y adapta prompts.</td>
+                                        <td class="p-2">Aplica curación humana y documenta trazabilidad ética.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 font-medium">Mitigación ética</td>
+                                        <td class="p-2">Sube datos confidenciales a la IA.</td>
+                                        <td class="p-2">Anonimiza datos pero no documenta riesgos.</td>
+                                        <td class="p-2">Protege Ley 8968 y reporta riesgos con rigor.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Casos de Aula -->
+                    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 space-y-4">
+                        <h4 class="font-bold text-gray-900 text-lg flex items-center gap-2">
+                            <span>💡</span> Casos de Uso Reales en Colegios
+                        </h4>
+                        <div class="space-y-3">
+                            <div class="p-3 bg-blue-50/50 rounded-lg border border-blue-100">
+                                <h5 class="font-bold text-xs text-blue-900 uppercase">Caso 1: Colegio Técnico Profesional</h5>
+                                <p class="text-xs text-gray-600 mt-1">Un docente de Especialidad Mecánica utiliza Gemini para generar manuales simplificados de taller adaptados a estudiantes con dislexia, aplicando DUA.</p>
+                            </div>
+                            <div class="p-3 bg-emerald-50/50 rounded-lg border border-emerald-100">
+                                <h5 class="font-bold text-xs text-emerald-900 uppercase">Caso 2: Modalidad Nocturna (IPEC)</h5>
+                                <p class="text-xs text-gray-600 mt-1">Docente de Estudios Sociales utiliza IA para corregir y sugerir mejoras gramaticales en ensayos cortos de estudiantes trabajadores de forma instantánea.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Declaraciones de Transparencia -->
+            <section id="declaraciones-seccion" class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 space-y-4">
+                <h3 class="text-xl font-bold text-gray-900">Declaraciones de Uso Transparente de IA en Materiales</h3>
+                <p class="text-sm text-gray-600">Copia y pega este descargo en tus planeamientos de mediación o recursos impresos entregados a la dirección del colegio:</p>
+                <div class="bg-gray-50 rounded-xl p-4 font-mono text-xs text-gray-700 select-all border border-gray-200 leading-relaxed break-words">
+**Declaración de Trazabilidad Pedagógica de IA:**
+Este recurso didáctico / planeamiento docente ha sido codiseñado de manera asistida utilizando la herramienta de IA [HERRAMIENTA_IA]. En coherencia con la Ley 8968 y el Marco de decisión del curso, declaro que:
+1. No ingresé datos personales de estudiantes ni de otras personas en la herramienta de IA.
+2. Revisé críticamente el contenido generado, corregí errores y lo adecué a los programas oficiales del MEP y al REAC.
+3. Se aplicaron adaptaciones metodológicas bajo los principios del Diseño Universal para el Aprendizaje (DUA).
+                </div>
+            </section>
+        </main>
+    </div>
+
+            <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 text-gray-300 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+                <div>
+                    <p class="text-white text-lg font-bold mb-3 flex items-center gap-2">
+                        <span class="text-mep-blue bg-white rounded flex items-center justify-center w-6 h-6 text-sm" aria-hidden="true">🎓</span>
+                        Caja de Herramientas
+                    </p>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Plataforma de autoformación docente en Inteligencia Artificial, diseñada para el contexto educativo costarricense y alineada con la guía MEP 2026.
+                    </p>
+                </div>
+                <div>
+                    <p class="text-white text-sm font-bold uppercase tracking-wider mb-3">Enlaces Rápidos</p>
+                    <ul class="space-y-2">
+                        <li><a href="ayuda.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Tutorial paso a paso</a></li>
+                        <li><a href="herramientas-ia.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Marco de decisión (herramientas y datos)</a></li>
+                        <li><a href="ia-educacion.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Marco conceptual: IA en Educación</a></li>
+                        <li><a href="prompts-efectivos.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Guía de Prompts (Método 4P)</a></li>
+                        <li><a href="comunidad.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Comunidad y soporte</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-white text-sm font-bold uppercase tracking-wider mb-3">Marco Legal y Transparencia</p>
+                    <ul class="space-y-2">
+                        <li><a href="marco-normativo.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Marco Normativo (Leyes 10554, 7600, 8968 y 8292)</a></li>
+                        <li><a href="marco-normativo.html#ley7600" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Declaración de Accesibilidad (Ley 7600)</a></li>
+                        <li><a href="politica-privacidad.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Política de Privacidad (Ley 8968)</a></li>
+                        <li><a href="terminos-uso.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Términos de Uso</a></li>
+                        <li><a href="configuracion.html#licencia" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Licencia CC BY 4.0, Créditos y Uso de IA</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-sm text-gray-300 text-center md:text-left space-y-1">
+                    <p>
+                        Diseño: <strong>MSI. Agustín Gómez Meléndez</strong> (CIOdD-UCR) · Proyecto <strong>ED-3698</strong> y <strong>Proyectos Puentes para la Educación (VAS-UCR)</strong> · Agradecimiento a docentes del <strong>CTP Fernando Volio</strong> y <strong>CTP Palmar Norte</strong>.
+                    </p>
+                    <p class="text-xs text-gray-300">
+                        Obra original bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer" class="underline hover:text-white font-semibold">Creative Commons CC BY 4.0</a> (uso, descarga y compartición citando autoría) · <a href="configuracion.html#declaracion-ia" class="underline hover:text-white">Declaración de Uso de IA (Claude y Antigravity)</a>.
+                    </p>
+                </div>
+                <div class="flex gap-6">
+                    <a href="https://www.facebook.com/CIOdD.UCR" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors p-1">
+                        <span class="sr-only">Facebook del CIOdD-UCR</span>
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                    </a>
+                    <a href="https://x.com/CIOdDUCR" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors p-1">
+                        <span class="sr-only">X (Twitter) del CIOdD-UCR</span>
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts de la Página -->
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                sidebar.classList.add('translate-x-0');
+                overlay.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                sidebar.classList.remove('translate-x-0');
+                overlay.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+
+        function generateLog(e) {
+            if (e) e.preventDefault();
+            
+            const docente = document.getElementById('logDocente').value || 'Docente no especificado';
+            const asignatura = document.getElementById('logAsignatura').value || 'General';
+            const colegio = document.getElementById('logColegio').value || 'CTP de Costa Rica';
+            const proposito = document.getElementById('logProposito').value || 'Planificación general';
+            const herramienta = document.getElementById('logHerramienta').value;
+            const riesgo = document.getElementById('logRiesgo').value;
+            const prompt = document.getElementById('logPrompt').value || '';
+            const supervision = document.getElementById('logSupervision').value || '';
+            
+            const fecha = new Date().toLocaleDateString('es-CR');
+
+            const markdown = `# BITÁCORA DE TRAZABILIDAD DE IA (MEP/UCR 2026)
+
+## 1. Datos Generales
+- **Docente:** ${docente}
+- **Fecha de Registro:** ${fecha}
+- **Asignatura / Curso:** ${asignatura}
+- **Centro Educativo:** ${colegio}
+
+## 2. Propósito y Herramienta
+- **Propósito Didáctico:** ${proposito}
+- **Herramienta Utilizada:** ${herramienta}
+
+## 3. Análisis de Riesgos y Cumplimiento
+- **Riesgo Ético Prioritario:** ${riesgo}
+- **Protección de datos:** No se ingresaron datos personales de estudiantes (dato rojo del semáforo). Esta bitácora documenta el uso de IA y apoya la rendición de cuentas; por sí sola no certifica el cumplimiento de la Ley 8968.
+
+## 4. Prompting Utilizado
+\`\`\`text
+${prompt}
+\`\`\`
+
+## 5. Curación Humana y Supervisión Crítica
+${supervision}
+
+---
+*Documento generado digitalmente por medio de la Caja de Herramientas del Proyecto ED-3698 UCR.*`;
+
+            document.getElementById('logOutput').innerText = markdown;
+            document.getElementById('copyText').innerText = "Copiar Markdown";
+        }
+
+        function copyLog() {
+            const output = document.getElementById('logOutput').innerText;
+            navigator.clipboard.writeText(output).then(() => {
+                document.getElementById('copyText').innerText = "¡Copiado! ✓";
+                setTimeout(() => {
+                    document.getElementById('copyText').innerText = "Copiar Markdown";
+                }, 2000);
+            });
+        }
+
+        function printLog() {
+            const output = document.getElementById('logOutput').innerText;
+            const win = window.open('', '_blank');
+            if (!win) return;
+            const seguro = output.replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
+            win.document.write('<!DOCTYPE html><meta charset="utf-8"><title>Bitácora de Trazabilidad</title><pre style="font-family: monospace; white-space: pre-wrap; padding: 20px;">' + seguro + '</pre>');
+            win.document.close();
+            win.print();
+        }
+    </script>
+    <script src="ruta-aprendizaje.js"></script>
+    <script src="menu-movil.js"></script>
+    <script src="accesibilidad.js"></script>
+</body>
+</html>

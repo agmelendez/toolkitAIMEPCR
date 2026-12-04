@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; frame-src https://view.genially.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Explorador de Corpus IA - Caja de Herramientas</title>
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="assets/css/tailwind.css">
+    <link rel="stylesheet" href="assets/css/accesibilidad.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .toast-enter { transform: translateY(100%); opacity: 0; }
+        .toast-enter-active { transform: translateY(0); opacity: 1; transition: all 300ms ease-out; }
+        .toast-exit { transform: translateY(0); opacity: 1; }
+        .toast-exit-active { transform: translateY(100%); opacity: 0; transition: all 300ms ease-in; }
+        
+        .modal-enter { opacity: 0; transform: scale(0.95); }
+        .modal-enter-active { opacity: 1; transform: scale(1); transition: all 300ms ease-out; }
+        .modal-exit { opacity: 1; transform: scale(1); }
+        .modal-exit-active { opacity: 0; transform: scale(0.95); transition: all 200ms ease-in; }
+        
+        /* Custom scrollbar for TOC */
+        .toc-scroll::-webkit-scrollbar { width: 6px; }
+        .toc-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+        .toc-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .toc-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased flex flex-col min-h-screen">
+    <!-- Top Bar Institucional -->
+    <div class="fixed top-0 left-0 right-0 h-12 md:h-14 bg-white border-b border-gray-200 z-[60] flex items-center justify-between px-4 md:px-6 shadow-sm" role="region" aria-label="Identidad institucional UCR y CIOdD">
+        <div class="flex items-center gap-4 md:gap-6 h-full py-2">
+            <img src="Logos/UCR.png" alt="UCR" class="h-6 md:h-8 object-contain">
+            <img src="Logos/VASUCR.png" alt="VAS" class="h-6 md:h-8 object-contain">
+            <img src="Logos/PuenteVAS.png" alt="Puentes" class="h-6 md:h-8 object-contain hidden sm:block">
+            <img src="Logos/CIOdD.jpg" alt="CIOdD" class="h-6 md:h-8 object-contain">
+        </div>
+        <div class="flex items-center h-full py-2">
+            <img src="Logos/ED3698.png" alt="ED3698" class="h-6 md:h-8 object-contain">
+        </div>
+    </div>
+
+    
+    <!-- Header -->
+    <header class="fixed top-12 md:top-14 left-0 right-0 h-16 md:h-20 bg-white/80 backdrop-blur-md border-b border-gray-200 z-20 flex items-center justify-between px-4 md:px-6 shadow-sm">
+        <div class="flex items-center gap-4">
+            <button class="lg:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-mep-blue" onclick="toggleSidebar()" aria-label="Abrir o cerrar el menú">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+            </button>
+            <form action="modulos.html" method="get" role="search" class="hidden md:flex items-center relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <svg class="h-5 w-5 text-gray-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <input type="search" name="q" aria-label="Buscar módulos" placeholder="Buscar módulos..." class="pl-10 pr-12 py-2 border border-gray-200 rounded-lg w-64 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-mep-blue focus:border-transparent transition-all">
+                <button type="submit" aria-label="Ejecutar búsqueda de módulos" class="absolute inset-y-0 right-0 px-2.5 text-gray-600 hover:text-mep-blue rounded-r-lg focus:outline-none focus:ring-2 focus:ring-mep-blue">
+                    <span class="sr-only">Buscar</span>
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                </button>
+            </form>
+            <div class="hidden md:flex items-center gap-2 text-sm font-medium text-gray-500">
+                <span class="text-gray-900 font-bold">Explorador de Corpus IA</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            
+        </div>
+    </header>
+
+    <div class="flex flex-1 pt-[112px] md:pt-[136px]">
+        <!-- Overlay -->
+        <div id="sidebarOverlay" class="fixed inset-0 bg-gray-900/50 backdrop-blur-sm z-30 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-gray-200 transform -translate-x-full transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0 flex flex-col shadow-2xl lg:shadow-none pt-[112px] md:pt-[136px] lg:pt-0">
+            <div class="flex items-center gap-3 px-6 py-5 border-b border-gray-100">
+                <div class="w-10 h-10 bg-gradient-to-br from-mep-blue to-blue-800 rounded-xl flex items-center justify-center text-white text-xl shadow-inner">🎓</div>
+                <div class="text-lg font-bold text-gray-900 tracking-tight">Caja Tools</div>
+            </div>
+
+                                    <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto" aria-label="Menú principal">
+                <a href="index.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">📊</span>
+                    <span>Inicio</span>
+                </a>
+                <a href="modulos.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">📚</span>
+                    <span>Ruta de aprendizaje</span>
+                </a>
+                <a href="herramientas-ia.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">🚦</span>
+                    <span>Marco de decisión</span>
+                </a>
+                <a href="caja-practica.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">🛠️</span>
+                    <span>Caja práctica</span>
+                </a>
+                <a href="biblioteca.html" aria-current="page" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all bg-blue-50 text-mep-blue">
+                    <span class="text-xl group-hover:scale-110 transition-transform " aria-hidden="true">📖</span>
+                    <span>Biblioteca</span>
+                </a>
+                <a href="comunidad.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">👥</span>
+                    <span>Comunidad y soporte</span>
+                </a>
+                <a href="ayuda.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">🧭</span>
+                    <span>Tutorial paso a paso</span>
+                </a>
+                <a href="configuracion.html" class="sidebar-item group flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium transition-all text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+                    <span class="text-xl group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" aria-hidden="true">ℹ️</span>
+                    <span>Acerca del proyecto</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            
+            <div class="mb-8 flex flex-col xl:flex-row xl:items-end justify-between gap-6">
+                <div>
+                    <h1 class="text-3xl font-extrabold text-gray-900 mb-2">Explorador Analítico de Corpus</h1>
+                    <p class="text-gray-600">Navega y analiza el corpus de 92 recursos educativos mediante metadatos extraídos por IA.</p>
+                    <p class="mt-3 text-xs text-gray-700 bg-gray-100 border border-gray-200 rounded-lg p-3 max-w-3xl"><strong>Derechos de autor:</strong> los documentos pertenecen a sus autores y editoriales; se ofrecen con fines educativos y no comerciales para la formación docente. Si usted es titular de derechos y desea que un documento se retire, escriba a <a href="mailto:ciodd@ucr.ac.cr" class="underline">ciodd@ucr.ac.cr</a> y lo atenderemos. Los metadatos (autor, año) se extrajeron automáticamente y pueden estar incompletos: verifique en el documento antes de citar.</p>
+                </div>
+                <!-- Global Metrics Panel -->
+                <div id="statsContainer" class="flex flex-wrap items-center gap-x-6 gap-y-2 px-6 py-4 bg-gradient-to-r from-blue-50 to-indigo-50 text-mep-blue font-semibold rounded-2xl border border-blue-100 shadow-sm">
+                    <div class="flex flex-col">
+                        <span class="text-2xl font-black text-gray-900">92</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Documentos</span>
+                    </div>
+                    <div class="w-px h-8 bg-blue-200"></div>
+                    <div class="flex flex-col">
+                        <span class="text-2xl font-black text-gray-900">7,012</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Páginas</span>
+                    </div>
+                    <div class="w-px h-8 bg-blue-200"></div>
+                    <div class="flex flex-col">
+                        <span class="text-2xl font-black text-gray-900">2.6M</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Palabras</span>
+                    </div>
+                    <div class="w-px h-8 bg-blue-200"></div>
+                    <div class="flex flex-col">
+                        <span class="text-2xl font-black text-mep-green">61%</span>
+                        <span class="text-xs text-green-700 uppercase tracking-wider">Calidad Promedio</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm mb-8 flex flex-col gap-4 relative overflow-hidden">
+                <div class="absolute right-0 top-0 w-32 h-32 bg-blue-50 rounded-full blur-3xl -z-10 -mt-10 -mr-10"></div>
+                <div class="relative w-full z-10">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <svg class="h-6 w-6 text-mep-blue/60" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <input type="text" id="searchInput" placeholder="Buscar por título, autor o contenido indexado..." class="w-full pl-12 pr-4 py-4 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-mep-blue focus:border-transparent transition-all bg-gray-50 hover:bg-white text-gray-900 placeholder-gray-400 text-lg shadow-inner">
+                </div>
+            </div>
+
+            <!-- Grid -->
+            <div id="documentsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards will be injected here via JavaScript -->
+            </div>
+            
+            <div id="noResults" class="hidden text-center py-16">
+                <div class="text-6xl mb-4">🔍</div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">No se encontraron documentos</h3>
+                <p class="text-gray-500">Intenta buscar con otros términos o palabras clave.</p>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 text-gray-300 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+                <div>
+                    <p class="text-white text-lg font-bold mb-3 flex items-center gap-2">
+                        <span class="text-mep-blue bg-white rounded flex items-center justify-center w-6 h-6 text-sm" aria-hidden="true">🎓</span>
+                        Caja de Herramientas
+                    </p>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Plataforma de autoformación docente en Inteligencia Artificial, diseñada para el contexto educativo costarricense y alineada con la guía MEP 2026.
+                    </p>
+                </div>
+                <div>
+                    <p class="text-white text-sm font-bold uppercase tracking-wider mb-3">Enlaces Rápidos</p>
+                    <ul class="space-y-2">
+                        <li><a href="ayuda.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Tutorial paso a paso</a></li>
+                        <li><a href="herramientas-ia.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Marco de decisión (herramientas y datos)</a></li>
+                        <li><a href="ia-educacion.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Marco conceptual: IA en Educación</a></li>
+                        <li><a href="prompts-efectivos.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Guía de Prompts (Método 4P)</a></li>
+                        <li><a href="comunidad.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Comunidad y soporte</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-white text-sm font-bold uppercase tracking-wider mb-3">Marco Legal y Transparencia</p>
+                    <ul class="space-y-2">
+                        <li><a href="marco-normativo.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Marco Normativo (Leyes 10554, 7600, 8968 y 8292)</a></li>
+                        <li><a href="marco-normativo.html#ley7600" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Declaración de Accesibilidad (Ley 7600)</a></li>
+                        <li><a href="politica-privacidad.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Política de Privacidad (Ley 8968)</a></li>
+                        <li><a href="terminos-uso.html" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Términos de Uso</a></li>
+                        <li><a href="configuracion.html#licencia" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center gap-2 py-1"><span aria-hidden="true">→</span> Licencia CC BY 4.0, Créditos y Uso de IA</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-sm text-gray-300 text-center md:text-left space-y-1">
+                    <p>
+                        Diseño: <strong>MSI. Agustín Gómez Meléndez</strong> (CIOdD-UCR) · Proyecto <strong>ED-3698</strong> y <strong>Proyectos Puentes para la Educación (VAS-UCR)</strong> · Agradecimiento a docentes del <strong>CTP Fernando Volio</strong> y <strong>CTP Palmar Norte</strong>.
+                    </p>
+                    <p class="text-xs text-gray-300">
+                        Obra original bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer" class="underline hover:text-white font-semibold">Creative Commons CC BY 4.0</a> (uso, descarga y compartición citando autoría) · <a href="configuracion.html#declaracion-ia" class="underline hover:text-white">Declaración de Uso de IA (Claude y Antigravity)</a>.
+                    </p>
+                </div>
+                <div class="flex gap-6">
+                    <a href="https://www.facebook.com/CIOdD.UCR" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors p-1">
+                        <span class="sr-only">Facebook del CIOdD-UCR</span>
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                    </a>
+                    <a href="https://x.com/CIOdDUCR" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors p-1">
+                        <span class="sr-only">X (Twitter) del CIOdD-UCR</span>
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Analytics Modal -->
+    <div id="analysisModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+        <div id="modalContent" class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col transform scale-95 transition-transform duration-300 overflow-hidden">
+            
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-start bg-gray-50">
+                <div class="pr-8">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span id="mQualityBadge" class="px-2 py-0.5 text-xs font-bold rounded-md uppercase tracking-wider"></span>
+                        <span id="mYear" class="text-xs font-semibold text-gray-500 bg-gray-200 px-2 py-0.5 rounded-md"></span>
+                    </div>
+                    <h2 id="mTitle" class="text-xl font-bold text-gray-900 leading-tight">Detalle del documento</h2>
+                    <p id="mAuthor" class="text-sm text-gray-600 mt-1 font-medium"></p>
+                </div>
+                <button type="button" onclick="closeModal()" aria-label="Cerrar" class="text-gray-500 hover:text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-full p-2 transition-colors">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="flex-1 overflow-y-auto p-6 flex flex-col md:flex-row gap-8 bg-white">
+                
+                <!-- Left: Metrics & Snippet -->
+                <div class="w-full md:w-1/3 flex flex-col gap-6">
+                    <div>
+                        <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Métricas de Extracción</h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-blue-50 rounded-xl p-3 border border-blue-100 text-center">
+                                <div id="mPages" class="text-2xl font-black text-mep-blue">0</div>
+                                <div class="text-[11px] font-bold text-blue-600 uppercase mt-1">Páginas</div>
+                            </div>
+                            <div class="bg-purple-50 rounded-xl p-3 border border-purple-100 text-center">
+                                <div id="mWords" class="text-2xl font-black text-purple-600">0</div>
+                                <div class="text-[11px] font-bold text-purple-600 uppercase mt-1">Palabras</div>
+                            </div>
+                            <div class="bg-orange-50 rounded-xl p-3 border border-orange-100 text-center col-span-2">
+                                <div id="mTables" class="text-2xl font-black text-orange-600">0</div>
+                                <div class="text-[11px] font-bold text-orange-600 uppercase mt-1">Tablas Identificadas</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Resumen Contextual</h4>
+                        <p id="mSnippet" class="text-sm text-gray-600 italic bg-gray-50 p-4 rounded-xl border border-gray-100 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Right: TOC -->
+                <div class="w-full md:w-2/3 flex flex-col">
+                    <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" /></svg>
+                        Tabla de Contenidos (TOC)
+                    </h4>
+                    <div class="flex-1 bg-gray-50 rounded-xl border border-gray-200 p-4 overflow-y-auto toc-scroll max-h-[400px]">
+                        <ul id="mToc" class="space-y-2">
+                            <!-- TOC dynamically injected -->
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 border-t border-gray-100 bg-gray-50 flex items-center justify-end gap-3">
+                <button id="btnCitar" class="px-4 py-2.5 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 text-sm font-bold rounded-xl transition-colors shadow-sm flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+                    Citar APA 7
+                </button>
+                <a id="btnPdf" href="#" target="_blank" rel="noopener noreferrer" class="px-6 py-2.5 bg-mep-blue hover:bg-blue-700 text-white text-sm font-bold rounded-xl transition-colors shadow-lg shadow-blue-500/30 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" /></svg>
+                    Descargar PDF Original
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastContainer" class="fixed bottom-6 right-6 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+    <script src="corpus_frontend_data.js"></script>
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                sidebar.classList.add('translate-x-0');
+                overlay.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                sidebar.classList.remove('translate-x-0');
+                overlay.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+
+        let allDocuments = [];
+        let currentIndex = -1;
+
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'bg-gray-900 text-white px-6 py-3 rounded-xl shadow-2xl flex items-center gap-3 toast-enter-active pointer-events-auto';
+            toast.innerHTML = `
+                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                    <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                </div>
+                <span class="font-medium">${esc(message)}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.replace('toast-enter-active', 'toast-exit-active');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function esc(t) {
+            return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
+        }
+
+        function tituloLimpio(doc) {
+            const t = (doc.title || '').trim();
+            // Si el «título» extraído es un nombre de archivo, se usa el nombre del PDF sin extensión
+            if (!t || /\.(pdf|pptx|docx)$/i.test(t) || /_\d{9,}/.test(t)) {
+                return String(doc.filename || 'Documento sin título').replace(/\.(pdf|pptx|docx)$/i, '').replace(/_\d{9,}$/, '').replace(/_/g, ' ').trim();
+            }
+            return t;
+        }
+
+        // La cita solo se genera como APA 7 si hay autor y año verificados; si no, se advierte en lugar de inventarlos.
+        function generateAPA7(doc) {
+            const autorOk = doc.author && !/^(autor )?desconocido$/i.test(doc.author.trim());
+            const anioOk = doc.year && /^\d{4}$/.test(String(doc.year).trim());
+            const titulo = tituloLimpio(doc);
+            const pageUrl = (window.location && /^https?:/.test(window.location.href))
+                ? window.location.href.split('#')[0]
+                : 'https://agmelendez.github.io/cajaherramientascolegios/descargas.html';
+            if (autorOk && anioOk) {
+                return `${doc.author}. (${doc.year}). ${titulo}. Recuperado de ${pageUrl}`;
+            }
+            return `REFERENCIA INCOMPLETA — verifique autor y año en el documento antes de citar: ${autorOk ? doc.author : '[Autor]'}. (${anioOk ? doc.year : '[Año]'}). ${titulo}.`;
+        }
+
+        function copyCitation(index) {
+            const doc = allDocuments[index];
+            const citation = generateAPA7(doc);
+            navigator.clipboard.writeText(citation).then(() => {
+                showToast("Cita APA copiada al portapapeles");
+            }).catch(err => console.error('Error al copiar: ', err));
+        }
+
+        function openModal(docId) {
+            const index = allDocuments.findIndex(d => d.id === docId);
+            if(index === -1) return;
+            const doc = allDocuments[index];
+            currentIndex = index;
+
+            // Populate Modal
+            document.getElementById('mTitle').textContent = tituloLimpio(doc);
+            document.getElementById('mAuthor').textContent = doc.author || "Autor desconocido";
+            document.getElementById('mYear').textContent = doc.year || "s.f.";
+            document.getElementById('mPages').textContent = (doc.pages || 0).toLocaleString();
+            document.getElementById('mWords').textContent = (doc.words || 0).toLocaleString();
+            document.getElementById('mTables').textContent = (doc.tables || 0).toLocaleString();
+            document.getElementById('mSnippet').textContent = `"${doc.snippet || 'Sin resumen disponible.'}"`;
+            
+            // Quality Badge
+            const qBadge = document.getElementById('mQualityBadge');
+            const q = doc.quality || 0;
+            let qClass = "bg-yellow-100 text-yellow-700 border border-yellow-200";
+            let qLabel = `Q: ${(q*100).toFixed(1)}% (Regular)`;
+            if (q >= 0.6) { qClass = "bg-green-100 text-green-700 border border-green-200"; qLabel = `Q: ${(q*100).toFixed(1)}% (Buena)`; }
+            else if (q < 0.4) { qClass = "bg-red-100 text-red-700 border border-red-200"; qLabel = `Q: ${(q*100).toFixed(1)}% (Pobre)`; }
+            qBadge.className = `px-2 py-0.5 text-xs font-bold rounded-md uppercase tracking-wider ${qClass}`;
+            qBadge.textContent = qLabel;
+
+            // TOC
+            const tocContainer = document.getElementById('mToc');
+            tocContainer.innerHTML = '';
+            if (doc.table_of_contents && doc.table_of_contents.length > 0) {
+                doc.table_of_contents.forEach(sec => {
+                    const li = document.createElement('li');
+                    li.className = "flex items-start gap-3 py-2 border-b border-gray-100 last:border-0";
+                    li.innerHTML = `
+                        <span class="mt-0.5 w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0"></span>
+                        <span class="text-sm font-medium text-gray-700 flex-1 leading-snug">${esc(sec.title)}</span>
+                        <span class="text-xs font-bold text-gray-500 shrink-0 w-12 text-right">p. ${esc(sec.page)}</span>
+                    `;
+                    tocContainer.appendChild(li);
+                });
+            } else {
+                tocContainer.innerHTML = `<li class="text-sm text-gray-500 italic py-4 text-center">Índice no disponible para este documento.</li>`;
+            }
+
+            // Buttons
+            document.getElementById('btnPdf').href = 'Recursos y materiales/' + encodeURIComponent(doc.filename);
+            document.getElementById('btnCitar').onclick = () => copyCitation(index);
+
+            // Show Modal
+            const modal = document.getElementById('analysisModal');
+            const content = document.getElementById('modalContent');
+            modal.classList.remove('hidden');
+            // small delay to allow display:block to apply before opacity transition
+            setTimeout(() => {
+                modal.classList.replace('opacity-0', 'opacity-100');
+                modal.classList.replace('pointer-events-none', 'pointer-events-auto');
+                content.classList.replace('scale-95', 'scale-100');
+                document.body.classList.add('overflow-hidden');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('analysisModal');
+            const content = document.getElementById('modalContent');
+            modal.classList.replace('opacity-100', 'opacity-0');
+            modal.classList.replace('pointer-events-auto', 'pointer-events-none');
+            content.classList.replace('scale-100', 'scale-95');
+            document.body.classList.remove('overflow-hidden');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function renderCards(docs) {
+            const grid = document.getElementById('documentsGrid');
+            const noResults = document.getElementById('noResults');
+            
+            grid.innerHTML = '';
+            
+            if (docs.length === 0) {
+                grid.classList.add('hidden');
+                noResults.classList.remove('hidden');
+                return;
+            }
+            
+            grid.classList.remove('hidden');
+            noResults.classList.add('hidden');
+            
+            docs.forEach((doc) => {
+                let authorDisplay = doc.author || "Desconocido";
+                if (authorDisplay.length > 30) authorDisplay = authorDisplay.substring(0, 30) + "...";
+
+                const q = doc.quality || 0;
+                let qClass = "bg-yellow-50 text-yellow-700 border-yellow-200";
+                let qDot = "bg-yellow-400";
+                if (q >= 0.6) { qClass = "bg-green-50 text-green-700 border-green-200"; qDot = "bg-green-500"; }
+                else if (q < 0.4) { qClass = "bg-red-50 text-red-700 border-red-200"; qDot = "bg-red-500"; }
+
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col group transform hover:-translate-y-1";
+                card.innerHTML = `
+                    <div class="h-1.5 ${qDot} w-full"></div>
+                    <div class="p-6 flex flex-col flex-1 relative">
+                        <!-- Quality Badge Top Right -->
+                        <div class="absolute top-4 right-4 px-2.5 py-1 border rounded-lg text-xs font-bold flex items-center gap-1.5 ${qClass}">
+                            <span class="w-1.5 h-1.5 rounded-full ${qDot}"></span>
+                            ${(q * 100).toFixed(0)}%
+                        </div>
+
+                        <div class="w-12 h-12 bg-blue-50 text-mep-blue rounded-xl flex items-center justify-center text-2xl font-bold mb-4 shadow-inner">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                        </div>
+                        
+                        <h3 class="text-lg font-bold text-gray-900 mb-2 leading-snug line-clamp-2 pr-12" title="${esc(tituloLimpio(doc))}">${esc(tituloLimpio(doc))}</h3>
+                        
+                        <div class="flex items-center gap-2 mb-4">
+                            <svg class="w-4 h-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                            <span class="text-xs font-semibold text-gray-500 uppercase tracking-wide truncate" title="${esc(doc.author)}">${esc(authorDisplay)}</span>
+                        </div>
+
+                        <div class="flex items-center gap-4 mt-auto pt-4 mb-5 border-t border-gray-50">
+                            <div class="flex flex-col">
+                                <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider">Palabras</span>
+                                <span class="text-sm font-semibold text-gray-800">${(doc.words || 0).toLocaleString()}</span>
+                            </div>
+                            <div class="w-px h-6 bg-gray-200"></div>
+                            <div class="flex flex-col">
+                                <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider">Tablas</span>
+                                <span class="text-sm font-semibold text-gray-800">${(doc.tables || 0).toLocaleString()}</span>
+                            </div>
+                            <div class="w-px h-6 bg-gray-200"></div>
+                            <div class="flex flex-col">
+                                <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider">Páginas</span>
+                                <span class="text-sm font-semibold text-gray-800">${(doc.pages || 0).toLocaleString()}</span>
+                            </div>
+                        </div>
+                        
+                        <button onclick="openModal('${doc.id}')" class="w-full py-3 bg-gray-900 hover:bg-mep-blue text-white text-sm font-bold rounded-xl transition-colors shadow-md flex items-center justify-center gap-2 group-hover:shadow-blue-500/30">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                            Ver Análisis
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                if (typeof corpusData !== 'undefined') {
+                    allDocuments = corpusData;
+                    renderCards(allDocuments);
+                } else {
+                    console.error("corpusData no está definido. Revisa corpus_frontend_data.js");
+                }
+            } catch (error) {
+                console.error("Error loading documents:", error);
+            }
+
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                const filtered = allDocuments.filter(doc => 
+                    (doc.title && doc.title.toLowerCase().includes(query)) ||
+                    (doc.author && doc.author.toLowerCase().includes(query)) ||
+                    (doc.filename && doc.filename.toLowerCase().includes(query)) ||
+                    (doc.table_of_contents && doc.table_of_contents.some(sec => sec.title.toLowerCase().includes(query)))
+                );
+                renderCards(filtered);
+            });
+
+            // Close modal on escape key or clicking outside
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !document.getElementById('analysisModal').classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+            document.getElementById('analysisModal').addEventListener('click', (e) => {
+                if(e.target === document.getElementById('analysisModal')) closeModal();
+            });
+        });
+    </script>
+    <script src="ruta-aprendizaje.js"></script>
+    <script src="menu-movil.js"></script>
+    <script src="accesibilidad.js"></script>
+</body>
+</html>
